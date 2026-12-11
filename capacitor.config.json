@@ -1,0 +1,9 @@
+{
+  "appId": "com.milosprout.kidseng",
+  "appName": "Milo英语",
+  "webDir": ".",
+  "ios": {
+    "contentInset": "always",
+    "preferredContentMode": "mobile"
+  }
+}

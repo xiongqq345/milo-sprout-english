@@ -7,9 +7,12 @@
 
 import { CURRICULUM, CURRICULUM_BY_ID, STAGES, SENTENCE_INSTRUCTION, getYesNoPrompt } from './curriculum.js';
 import { getTodayKey, saveState } from './storage.js';
+import { buildPlazaCategories, getPlazaAudioWords } from './plaza_catalog.js';
 import { TEXTBOOK_EPISODES, TEXTBOOK_ACTIVITIES, TEXTBOOK_ACT_BY_ID, resolveTextbookLine } from './textbook_episodes.js';
 
 const DAY_MS = 24 * 60 * 60 * 1000;
+const learningItems = [...CURRICULUM, ...getPlazaAudioWords(CURRICULUM)];
+export const LEARNING_ITEMS_BY_ID = Object.freeze(Object.fromEntries(learningItems.map(item => [item.id, item])));
 
 // 每日温和新词配额（绝不填鸭，重在日复一日的轻松积累）
 const NEW_ITEM_QUOTA_BY_MINUTES = {
@@ -59,7 +62,7 @@ export function getCurrentStageInfo(state) {
   const now = Date.now();
   const pending = (item) => item.assessmentMode !== 'model_only' && needsReview(state.progress?.[item.id], now);
   const isLearned = (item) => state.progress?.[item.id]?.seen > 0 && !pending(item);
-  const nextUnlearned = CURRICULUM.find((item) => !isLearned(item));
+  const nextUnlearned = CURRICULUM.find((item) => item.stage >= (state.placementStage || 1) && !isLearned(item));
   const stageId = nextUnlearned ? nextUnlearned.stage : STAGES[STAGES.length - 1].id;
   const stage = STAGES.find((s) => s.id === stageId) || STAGES[0];
   const stageItems = CURRICULUM.filter((i) => i.stage === stage.id);
@@ -75,7 +78,7 @@ export function getCurrentStageInfo(state) {
 
 // 更新单个词的 Kid-SRS 掌握状态
 export function recordAttempt(state, itemId, {
-  wrongAttempts = 0, activityType = 'listen', zhAssisted = false, oralParticipation = true, save = true,
+  wrongAttempts = 0, activityType = 'listen', zhAssisted = false, oralParticipation = true, save = true, source = 'lesson',
 } = {}) {
   const now = Date.now();
   const today = getTodayKey();
@@ -90,6 +93,7 @@ export function recordAttempt(state, itemId, {
   };
 
   const firstExposure = !existing.seen;
+  if (CURRICULUM_BY_ID[itemId]) existing.lessonSeen = source === 'lesson' || (existing.lessonSeen ?? !firstExposure);
   const wasShaky = needsReview(existing, now);
   existing.seen = (existing.seen || 0) + 1;
   existing.lastSeenAt = now;
@@ -135,7 +139,7 @@ export function recordAttempt(state, itemId, {
 }
 
 // 提取视觉唯一键（防止相同插画或相同 Emoji 在同一道题重复出现）
-function getVisualKey(item) {
+export function getVisualKey(item) {
   if (!item || !item.art) return '';
   if (item.art.startsWith('ico:')) {
     return 'ico:' + (item.art.split(':')[1] || item.art);
@@ -143,36 +147,16 @@ function getVisualKey(item) {
   return item.art;
 }
 
+const STRICT_CATEGORY_FIRST = new Set([
+  'color', 'number', 'prep', 'time', 'weather', 'feeling', 'body', 'family', 'action', 'polite',
+  'phrase', 'qa', 'animal', 'food', 'clothes', 'job', 'school', 'routine', 'place', 'phonics',
+  'compare', 'tense', 'life', 'vehicle', 'nature', 'toy', 'home', 'space', 'sentence', 'letter',
+]);
+
 // 挑选高质量、无歧义的视觉/语义干扰项
 function pickDistractors(targetItem, count, poolIds = [], rng = Math.random, { eligible, poolOnly = false } = {}) {
   const targetVis = getVisualKey(targetItem);
   const targetWordLower = (targetItem.anchorWord || targetItem.word || '').toLowerCase();
-
-  const STRICT_CATEGORY_FIRST = new Set([
-    'color',
-    'number',
-    'prep',
-    'time',
-    'weather',
-    'feeling',
-    'body',
-    'family',
-    'action',
-    'polite',
-    'phrase',
-    'qa',
-    'animal',
-    'food',
-    'clothes',
-    'job',
-    'school',
-    'routine',
-    'place',
-    'phonics',
-    'compare',
-    'tense',
-    'life',
-  ]);
 
   const canPair = (a, b) => !(a.concept && a.concept === b.concept)
     && !a.excludeDistractorIds?.includes(b.id) && !b.excludeDistractorIds?.includes(a.id);
@@ -212,7 +196,7 @@ function pickDistractors(targetItem, count, poolIds = [], rng = Math.random, { e
   };
 
   const preferredPool = poolIds
-    .map((id) => CURRICULUM_BY_ID[id])
+    .map((id) => LEARNING_ITEMS_BY_ID[id])
     .filter(isCompatibleCandidate);
 
   const fallbackPool = poolOnly ? [] : CURRICULUM.filter(
@@ -272,6 +256,7 @@ function yesNoFoils(item) {
     && getVisualKey(other) !== getVisualKey(item) && other.word.toLowerCase() !== item.word.toLowerCase()
     && (!item.concept || item.concept !== other.concept)
     && !item.excludeDistractorIds?.includes(other.id) && !other.excludeDistractorIds?.includes(item.id)
+    && !relatedMeanings.get(item.id)?.has(other.id) && !overlappingBridgeWords(item, other)
     && getYesNoPrompt(other));
   yesNoFoilsById.set(item.id, foils);
   return foils;
@@ -393,13 +378,66 @@ export function buildPreviewActivity(stageId, actType, itemIdx = 0, opts = {}) {
 }
 
 // These pairs express the same conversational intent without a scene.
-const bridgeIntentGroups = [
+export const MEANING_GROUPS = [
   ['p_sorry', 'p_excuse_me'], ['q_water_please', 'sp_s4_water_please', 's7_iwant_water'],
-  ['sp_s4_my_name', 'sp_s1_im_milo', 'q_im_milo'], ['p_byebye', 'p_see_you_soon'],
-  ['f_sleepy', 'q_im_sleepy', 'sp_s4_sleepy_now'], ['f_happy', 'q_im_happy', 'sp_s4_happy_today'],
-  ['p_help_me', 'q_can_you_help'],
+  ['sp_s4_my_name', 'sp_s1_im_milo', 'q_im_milo'], ['p_byebye', 'p_see_you_soon', 'p_see_you_tomorrow', 'p_have_a_nice_day'],
+  ['f_sleepy', 'q_im_sleepy', 'sp_s4_sleepy_now', 'f_tired', 'sp_s4_feel_tired'],
+  ['f_happy', 'q_im_happy', 'sp_s4_happy_today'], ['p_help_me', 'q_can_you_help'],
+  ['sp_s4_three_years_old', 'q_im_three'], ['p_thankyou', 'p_thank_you_very_much'],
+  ['p_goodnight', 'p_sweet_dreams'], ['w_mug', 's8_cup'], ['w_coat', 'w_jacket'],
+  ['p_your_turn', 'p_after_you'], ['p_full_thank_you', 'q_no_thank_you', 'q_full_now', 'f_full'],
+  ['q_yes_please', 'q_want_orange_juice'], ['q_can_swim', 'sp_s3_can_swim', 's7_ican_swim'],
+  ['q_shoes_mine', 'q_its_mine'], ['q_whos_grandma', 'sp_s1_this_is_grandma', 'w_grandma', 's11_visit_grandma_phrase'],
+  ['q_whos_grandpa', 'sp_s1_this_is_grandpa', 'w_grandpa'], ['w_sea', 's12_ocean'],
+  ['a_sleep', 's3_go_sleep'], ['s9_make_bed', 's9_make_the_bed'], ['s8_under', 's8_below'],
+  ['s8_in', 's8_inside'], ['s8_nextto', 's8_close_to'], ['sp_s1_its_sweet', 'q_so_sweet'],
+  ['s9_time_7', 'sp_s9_seven_oclock'], ['s10_weather_sunny', 'sp_s10_sunny_and_warm'],
+  ['q_want_orange_juice', 'sp_s6_pass_orange_juice'], ['s5_wash_face', 'sp_s1_wash_face'],
+  ['s8_rug', 's8_mat'], ['w_bike', 's7_ride_bike', 'sp_s3_ride_bike'],
+  ['w_ship', 'w_boat'], ['s8_jet', 'w_plane'], ['w_hat', 's8_cap'], ['s8_jam', 'w_jelly'],
+  ['s8_circle', 'f_round'], ['s8_gold', 'w_yellow'], ['s8_silver', 's8_gray'],
+  ['s10_sunny', 's3_sunny_day'], ['w_rain', 's10_rainy', 's3_rainy_day', 's10_rainy_morning'],
+  ['w_wind', 's10_windy'], ['w_snow', 's10_snowy'], ['w_cloud', 's10_cloudy', 's10_cloudy_sky'],
+  ['s5_brush_teeth', 's9_brush', 's9_brush_twice', 's9_i_brush_my_teeth_before_bed'],
+  ['s9_bath', 's9_take_a_shower'], ['s9_water_the_plants', 's9_he_is_watering_the_green_plants', 's12_water_plants'],
+  ['s9_set_table', 's9_i_help_mom_set_the_table'],
+  ['c_wash_hands', 'sp_s6_wash_our_hands'], ['s5_pack_bag', 's9_packing'],
+  ['s11_fut_visit', 's11_next_week_we_will_visit_grandma', 's11_visit_grandma_phrase'],
+  ['s11_take_photos', 's11_dad_took_funny_photos_of_us'], ['s11_bake_cookies', 's11_mom_and_i_baked_sweet_cookies'],
+  ['s11_go_camping', 's11_last_weekend_we_went_camping'],
+  ['s7_thisis_book', 'sp_s3_my_book'], ['sp_s6_its_ball', 'sp_s3_my_ball'],
+  ['s9_ing_read', 'sp_s9_reading_a_book'], ['sp_s9_drawing_a_picture', 's9_drawing', 's5_draw_picture'],
+  ['s5_sing_song', 's9_singing'], ['s9_ing_play', 's9_we_are_playing_soccer_outside'],
+  ['s3_go_sleep', 's9_go_bed_early', 'q_time_bed'], ['s9_breakfast', 's5_eat_breakfast'],
+  ['f_hungry', 'q_im_hungry'], ['f_thirsty', 'q_im_thirsty'], ['s12_careful', 'p_be_careful'],
+  ['p_hello', 'p_nice_to_meet_you'], ['s12_helpful', 'p_let_me_help'],
+  ['q_i_like_apples', 'sp_s5_favorite_fruit'],
+  ['q_color_purple', 'sp_s1_its_purple'], ['s12_dentist', 's7_doctor'], ['w_bedroom', 's7_bed'],
 ];
-const bridgeIntent = new Map(bridgeIntentGroups.flatMap((group, index) => group.map((id) => [id, index])));
+const relatedMeanings = new Map();
+for (const group of MEANING_GROUPS) {
+  for (const id of group) {
+    if (!relatedMeanings.has(id)) relatedMeanings.set(id, new Set());
+    for (const peer of group) relatedMeanings.get(id).add(peer);
+  }
+}
+
+// Exclude a word or plural embedded in another answer, such as grandma / visit Grandma.
+const bridgeText = text => text.normalize('NFKC').toLowerCase().replace(/[’‘]/g, "'")
+  .replace(/[^\p{L}\p{N}']+/gu, ' ').trim();
+const bridgeForms = new Map(learningItems.map(item => {
+  const english = bridgeText(item.word).split(' ').map(word =>
+    word.length > 3 && !word.endsWith('ss') ? word.replace(/ies$/, 'y').replace(/s$/, '') : word
+  ).join(' ');
+  return [item.id, { en: ' ' + english + ' ', zh: bridgeText(item.zh).replace(/ /g, '') }];
+}));
+function overlappingBridgeWords(a, b) {
+  const left = bridgeForms.get(a.id);
+  const right = bridgeForms.get(b.id);
+  if (!left || !right) return false;
+  return left.en.includes(right.en) || right.en.includes(left.en)
+    || left.zh.includes(right.zh) || right.zh.includes(left.zh);
+}
 
 function buildBridgeActivity(item, type, knownIds, rng, poolOnly) {
   const model = { answerClip: `${item.id}__word`, answerText: item.word };
@@ -418,7 +456,7 @@ function buildBridgeActivity(item, type, knownIds, rng, poolOnly) {
     correct: candidate === item,
   });
   const normalize = (text) => text.normalize('NFKC').toLowerCase().replace(/[\p{P}\p{Z}\s]/gu, '');
-  const knownItems = knownIds.map((id) => CURRICULUM_BY_ID[id]).filter(Boolean);
+  const knownItems = knownIds.map((id) => LEARNING_ITEMS_BY_ID[id]).filter(Boolean);
   const pool = poolOnly ? knownItems : [...new Set([...knownItems, ...CURRICULUM])];
   const similar = (candidate) => Number(candidate.kind === item.kind) * 4
     + Number(candidate.stage === item.stage) * 2 + Number(candidate.category === item.category);
@@ -427,7 +465,8 @@ function buildBridgeActivity(item, type, knownIds, rng, poolOnly) {
   for (const candidate of shuffle(pool, rng).sort((a, b) => similar(b) - similar(a))) {
     if (candidate.stage > item.stage || !bridgeTypesFor(candidate).includes(type)) continue;
     if (selected.some((other) => other.id === candidate.id
-      || (bridgeIntent.has(other.id) && bridgeIntent.get(other.id) === bridgeIntent.get(candidate.id))
+      || relatedMeanings.get(other.id)?.has(candidate.id)
+      || overlappingBridgeWords(other, candidate)
       || (other.concept && other.concept === candidate.concept)
       || other.excludeDistractorIds?.includes(candidate.id) || candidate.excludeDistractorIds?.includes(other.id)
       || normalize(spokenEnglish(other)) === normalize(spokenEnglish(candidate))
@@ -702,19 +741,31 @@ function buildScaffold(item, poolIds, rng, previous) {
 export function createAdaptiveSession(state, targetMinutes = 10, { rng = Math.random } = {}) {
   const startedAt = Date.now();
   const today = getTodayKey();
-  const learnedToday = new Set(state.dailyLogs?.[today]?.newIds || []);
-  const known = new Set(CURRICULUM.filter((item) => state.progress[item.id]?.seen > 0).map((item) => item.id));
+  const placementStage = state.placementStage || 1;
+  const learnedToday = new Set((state.dailyLogs?.[today]?.newIds || []).filter(id => CURRICULUM_BY_ID[id]?.stage >= placementStage));
+  const known = new Set(CURRICULUM.filter((item) => item.stage >= placementStage && state.progress[item.id]?.seen > 0).map((item) => item.id));
   for (const id of known) if (state.progress[id].learnedDate === today) learnedToday.add(id);
-  const firstUnseen = CURRICULUM.find((item) => !known.has(item.id));
+  const firstUnseen = CURRICULUM.find((item) => item.stage >= placementStage && !known.has(item.id));
   const stage = firstUnseen?.stage ?? STAGES.at(-1).id;
-  const fragile = CURRICULUM.filter((item) => item.assessmentMode !== 'model_only' && needsReview(state.progress[item.id], startedAt));
+  const fragile = CURRICULUM.filter((item) => item.stage >= placementStage && item.assessmentMode !== 'model_only' && needsReview(state.progress[item.id], startedAt));
   const baseQuota = Math.max(0, Math.min(NEW_ITEM_QUOTA_BY_MINUTES[targetMinutes] || 3, MAX_NEW_ITEMS_PER_DAY - learnedToday.size));
   // Don't unlock another stage while the previous stage still has shaky items.
   const quota = fragile.length >= 3 || fragile.some((item) => item.stage < stage)
     ? 0 : fragile.length === 2 ? Math.floor(baseQuota / 2) : baseQuota;
-  const due = CURRICULUM.filter((item) => known.has(item.id) && item.assessmentMode !== 'model_only'
-    && (needsReview(state.progress[item.id], startedAt) || (state.progress[item.id].nextReviewAt || 0) <= startedAt))
+  const hasPractice = (item) => {
+    const progress = state.progress[item.id];
+    return Boolean(progress.spokenCount || progress.listenOnlyCount || progress.lastLevelUpDate || progress.level >= 2);
+  };
+  const due = CURRICULUM.filter((item) => {
+    if (!known.has(item.id)) return false;
+    const progress = state.progress[item.id];
+    // Return an interrupted model-only lesson to oral practice once, including
+    // the listen-only option. It never enters scored remediation.
+    if (item.assessmentMode === 'model_only' && (progress.spokenCount || progress.listenOnlyCount)) return false;
+    return needsReview(progress, startedAt) || (progress.nextReviewAt || 0) <= startedAt;
+  })
     .sort((a, b) => Number(needsReview(state.progress[b.id], startedAt)) - Number(needsReview(state.progress[a.id], startedAt))
+      || Number(hasPractice(a)) - Number(hasPractice(b))
       || (state.progress[a.id].nextReviewAt || 0) - (state.progress[b.id].nextReviewAt || 0));
   const queue = [];
   const newIdsSet = new Set();
@@ -840,7 +891,7 @@ export function createAdaptiveSession(state, targetMinutes = 10, { rng = Math.ra
     if (repriseAdded) return false;
     const seen = (id) => progress[id]?.seen > 0;
     const existing = mechanics();
-    const reprises = EPISODES.filter((episode) => episode.stage <= stage
+    const reprises = EPISODES.filter((episode) => episode.stage >= placementStage && episode.stage <= stage
       && !usedEpisodes.has(episode.id) && episode.coreIds.length && episode.coreIds.every(seen))
       .map((episode) => ({ episode, variety: new Set(episode.activityIds.map((id) => TEXTBOOK_ACT_BY_ID[id])
         .filter((def) => def && !existing.has(def.type) && prerequisites(def).every(seen)).map((def) => def.type)).size }));
@@ -999,10 +1050,7 @@ export function createAdaptiveSession(state, targetMinutes = 10, { rng = Math.ra
     confidenceStreak = scored.length && wrongAttempts === 0 && !details.skipped && scored.some((entry) => !entry.zhAssisted) ? confidenceStreak + 1 : 0;
     if (confidenceStreak >= CONFIDENCE_WINS) {
       const remainingRetries = queue.slice(session.cursor + 1).filter((entry) => entry.adaptation === 'retry');
-      const restored = [...remainingRetries, ...deferred];
-      const first = restored[0];
-      if (first && !first.isTextbook && first.type === act.type && first.item.id === act.item.id) restored.shift();
-      replaceTail(session.cursor, restored);
+      replaceTail(session.cursor, [...remainingRetries, ...deferred]);
       deferred = null;
       recentChecks.length = 0;
       return;
@@ -1057,6 +1105,14 @@ export function createAdaptiveSession(state, targetMinutes = 10, { rng = Math.ra
       while (true) {
         if (this.cursor >= this.queue.length && (deferred || this.isTimeUp() || !this.appendFunEncore(state))) return undefined;
         const act = this.queue[this.cursor];
+        const previous = this.queue[this.completedCursor];
+        // Prerequisites can hide intervening entries in the restored queue.
+        // Compare with the recovery the learner actually saw.
+        if (this.completedCursor < this.cursor && previous?.adaptation && !act.adaptation && !act.isTextbook
+          && previous.type === act.type && previous.item.id === act.item.id) {
+          this.cursor += 1;
+          continue;
+        }
         // A planned model is not evidence until the child actually completes it.
         const requiresSeen = act.isTextbook ? prerequisites(act) : act.requiresSeen;
         if (!requiresSeen || requiresSeen.every((id) => state.progress[id]?.seen > 0)) {
@@ -1077,7 +1133,7 @@ export function createAdaptiveSession(state, targetMinutes = 10, { rng = Math.ra
       const seen = (id) => currentState.progress[id]?.seen > 0;
       if (appendReprise(currentState.progress)) return true;
       if (this.queue.length) return false;
-      const familiar = CURRICULUM.find((item) => seen(item.id));
+      const familiar = CURRICULUM.find((item) => item.stage >= placementStage && seen(item.id));
       return familiar ? check(familiar, [...known], null, 'review')
         || append(buildActivity(familiar, 'discover', [], 0, { rng }), null, 'review') : false;
     },
@@ -1139,4 +1195,253 @@ export function createAdaptiveSession(state, targetMinutes = 10, { rng = Math.ra
       };
     },
   };
+}
+
+// Short sessions advance by answered questions. Diagnostic evidence stays local
+// to the run until all questions have been answered.
+function questionSession(mode, count, queue, nextQuestion) {
+  const results = [];
+  return {
+    mode, queue, results, count, cursor: 0, completedCount: 0, starsEarned: 0,
+    currentActivity() { return queue[this.cursor]; },
+    upcomingActivities(n) { return queue.slice(this.cursor + 1, this.cursor + 1 + n); },
+    getProgressRatio() { return results.length / count; },
+    isTimeUp() { return results.length === count; },
+    advanceCurrent() { this.cursor = results.length; },
+    completeCurrent(state, details = {}) {
+      const act = this.currentActivity();
+      if (act && results.length === this.cursor) {
+        const { wrongAttempts = 0, zhAssisted = false, evidenceByItem, oralParticipation = true, skipped = false } = details;
+        const itemIds = act.trackItemIds ?? [act.item.id];
+        results.push({ itemId: act.item.id, itemIds, activityId: act.id, type: act.type,
+          word: act.browseTitle || act.item.anchorWord || act.item.word, stage: act.bandStage || act.item.stage,
+          choices: act.options?.length || act.choices?.length || 2, wrongAttempts, zhAssisted, skipped, evidenceByItem });
+        if (mode !== 'assessment' && mode !== 'vocab') {
+          for (const id of itemIds) {
+            const evidence = evidenceByItem?.[id];
+            recordAttempt(state, id, { wrongAttempts, zhAssisted, oralParticipation, ...evidence,
+              source: mode, activityType: evidence?.modeled || LEARNING_ITEMS_BY_ID[id]?.assessmentMode === 'model_only'
+                ? 'discover' : act.type, save: false });
+          }
+          saveState(state);
+        }
+        this.completedCount = results.length;
+        this.starsEarned += 1;
+        if (nextQuestion && !this.isTimeUp()) queue.push(nextQuestion(results));
+      }
+      return { finished: this.isTimeUp() };
+    },
+  };
+}
+
+export function createPlazaCategorySession(state, categoryId, { rng = Math.random } = {}) {
+  const category = buildPlazaCategories(CURRICULUM, state.progress).find(cat => cat.id === categoryId);
+  if (!category) return null;
+  const cards = shuffle(category.cards, rng);
+  const newCards = cards.filter(card => card.status === 'unseen').slice(0, 3);
+  const focus = [...newCards, ...cards.filter(card => card.status !== 'unseen')].slice(0, 5);
+  const ids = cards.map(card => card.id);
+  const queue = newCards.map(card => buildActivity(card.item, 'discover', ids, 1, { rng }));
+  const checks = ['listen', 'zh_to_en', 'yesno', 'en_to_zh', 'say_en'];
+  for (let i = 0; queue.length < 8; i++) {
+    const { item } = focus[i % focus.length];
+    const types = [checks[i % checks.length], 'listen', 'en_to_zh', 'letter', 'say_en'];
+    let act;
+    for (const type of types) {
+      act = buildActivity(item, type, ids, 1 + (i % 2), { rng, poolOnly: true });
+      if (act) break;
+    }
+    queue.push(act || buildActivity(item, 'discover'));
+  }
+  return Object.assign(questionSession('plaza', 8, queue), { categoryId, title: category.title });
+}
+
+export function getWeakItems(state) {
+  const candidates = [];
+  for (const [id, p] of Object.entries(state.progress || {})) {
+    const item = LEARNING_ITEMS_BY_ID[id];
+    if (!item || !p || item.assessmentMode === 'model_only') continue;
+    if (!p.needsConsolidation && !(p.seen && (!p.cleanStreak || p.level <= 2))) continue;
+    const weakness = (p.needsConsolidation ? 100 : 0) + Math.min(8, p.wrongCount || 0) * 2
+      + (!p.cleanStreak ? 8 : 0) + 5 - (p.level || 0) - Math.min(5, p.cleanStreak || 0);
+    candidates.push({ ...item, weakness });
+  }
+  return candidates.sort((a, b) => b.weakness - a.weakness || a.id.localeCompare(b.id));
+}
+
+export function createWeaknessSession(state, { rng = Math.random } = {}) {
+  const items = getWeakItems(state).slice(0, 4).map(item => LEARNING_ITEMS_BY_ID[item.id]);
+  if (!items.length) return null;
+  const queue = items.slice(0, 2).map(item => buildActivity(item, 'discover', [], 1, { rng })
+    || { type: 'discover', item, badge: '再听一遍', promptText: item.storyText, promptClip: item.id + '__story' });
+  const ids = items.map(item => item.id);
+  const types = ['spot_contrast', 'reply_choice', 'build_sentence', 'listen', 'zh_to_en', 'en_to_zh', 'letter', 'dialogue', 'story'];
+  const count = Math.min(8, 5 + items.length);
+  for (let i = 0; queue.length < count; i++) {
+    const item = items[i % items.length];
+    const previous = queue.filter(act => act.item.id === item.id).map(act => act.type);
+    const ordered = [...types].sort((a, b) => Number(previous.includes(a)) - Number(previous.includes(b)));
+    const level = i < items.length ? 1 : 2;
+    const act = ordered.reduce((chosen, type) => chosen || buildActivity(item, type, ids, level, { rng }), null);
+    if (!act) throw new Error('No weakness check for ' + item.id);
+    queue.push({ ...act, level });
+  }
+  return Object.assign(questionSession('weakness', count, queue), { title: '弱项特训' });
+}
+
+export function createStageAssessment(state, stageId, { rng = Math.random } = {}) {
+  const stage = getStageActivityMatrix().find(s => s.stageId === Number(stageId));
+  if (!stage) return null;
+  const used = new Set();
+  const queue = [];
+  // Alphabet and conversation stages use their own sound/phrase material.
+  const lex = ['listen', 'letter', 'en_to_zh'];
+  const contrast = ['spot_contrast', 'phonics_blend'];
+  const production = ['build_sentence', 'reply_choice'];
+  const comprehension = ['story', 'roleplay_dialogue', 'spot_contrast', 'phonics_blend'];
+  for (const family of [lex, contrast, production, lex, comprehension, lex, production, contrast, lex, comprehension]) {
+    let act;
+    const types = shuffle(family, rng);
+    if (family === contrast) types.push('zh_to_en');
+    for (const type of types) {
+      const entries = shuffle(stage.itemsByType[type] || [], rng);
+      for (const entry of entries) {
+        if (used.has(entry.id) || entry.stage !== stage.stageId) continue;
+        const def = TEXTBOOK_ACT_BY_ID[entry.id];
+        if (def && !def.trackItemIds?.length) continue;
+        if (family === lex && entry.kind === 'sentence') continue;
+        act = def ? buildTextbookActivity(def, rng) : buildActivity(entry, type, [], 2, { rng });
+        if (act) { used.add(entry.id); break; }
+      }
+      if (act) break;
+    }
+    if (!act) throw new Error('Missing assessment material for stage ' + stage.stageId);
+    queue.push(act);
+  }
+  return Object.assign(questionSession('assessment', 10, queue), { stageId: stage.stageId, title: '第 ' + stage.stageId + ' 阶考核' });
+}
+
+const cleanAnswer = result => result.wrongAttempts === 0 && !result.zhAssisted && !result.skipped;
+
+export function evaluateStageAssessment(state, stageId, results) {
+  if (!STAGES.some(s => s.id === Number(stageId)) || results?.length !== 10) return null;
+  const misses = results.filter(result => !cleanAnswer(result));
+  const score = 10 - misses.length;
+  const previous = state.stageAssessments?.[stageId];
+  const bestScore = Math.max(score, previous?.bestScore || 0);
+  const result = { score, total: 10, passed: score >= 8, stars: score === 10 ? 3 : score >= 8 ? 2 : 0,
+    bestScore, bestStars: bestScore === 10 ? 3 : bestScore >= 8 ? 2 : 0, testedAt: Date.now(), misses };
+  for (const miss of misses) {
+    for (const id of miss.itemIds ?? [miss.itemId]) {
+      const evidence = miss.evidenceByItem?.[id];
+      if (!LEARNING_ITEMS_BY_ID[id] || evidence?.modeled || (evidence && cleanAnswer(evidence))) continue;
+      const p = recordAttempt(state, id, { wrongAttempts: evidence?.wrongAttempts ?? miss.wrongAttempts,
+        zhAssisted: true, activityType: miss.type, source: 'assessment', save: false });
+      p.needsConsolidation = true;
+      p.nextReviewAt = Date.now();
+    }
+  }
+  (state.stageAssessments ||= {})[stageId] = result;
+  saveState(state);
+  return result;
+}
+
+export function createAssessmentReview(state, stageId) {
+  const misses = state.stageAssessments?.[stageId]?.misses || [];
+  const queue = misses.map(miss => miss.activityId && TEXTBOOK_ACT_BY_ID[miss.activityId]
+    ? buildTextbookActivity(TEXTBOOK_ACT_BY_ID[miss.activityId]) : buildActivity(LEARNING_ITEMS_BY_ID[miss.itemId], miss.type, [], 1)).filter(Boolean);
+  return queue.length ? Object.assign(questionSession('review', queue.length, queue), { title: '错题练习' }) : null;
+}
+
+export function applyStagePlacement(state, stageId) {
+  const stage = STAGES.find(s => s.id === Number(stageId));
+  if (!stage) return false;
+  state.placementStage = stage.id;
+  saveState(state);
+  return true;
+}
+
+// Course-local receptive word bands. The likelihood allows guessing on a
+// multiple-choice question. These bands are descriptive, not exam norms.
+const vocabCeilings = [55, 100, 165, 245, 335, 440, 560, 705, 875, 1060, 1270, 1500];
+const roundWords = n => Math.round(n / 5) * 5;
+
+export function computeQuizVocabEstimate(results) {
+  if (results?.length !== 12) return null;
+  const grid = Array.from({ length: 151 }, (_, i) => i * 10);
+  const weights = grid.map(words => results.reduce((weight, r) => {
+    const index = r.stage - 1;
+    const midpoint = ((vocabCeilings[index - 1] || 0) + vocabCeilings[index]) / 2;
+    const chance = 1 / Math.max(2, r.choices || 3);
+    const p = chance + (0.98 - chance) / (1 + Math.exp((midpoint - words) / (40 + midpoint * 0.10)));
+    return weight * (cleanAnswer(r) ? p : 1 - p);
+  }, 1));
+  const sum = weights.reduce((a, b) => a + b, 0);
+  function quantile(q) {
+    let cumulative = 0;
+    return grid[weights.findIndex(w => (cumulative += w) >= q * sum)];
+  }
+  const estimatedWords = quantile(.5);
+  return { estimatedWords, rangeLow: quantile(.1), rangeHigh: quantile(.9),
+    recommendedStage: Math.min(12, 1 + vocabCeilings.filter(n => n < estimatedWords).length),
+    testedAt: Date.now(), bands: vocabCeilings.map((ceiling, i) => {
+      const lower = vocabCeilings[i - 1] || 0;
+      const width = ceiling - lower;
+      // Average the plausible known portion of this band over the posterior.
+      const expected = grid.reduce((n, words, j) => n + weights[j] * Math.max(0, Math.min(width, words - lower)), 0) / sum;
+      const answers = results.filter(r => r.stage === i + 1);
+      return { stage: i + 1, floor: lower, ceiling, estimatedKnown: Math.round(expected),
+        asked: answers.length, correct: answers.filter(cleanAnswer).length };
+    }) };
+}
+
+export function createVocabEstimateQuiz(state, { rng = Math.random } = {}) {
+  let stage = 3;
+  const used = new Set();
+  const next = results => {
+    if (results.length) {
+      const recent = results.at(-1);
+      stage = Math.max(1, Math.min(12, stage + (cleanAnswer(recent) ? (results.length > 1 && cleanAnswer(results.at(-2)) ? 2 : 1) : -1)));
+    }
+    const pool = CURRICULUM.filter(item => item.stage === stage && !used.has(item.id) &&
+      ['word', 'action', 'phrase', 'letter', 'qa', 'polite'].includes(item.kind) && item.assessmentMode !== 'model_only');
+    for (const item of shuffle(pool, rng)) {
+      // Alphabet cards have a recorded anchor word. Test its meaning, not its initial letter.
+      let act;
+      if (item.kind === 'letter') {
+        const foils = pickDistractors(item, 2, [], rng);
+        if (foils.length) act = { type: 'listen', item, options: shuffle([item, ...foils], rng),
+          promptClip: item.id + '__word', promptText: item.anchorWord, badge: '听词选图',
+          promptZhText: '听英文，选出对应的图片。' };
+      } else {
+        act = buildActivity(item, 'en_to_zh', [], 2, { rng });
+      }
+      if (!act) continue;
+      used.add(item.id);
+      return { ...act, bandStage: stage, turnStyle: 'text_first' };
+    }
+    throw new Error('No vocabulary prompt for stage ' + stage);
+  };
+  return Object.assign(questionSession('vocab', 12, [next([])], next), { title: '词汇量小测' });
+}
+
+export function estimateVocabulary(state) {
+  let verifiedSeen = 0, verifiedMastered = 0, spoken = 0;
+  for (const item of learningItems) {
+    const p = state.progress?.[item.id];
+    if (!p?.seen) continue;
+    verifiedSeen++;
+    if (p.level >= 5 && !p.needsConsolidation && item.assessmentMode !== 'model_only') verifiedMastered++;
+    if (p.spokenCount) spoken++;
+  }
+  const passed = STAGES.filter(s => state.stageAssessments?.[s.id]?.bestScore >= 8);
+  const assessmentFloor = passed.length ? vocabCeilings[passed.at(-1).id - 1] * .75 : 0;
+  const observed = Math.max(verifiedMastered, verifiedSeen * .35 + verifiedMastered * .8, assessmentFloor);
+  const quiz = state.vocabAssessment;
+  const receptive = Math.min(1500, Math.max(Math.round(observed), quiz?.estimatedWords || 0));
+  const rangeLow = Math.min(receptive, Math.max(verifiedMastered, roundWords(observed * .63), quiz?.rangeLow || 0));
+  const rangeHigh = Math.min(1500, Math.max(receptive, roundWords(observed * 1.48), quiz?.rangeHigh || 0));
+  return { verifiedSeen, verifiedMastered, totalItems: learningItems.length,
+    estimatedReceptiveVocab: receptive, estimatedExpressiveVocab: Math.min(receptive, Math.round(receptive * .32 + spoken * .35)),
+    rangeLow, rangeHigh, confidenceInterval: [rangeLow, rangeHigh] };
 }

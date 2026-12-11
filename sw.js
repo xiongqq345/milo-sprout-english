@@ -1,14 +1,15 @@
 // Milo Sprout · offline app shell and a cache of fully fetched voice clips.
-const CACHE_NAME = 'milo-sprout-v11';
+const ASSET_VERSION = 12;
+const CACHE_NAME = `milo-sprout-v${ASSET_VERSION}`;
 const SHELL_ASSETS = [
   './',
   './index.html',
-  './styles.css?v=11',
+  `./styles.css?v=${ASSET_VERSION}`,
   './manifest.webmanifest',
   './icons/icon-192.png',
   './icons/icon-512.png',
   './icons/apple-touch-icon.png',
-  './js/app.js?v=11',
+  `./js/app.js?v=${ASSET_VERSION}`,
   './js/icons.js',
   './js/audio.js',
   './js/curriculum.js',
@@ -16,9 +17,11 @@ const SHELL_ASSETS = [
   './js/textbook_episodes.js',
   './js/engine.js',
   './js/illustrations.js',
+  './js/membership.js',
+  './js/plaza_catalog.js',
   './js/storage.js',
   './js/translations_zh.js',
-  './audio/manifest.json?v=11',
+  `./audio/manifest.json?v=${ASSET_VERSION}`,
 ];
 const scope = new URL(self.registration.scope);
 const shellUrls = new Set(SHELL_ASSETS.map((path) => new URL(path, scope).href));

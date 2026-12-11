@@ -270,6 +270,146 @@ episode(1, 6, 'face_hands', '小脸和小手', 'Face and Hands', '听懂身体�
       [hands.dirty, hands.clean], 'clean_hands', ['s1_clean_hands'], { seen: ['w_hands'] });
   });
 
+episode(1, 7, "rainbow_colors", "给彩虹画架配色", "At the Paint Easel", "听辨三种颜料，按顺序蘸取两种颜色", "sky",
+  ["w_pink", "w_purple", "w_white"], a => {
+    const cards = [
+      rep("w_pink", "pink", ["pink", "粉色"]),
+      rep("w_purple", "purple", ["purple", "紫色"]),
+      rep("w_white", "white", ["white", "白色"]),
+    ];
+    a.pair("rainbow_colors_picture",
+      "听音选颜料",
+      "audio_picture",
+      ["Match each color to its paint pot.", "听听每种颜色，找到对应的颜料罐。"],
+      ["The paint pots are ready.", "颜料罐摆好啦。"],
+      [
+        [cards[0], "w_pink"],
+        [cards[1], "w_purple"],
+        [cards[2], "w_white"]
+      ]);
+    a.follow("rainbow_colors_follow",
+      "给花瓣上色",
+      ["Paint one petal pink. Then paint the next one purple.", "先给一片花瓣涂粉色，再给下一片涂紫色。"],
+      ["Listen for the first color.", "听听先用哪种颜色。"],
+      ["One pink petal and one purple petal!", "一片粉花瓣，一片紫花瓣！"],
+      null,
+      cards,
+      ["w_pink", "w_purple"],
+      ["w_pink", "w_purple"]);
+  });
+
+episode(1, 8, "farm_barnyard", "农场开门啦", "Open the Barn Door", "听懂农场动物名称，根据外形线索认出绵羊", "park",
+  ["w_sheep", "w_horse", "w_donkey"], a => {
+    const cards = [
+      rep("w_sheep", "ico:🐑:#FFF7E6:#F6D6AA", ["sheep", "绵羊"]),
+      rep("w_horse", "ico:🐴:#FFF7E6:#F6D6AA", ["horse", "小马"]),
+      rep("w_donkey", "ico:🫏:#FFF7E6:#F6D6AA", ["donkey", "小毛驴"]),
+    ];
+    a.pair("farm_barnyard_picture",
+      "给圈舍挂名牌",
+      "audio_picture",
+      ["Match each animal with its name.", "听名字，找到圈里的动物。"],
+      ["Everyone has a stall.", "每只动物都有自己的栏位啦。"],
+      [
+        [cards[0], "w_sheep"],
+        [cards[1], "w_horse"],
+        [cards[2], "w_donkey"]
+      ]);
+    a.contrast("farm_barnyard_contrast",
+      "谁穿着羊毛大衣",
+      ["Which animal gives us wool for a sweater?", "哪种动物身上的毛可以用来织羊毛衫？"],
+      ["Look for a thick, curly coat.", "找找厚厚的卷毛。"],
+      ["The sheep grows wool.", "绵羊身上长着羊毛。"],
+      cards,
+      "w_sheep",
+      ["w_sheep"], { seen: ["w_sheep", "w_horse", "w_donkey"] });
+  });
+
+episode(1, 9, "juicy_fruits", "一起开果汁摊", "At the Juice Stand", "辨认水果和果汁，挑出还要榨汁的水果", "kitchen",
+  ["w_pear", "w_lemon", "w_apple_juice"], a => {
+    const cards = [
+      rep("w_pear", "ico:🍐:#FFF3EF:#FFCEC1", ["pear", "梨子"]),
+      rep("w_lemon", "ico:🍋:#FFF3EF:#FFCEC1", ["lemon", "柠檬"]),
+      rep("w_apple_juice", "ico:🍎+🧃:#FFF3EF:#FFCEC1", ["apple juice", "苹果汁"]),
+    ];
+    a.pair("juicy_fruits_picture",
+      "给摊位贴标签",
+      "audio_picture",
+      ["Match the names to the things on our counter.", "听名字，给柜台上的东西配对。"],
+      ["Our stand is open!", "小摊开张啦！"],
+      [
+        [cards[0], "w_pear"],
+        [cards[1], "w_lemon"],
+        [cards[2], "w_apple_juice"]
+      ]);
+    a.category("juicy_fruits_collect",
+      "挑出要榨汁的水果",
+      "collect",
+      ["Choose both fruits we can squeeze or press.", "选出两种可以用来榨汁的水果。"],
+      ["Leave the drink on the counter.", "已经榨好的饮料留在柜台上。"],
+      ["A pear and a lemon go into the press.", "把梨和柠檬放进榨汁机。"],
+      "juice",
+      cards,
+      ["w_pear", "w_lemon"],
+      ["w_pear", "w_lemon"], { seen: ["w_pear", "w_lemon", "w_apple_juice"] });
+  });
+
+episode(1, 10, "head_to_toes", "跟着节拍拍一拍", "Tap to the Beat", "听辨身体部位，按两拍顺序指认", "family",
+  ["w_head", "w_feet", "w_tummy"], a => {
+    const cards = [
+      rep("w_head", "ico:👤+⬆️:#FFF8EE:#F7DDB8", ["head", "头"]),
+      rep("w_feet", "ico:🦶+🦶:#FFF8EE:#F7DDB8", ["feet", "小脚"]),
+      rep("w_tummy", "ico:🧍+🟠:#FFF8EE:#F7DDB8", ["tummy", "小肚子"]),
+    ];
+    a.pair("head_to_toes_picture",
+      "身体节拍卡",
+      "audio_picture",
+      ["Match the body parts to their names.", "听听身体部位的名字，找到对应的卡片。"],
+      ["Ready for the tapping game?", "准备好玩拍一拍了吗？"],
+      [
+        [cards[0], "w_head"],
+        [cards[1], "w_feet"],
+        [cards[2], "w_tummy"]
+      ]);
+    a.follow("head_to_toes_follow",
+      "从头到脚的两拍",
+      ["First tap your head. Then tap your feet.", "先拍拍头，再拍拍双脚。"],
+      ["Start at the top of your body.", "从身体最上面开始。"],
+      ["Head, feet! That was our beat.", "头，脚！这就是我们的节拍。"],
+      null,
+      cards,
+      ["w_head", "w_feet"],
+      ["w_head", "w_feet"]);
+  });
+
+episode(1, 11, "my_whole_family", "翻开米洛家的相册", "Pages in the Family Album", "听懂家人的称呼，在相册里依次找到两位长辈", "family",
+  ["w_grandma", "w_grandpa", "w_brother"], a => {
+    const cards = [
+      rep("w_grandma", "ico:👵:#FFF4F9:#F1CDE1", ["grandma", "奶奶／外婆"]),
+      rep("w_grandpa", "ico:👴:#FFF4F9:#F1CDE1", ["grandpa", "爷爷／外公"]),
+      rep("w_brother", "ico:👦+🧩:#FFF4F9:#F1CDE1", ["brother", "哥哥／弟弟"]),
+    ];
+    a.pair("my_whole_family_picture",
+      "听称呼找家人",
+      "audio_picture",
+      ["Listen to Milo name the people in his album.", "听米洛说称呼，找出相册里的人。"],
+      ["Here is my family!", "这就是我的家人！"],
+      [
+        [cards[0], "w_grandma"],
+        [cards[1], "w_grandpa"],
+        [cards[2], "w_brother"]
+      ]);
+    a.follow("my_whole_family_follow",
+      "给外公外婆看照片",
+      ["Show Grandpa his picture first. Then find Grandma’s picture.", "先把外公的照片给他看，再找到外婆的照片。"],
+      ["Whose picture comes first?", "先找谁的照片呢？"],
+      ["Grandpa and Grandma both found their photos.", "外公和外婆都看到自己的照片啦。"],
+      null,
+      cards,
+      ["w_grandpa", "w_grandma"],
+      ["w_grandpa", "w_grandma"]);
+  });
+
 // Stage 2 · spoken exemplars establish the sound. Printed letters identify the
 // lesson, but letter names are not used as isolated phoneme audio.
 episode(2, 1, 'toy_sounds', '玩具声音盒', 'B, P and M in the Sound Box', '比较 bear、pig、milk 的开头声音', 'playroom',
@@ -392,6 +532,146 @@ episode(3, 5, 'get_dressed', '穿好衣服再出门', 'Getting Dressed', '认出
       null, [rep('shirt'), rep('shoes'), rep('hat'), rep('socks')], ['hat', 'shirt'], ['w_hat', 'w_shirt']);
   });
 
+episode(3, 6, "closet_clothes", "冷天出门穿什么", "Getting Bundled Up", "听懂衣物名称，按顺序穿戴外套与手套", "bedroom",
+  ["w_coat", "w_gloves", "w_shorts"], a => {
+    const cards = [
+      rep("w_coat", "ico:🧥+❄️:#F6F0FF:#DFCFF3", ["coat", "外套"]),
+      rep("w_gloves", "ico:🧤:#F6F0FF:#DFCFF3", ["gloves", "手套"]),
+      rep("w_shorts", "ico:🩳:#F6F0FF:#DFCFF3", ["shorts", "短裤"]),
+    ];
+    a.pair("closet_clothes_picture",
+      "整理门边的衣物",
+      "audio_picture",
+      ["Match each name to the clothes by the door.", "听名字，找出门边的衣物。"],
+      ["The clothes are sorted.", "衣物整理好了。"],
+      [
+        [cards[0], "w_coat"],
+        [cards[1], "w_gloves"],
+        [cards[2], "w_shorts"]
+      ]);
+    a.follow("closet_clothes_follow",
+      "出门前穿戴好",
+      ["First put on your coat. Then pull on your gloves.", "先穿上外套，再戴上手套。"],
+      ["Which one covers your arms as well as your chest?", "哪件衣服既能遮住胸口，又能盖住胳膊？"],
+      ["Coat on, gloves on. Ready for the cold!", "外套穿好，手套戴好。可以去外面啦！"],
+      null,
+      cards,
+      ["w_coat", "w_gloves"],
+      ["w_coat", "w_gloves"]);
+  });
+
+episode(3, 7, "busy_vehicles", "听，车站来车了", "Rescue Vehicles on Call", "认出道路车辆，找出执行紧急救援的两辆车", "park",
+  ["w_fire_truck", "w_ambulance", "w_taxi"], a => {
+    const cards = [
+      rep("w_fire_truck", "ico:🚒:#EDF7FF:#C0DEF5", ["fire truck", "消防车"]),
+      rep("w_ambulance", "ico:🚑:#EDF7FF:#C0DEF5", ["ambulance", "救护车"]),
+      rep("w_taxi", "ico:🚕:#EDF7FF:#C0DEF5", ["taxi", "出租车"]),
+    ];
+    a.pair("busy_vehicles_picture",
+      "车库广播",
+      "audio_picture",
+      ["Listen to the dispatcher and match each vehicle.", "听调度员报名，找出对应的车辆。"],
+      ["All three drivers are ready.", "三位司机都准备好了。"],
+      [
+        [cards[0], "w_fire_truck"],
+        [cards[1], "w_ambulance"],
+        [cards[2], "w_taxi"]
+      ]);
+    a.category("busy_vehicles_collect",
+      "救援车出动",
+      "collect",
+      ["Send the two rescue vehicles to help at a fire.", "火场需要救援，派出两辆救援车。"],
+      ["People need help with the flames and with injuries.", "有人需要灭火，也有人受伤了。"],
+      ["The fire truck and ambulance are on their way.", "消防车和救护车出发了。"],
+      "ico:🚨:#FFF2E7:#FFC8B5",
+      cards,
+      ["w_fire_truck", "w_ambulance"],
+      ["w_fire_truck", "w_ambulance"], { seen: ["w_fire_truck", "w_ambulance", "w_taxi"] });
+  });
+
+episode(3, 8, "playroom_fun", "玩具店开箱", "Unpacking the Toy Shop", "听懂玩具名称，根据敲击发声的特点选玩具", "playroom",
+  ["w_robot", "w_drum", "w_doll"], a => {
+    const cards = [
+      rep("w_robot", "ico:🤖:#FFF4E7:#F6D7AD", ["robot", "机器人"]),
+      rep("w_drum", "ico:🥁:#FFF4E7:#F6D7AD", ["drum", "小鼓"]),
+      rep("w_doll", "ico:🪆+🎀:#FFF4E7:#F6D7AD", ["doll", "洋娃娃"]),
+    ];
+    a.pair("playroom_fun_picture",
+      "玩具上架",
+      "audio_picture",
+      ["Match the new toys to their names.", "听名字，把新玩具对上号。"],
+      ["The toy shelf is full.", "玩具架装满啦。"],
+      [
+        [cards[0], "w_robot"],
+        [cards[1], "w_drum"],
+        [cards[2], "w_doll"]
+      ]);
+    a.contrast("playroom_fun_contrast",
+      "选一个打节拍的玩具",
+      ["Which toy can you tap with sticks to make a beat?", "哪个玩具可以用小棒敲出节拍？"],
+      ["Look for a round top you can tap.", "找找有个圆圆的面可以敲的玩具。"],
+      ["Tap the drum to start the parade!", "敲响小鼓，游行开始！"],
+      cards,
+      "w_drum",
+      ["w_drum"], { seen: ["w_robot", "w_drum", "w_doll"] });
+  });
+
+episode(3, 9, "garden_nature", "雨后的观察簿", "After the Rain", "认出自然物，按先后顺序观察雨后的地面和天空", "park",
+  ["w_puddle", "w_cloud", "w_leaf"], a => {
+    const cards = [
+      rep("w_puddle", "ico:💦+👢:#EFFAF0:#C8E8C7", ["puddle", "小水坑"]),
+      rep("w_cloud", "ico:☁️:#EFFAF0:#C8E8C7", ["cloud", "云朵"]),
+      rep("w_leaf", "ico:🍃:#EFFAF0:#C8E8C7", ["leaf", "树叶"]),
+    ];
+    a.pair("garden_nature_picture",
+      "观察簿贴图",
+      "audio_picture",
+      ["Match the things we saw on our walk.", "听一听，找出散步时看到的东西。"],
+      ["Three pictures for our field notes.", "观察簿里有三张图了。"],
+      [
+        [cards[0], "w_puddle"],
+        [cards[1], "w_cloud"],
+        [cards[2], "w_leaf"]
+      ]);
+    a.follow("garden_nature_follow",
+      "先看地面再看天空",
+      ["Find a puddle on the ground. Then look up and find a cloud.", "先找地上的水洼，再抬头找云。"],
+      ["Look down before you look up.", "先低头看，再抬头看。"],
+      ["Water below and a cloud above!", "下面有水洼，上面有云！"],
+      null,
+      cards,
+      ["w_puddle", "w_cloud"],
+      ["w_puddle", "w_cloud"]);
+  });
+
+episode(3, 10, "move_and_dance", "跟着指挥动起来", "The Movement Conductor", "听辨动作，依次完成站立和跳舞的指令", "playroom",
+  ["a_stand", "a_dance", "a_sit"], a => {
+    const cards = [
+      rep("a_stand", "ico:🧍+⬆️:#EDF9F3:#BFE5D5", ["stand", "站起来"]),
+      rep("a_dance", "ico:💃:#EDF9F3:#BFE5D5", ["dance", "跳舞"]),
+      rep("a_sit", "ico:🧘+⬇️:#EDF9F3:#BFE5D5", ["sit", "坐下"]),
+    ];
+    a.pair("move_and_dance_picture",
+      "动作卡排练",
+      "audio_picture",
+      ["Match the action you hear to a movement card.", "听动作，找到相应的动作卡。"],
+      ["Time to move to the music!", "跟着音乐动起来吧！"],
+      [
+        [cards[0], "a_stand"],
+        [cards[1], "a_dance"],
+        [cards[2], "a_sit"]
+      ]);
+    a.follow("move_and_dance_follow",
+      "两拍小舞蹈",
+      ["First stand up. Then dance to the music.", "先站起来，再跟着音乐跳舞。"],
+      ["Get on your feet before you move to the beat.", "先站稳，再随着节拍动起来。"],
+      ["We stood up and danced together!", "我们站起来，一起跳了舞！"],
+      null,
+      cards,
+      ["a_stand", "a_dance"],
+      ["a_stand", "a_dance"]);
+  });
+
 // Stage 4 · reply cards are neutral and every choice is spoken.
 episode(4, 1, 'party_cake', '生日蛋糕与道谢', 'Birthday Cake Manners', '收到蛋糕时道谢，尝一口后说出感受', 'kitchen',
   ['p_thankyou', 'p_youre_welcome', 'p_please', 'f_yummy'], a => {
@@ -495,6 +775,57 @@ episode(4, 6, 'clean_cozy', '洗干净，暖乎乎', 'Clean and Cozy', '对比�
       [shirts.dirty, shirts.clean], 'clean_shirt', ['f_clean']);
   });
 
+episode(4, 7, "feelings_opposites", "传递小毛巾", "The Towel Experiment", "辨认触感和状态，用生活情境区分干湿", "family",
+  ["f_wet", "f_dry", "f_heavy"], a => {
+    const cards = [
+      rep("f_wet", "ico:🧦+💦:#FFF6E7:#F6D4A0", ["wet", "湿的"]),
+      rep("f_dry", "ico:🧺+☀️:#FFF6E7:#F6D4A0", ["dry", "干的"]),
+      rep("f_heavy", "ico:📦+🏋️:#FFF6E7:#F6D4A0", ["heavy", "重的"]),
+    ];
+    a.pair("feelings_opposites_picture",
+      "听词找状态",
+      "audio_picture",
+      ["Match each describing word to its picture.", "听听描述状态的词，找到相应的图。"],
+      ["Now try the towel test.", "现在来试试小毛巾。"],
+      [
+        [cards[0], "f_wet"],
+        [cards[1], "f_dry"],
+        [cards[2], "f_heavy"]
+      ]);
+    a.contrast("feelings_opposites_contrast",
+      "刚从水里拿出来",
+      ["A towel has just fallen into the bath. Which word describes it now?", "毛巾刚掉进浴缸的水里。现在哪个词能形容它？"],
+      ["Imagine the drops falling from it.", "想想它往下滴水的样子。"],
+      ["The towel is wet. Hang it up to dry.", "毛巾湿了，把它挂起来晾干吧。"],
+      cards,
+      "f_wet",
+      ["f_wet"], { seen: ["f_wet", "f_dry", "f_heavy"] });
+  });
+
+episode(4, 8, "kind_manners", "在门口做个好客人", "A Guest at the Door", "听懂见面与进门的情境，轮流请求进门和让行", "family",
+  ["p_may_i_come_in", "p_after_you", "p_nice_to_meet_you"], a => {
+    a.pair("kind_manners_questions",
+      "门边的三句礼貌话",
+      "question_reply",
+      ["Match the words to what is happening at the door.", "听听门口发生了什么，选出合适的话。"],
+      ["A friendly visit starts at the door.", "友好的拜访从门口开始。"],
+      [
+        [null, "p_may_i_come_in", ["The door is half open and you want to enter. How do you ask first?", "门半开着，你想进去。怎么先问一声呀？"], ["May I come in?", "请问我可以进来吗？"]],
+        [null, "p_after_you", ["You’re holding the door and want the other person to go first. What do you say?", "你扶着门，想让另一个人先过去。你会说什么呀？"], ["After you!", "你先请！"]],
+        [null, "p_nice_to_meet_you", ["Someone introduces you to a new friend. How can you greet them?", "有人把一位新朋友介绍给你。你可以怎么打招呼呀？"], ["Nice to meet you!", "很高兴见到你！"]]
+      ]);
+    a.role("kind_manners_role",
+      "敲门到进门",
+      "audio_first",
+      [
+        ["Grandma", "ico:🚪+🙋:#FFF4F8:#EFCBDD", ["I hear a knock. What would you like to ask before stepping inside?", "我听见敲门声了。走进来之前，你想先问什么？"], ["Wait for an invitation.", "先等主人邀请。"], [[false, "After you!", "你先请！"], [true, "May I come in?", "请问我可以进来吗？"]]],
+        ["Grandma", "ico:🚪+👉:#FFF4F8:#EFCBDD", ["Yes! We are both at the narrow doorway. Let me go first. What could you say?", "请进！我们都走到了窄窄的门口。你想让我先过，可以怎么说？"], ["Give the other person room.", "给别人让出一点空间。"], [[true, "After you!", "你先请！"], [false, "Nice to meet you!", "很高兴见到你！"]]]
+      ],
+      ["Come in and make yourself at home.", "快进来，把这里当作自己家吧。"],
+      ["p_may_i_come_in", "p_after_you"],
+      { seen: ["p_may_i_come_in", "p_after_you"] });
+  });
+
 // Stage 5 · listen for the modifier, not just the noun.
 episode(5, 1, 'my_favorite_things', '我最喜欢的东西！', 'My Favorite Things!', '先听清问的是动物、食物、水果还是颜色，再用 My favorite… 回答', 'playroom',
   ['sp_s5_favorite_animal', 'sp_s5_favorite_color', 'sp_s5_favorite_fruit', 'sp_s5_favorite_food'], a => {
@@ -574,6 +905,64 @@ episode(5, 5, 'snack_contrast', '点心桌上的小区别', 'Snack Table Contras
     a.category('snack_drinks', '给野餐带上两样饮料', 'collect', ['Put both drinks by the picnic basket.', '把两样饮料都放到野餐篮旁边。'],
       ['What could you pour into a cup?', '哪些可以倒进杯子里？'], ['Milk and water. Now we have drinks for the picnic.', '牛奶和水。野餐有饮料喝啦。'],
       'board_picnic_basket', [rep('egg'), rep('water'), rep('milk'), rep('cake')], ['water', 'milk'], [], { seen: ['w_water', 'w_milk'] });
+  });
+
+episode(5, 6, "yummy_meals", "野餐饮料单", "Picnic Drinks", "分辨饮品和食物，给野餐挑两种饮料", "kitchen",
+  ["w_lemonade", "w_milkshake", "w_sandwich"], a => {
+    const cards = [
+      rep("w_lemonade", "ico:🍋+🥛:#FFF3EF:#FFCEC1", ["lemonade", "柠檬水"]),
+      rep("w_milkshake", "ico:🥤+🍦:#FFF3EF:#FFCEC1", ["milkshake", "奶昔"]),
+      rep("w_sandwich", "ico:🥪:#FFF3EF:#FFCEC1", ["sandwich", "三明治"]),
+    ];
+    a.pair("yummy_meals_picture",
+      "野餐点单",
+      "audio_picture",
+      ["Match each order to something on the picnic menu.", "听听点了什么，在野餐菜单上找一找。"],
+      ["The picnic orders are in.", "野餐要的东西点好啦。"],
+      [
+        [cards[0], "w_lemonade"],
+        [cards[1], "w_milkshake"],
+        [cards[2], "w_sandwich"]
+      ]);
+    a.category("yummy_meals_collect",
+      "装好饮料",
+      "collect",
+      ["Pack both drinks for the picnic.", "把野餐要喝的两种饮料都装好。"],
+      ["Which two could go in cups?", "哪两样可以装进杯子喝？"],
+      ["Lemonade and a milkshake go in the cooler.", "把柠檬水和奶昔放进冷藏箱。"],
+      "board_picnic_basket",
+      cards,
+      ["w_lemonade", "w_milkshake"],
+      ["w_lemonade", "w_milkshake"], { seen: ["w_lemonade", "w_milkshake", "w_sandwich"] });
+  });
+
+episode(5, 7, "cozy_home_rooms", "帮忙摆餐桌", "Setting Places for Dinner", "识别家居用品，找出属于另一个房间的物品", "kitchen",
+  ["w_spoon", "w_fork", "w_pillow"], a => {
+    const cards = [
+      rep("w_spoon", "ico:🥄:#FFF8EE:#ECD5B6", ["spoon", "勺子"]),
+      rep("w_fork", "ico:🍴:#FFF8EE:#ECD5B6", ["fork", "叉子"]),
+      rep("w_pillow", "ico:🛏️+☁️:#FFF8EE:#ECD5B6", ["pillow", "枕头"]),
+    ];
+    a.pair("cozy_home_rooms_picture",
+      "送回原处",
+      "audio_picture",
+      ["Listen to the names as we unpack the basket.", "拿出篮子里的东西，听名字找一找。"],
+      ["Now decide where each thing belongs.", "现在来看看它们应该放在哪里。"],
+      [
+        [cards[0], "w_spoon"],
+        [cards[1], "w_fork"],
+        [cards[2], "w_pillow"]
+      ]);
+    a.category("cozy_home_rooms_odd",
+      "哪一样要送回卧室",
+      "odd_one_out",
+      ["Which thing belongs on a bed instead of beside a dinner plate?", "哪样东西应该放回床上，其余两样才放在餐盘旁边？"],
+      ["Think about what you rest your head on.", "想想你睡觉时把头枕在哪里。"],
+      ["The pillow goes back to the bedroom.", "枕头要送回卧室。"],
+      "ico:🛏️:#FFF3E8:#EBCDAF",
+      cards,
+      ["w_pillow"],
+      ["w_pillow"], { seen: ["w_spoon", "w_fork", "w_pillow"] });
   });
 
 // Stage 6 · first answer the question, then switch roles and ask it.
@@ -711,6 +1100,30 @@ episode(6, 6, 'all_about_me', '米洛的自我介绍', 'All About Milo', '说出
     ], ['We can cut the cake now!', '现在可以切蛋糕啦！'], ['q_im_milo', 'q_im_three']);
   });
 
+episode(6, 7, "daily_questions", "泳池边的一问一答", "Questions at the Pool", "听清问的是能力、物品归属还是需要，练习用完整的话回答", "family",
+  ["q_can_swim", "q_shoes_mine", "q_need_towel"], a => {
+    a.pair("daily_questions_match",
+      "泳池边在问什么",
+      "question_reply",
+      ["Match each poolside question with a reply.", "听泳池边的问题，给每个问题配上回答。"],
+      ["Now we know who can swim and what to pack.", "我们知道谁会游泳，也知道该带什么了。"],
+      [
+        [null, "q_can_swim", ["You just got across the pool on your own. A friend asks, “Can you swim?”", "你刚自己游到了泳池另一边。朋友问：“你会游泳吗？”"], ["Yes, I can swim!", "是呀，我会游泳！"]],
+        [null, "q_shoes_mine", ["Your name is on both shoes. “Whose shoes are these?”", "两只鞋上都写着你的名字。大人问：“这是谁的鞋呀？”"], ["They are mine!", "这双鞋是我的！"]],
+        [null, "q_need_towel", ["You just climbed out of the pool and need to dry off. “What do you need?”", "你刚从泳池里上来，想把身子擦干。大人问：“你需要什么呀？”"], ["I need a towel!", "我需要一条毛巾！"]]
+      ]);
+    a.role("daily_questions_role",
+      "游完泳，收好东西",
+      "audio_first",
+      [
+        ["Dad", "ico:🧺+🫴:#F0F6FF:#C8D9F4", ["You just climbed out of the water. What do you need to dry off?", "你刚从水里上来。你需要什么来擦干身体？"], ["Think about the wet drops on your arms.", "看看胳膊上的水珠。"], [[false, "They are mine!", "这双鞋是我的！"], [true, "I need a towel!", "我需要一条毛巾！"]]],
+        ["Dad", "ico:👟+🏷️:#F0F6FF:#C8D9F4", ["Here you go. These shoes have your name inside. Whose shoes are they?", "给你。这双鞋里写着你的名字。它们是谁的？"], ["Tell Dad who owns both shoes.", "告诉爸爸这双鞋是谁的。"], [[true, "They are mine!", "这双鞋是我的！"], [false, "Yes, I can swim!", "是呀，我会游泳！"]]]
+      ],
+      ["All dry, shoes on. Time to go home!", "擦干了，穿好鞋。我们回家吧！"],
+      ["q_need_towel", "q_shoes_mine"],
+      { seen: ["q_need_towel", "q_shoes_mine"] });
+  });
+
 // Stage 7 · familiar pictures support new words; jobs and places are heard in
 // full, parallel question/reply pairs.
 episode(7, 1, 'who_helps', '社区好帮手', 'Who Helps Around Town?', '根据大家做的事情找出合适的帮手', 'family',
@@ -788,6 +1201,92 @@ episode(7, 4, 'cozy_home', '在家读读每周计划', 'A Cozy Home and a Weekly
         ['Listen for what happens after Friday.', '想想星期五之后安排了什么。'],
         [[false, 'We’ll go to class.', '我们要去上课。'], [false, 'We’ll have story night.', '我们晚上要读故事。'], [true, 'We’ll go to the park.', '我们要去公园。']]],
     ], ['Our plan is on the fridge.', '计划贴到冰箱上啦。'], ['s7_friday', 's7_sunday']);
+  });
+
+episode(7, 5, "ocean_and_safari", "给动物安排栖息地", "Build a Wildlife Exhibit", "辨认动物，在海洋展区挑选两种合适的动物", "park",
+  ["s7_octopus", "s7_dolphin", "s7_zebra"], a => {
+    const cards = [
+      rep("s7_octopus", "ico:🐙:#FFF7E6:#FFD699", ["octopus", "章鱼"]),
+      rep("s7_dolphin", "ico:🐬:#FFF7E6:#FFD699", ["dolphin", "海豚"]),
+      rep("s7_zebra", "zebra", ["zebra", "斑马"]),
+    ];
+    a.pair("ocean_and_safari_picture",
+      "动物园语音导览",
+      "audio_picture",
+      ["Match the guide’s words to the animals in the exhibit.", "听导游报名，找出展区里的动物。"],
+      ["Our animal signs are ready.", "动物介绍牌做好了。"],
+      [
+        [cards[0], "s7_octopus"],
+        [cards[1], "s7_dolphin"],
+        [cards[2], "s7_zebra"]
+      ]);
+    a.category("ocean_and_safari_collect",
+      "谁住进海洋馆",
+      "collect",
+      ["Choose both animals for the ocean exhibit.", "为海洋展区选出两种动物。"],
+      ["Think about which animals spend their lives in water.", "想想哪两种动物一生都在水中生活。"],
+      ["The octopus and the dolphin belong in the ocean exhibit.", "章鱼和海豚都可以放在海洋展区。"],
+      "ico:🌊:#E7F8FF:#AEDAF2",
+      cards,
+      ["s7_octopus", "s7_dolphin"],
+      ["s7_octopus", "s7_dolphin"], { seen: ["s7_octopus", "s7_dolphin", "s7_zebra"] });
+  });
+
+episode(7, 6, "bugs_and_garden", "花园观察队", "Garden Detectives", "辨认三种小动物，根据足的数量区分蜘蛛和昆虫", "park",
+  ["s7_ant", "s7_dragonfly", "s7_spider"], a => {
+    const cards = [
+      rep("s7_ant", "ico:🐜:#FFF7E6:#FFD699", ["ant", "蚂蚁"]),
+      rep("s7_dragonfly", "ico:🪽+🪷:#FFF7E6:#FFD699", ["dragonfly", "蜻蜓"]),
+      rep("s7_spider", "ico:🕷️:#FFF7E6:#FFD699", ["spider", "蜘蛛"]),
+    ];
+    a.pair("bugs_and_garden_picture",
+      "微观观察卡",
+      "audio_picture",
+      ["Match each garden visitor to the name you hear.", "听听名字，找出花园里的小访客。"],
+      ["Three little visitors in our notebook.", "观察簿上记下了三个小访客。"],
+      [
+        [cards[0], "s7_ant"],
+        [cards[1], "s7_dragonfly"],
+        [cards[2], "s7_spider"]
+      ]);
+    a.category("bugs_and_garden_odd",
+      "谁比昆虫多两条腿",
+      "odd_one_out",
+      ["Two are insects. Which visitor has eight legs instead of six?", "其中两个是昆虫。哪个小访客有八条腿？"],
+      ["Count the legs on each side.", "数一数身体两边各有几条腿。"],
+      ["A spider has eight legs. Ants and dragonflies have six.", "蜘蛛有八条腿，蚂蚁和蜻蜓各有六条。"],
+      "ico:🔎:#E9FFEC:#BCDFAF",
+      cards,
+      ["s7_spider"],
+      ["s7_spider"], { seen: ["s7_ant", "s7_dragonfly", "s7_spider"] });
+  });
+
+episode(7, 7, "counting_calendar", "这周的值日表", "Our Weekly Roster", "认读星期，用前一天和后一天的线索完成值日表", "family",
+  ["s7_tuesday", "s7_wednesday", "s7_thursday"], a => {
+    const cards = [
+      rep("s7_tuesday", "ico:📅+2️⃣:#EFFAF2:#BFEEC7", ["Tuesday", "星期二"]),
+      rep("s7_wednesday", "ico:📅+3️⃣:#EFFAF2:#BFEEC7", ["Wednesday", "星期三"]),
+      rep("s7_thursday", "ico:📅+4️⃣:#EFFAF2:#BFEEC7", ["Thursday", "星期四"]),
+    ];
+    a.pair("counting_calendar_picture",
+      "给日历贴标签",
+      "audio_picture",
+      ["Match the days to their places on the calendar.", "听日期，找到日历上相应的一天。"],
+      ["The middle of our week is ready.", "一周中间几天的标签贴好了。"],
+      [
+        [cards[0], "s7_tuesday"],
+        [cards[1], "s7_wednesday"],
+        [cards[2], "s7_thursday"]
+      ]);
+    a.follow("counting_calendar_follow",
+      "先后两次值日",
+      ["Your first turn is the day after Monday. Your next turn is the day after Wednesday. Mark them in order.", "你第一次值日在星期一的后一天，下一次在星期三的后一天。按顺序标出来。"],
+      ["Start by counting one day past Monday.", "先从星期一往后数一天。"],
+      ["Tuesday first, then Thursday.", "先是星期二，然后是星期四。"],
+      null,
+      cards,
+      ["s7_tuesday", "s7_thursday"],
+      ["s7_tuesday", "s7_thursday"]);
   });
 
 // Stage 8 · same-object spatial contrasts; CVC context art is revealed only
@@ -876,6 +1375,28 @@ episode(8, 4, 'en_ug_ip_words', '三个短元音的拼读工坊', 'The -en, -ug 
       'shirt', 'zip', 's8_zip', ['z', 'i', 'p'], ['i', 'p', 'z', 'e']);
   });
 
+episode(8, 5, "phonics_families", "换一个元音，读两个词", "Change the Middle Sound", "保留首尾音，听辨短 a 与短 i，拼出 pan 和 pin", "playroom",
+  ["s8_pan", "s8_pin"], a => {
+    a.blend("phonics_families_pan",
+      "听音拼出平底锅",
+      ["Listen to the word. Build it from its three sounds.", "听单词，把三个音按顺序拼起来。"],
+      ["Pan. We cook in a pan.", "Pan，平底锅。我们用它做饭。"],
+      "ico:🍳:#FFFBE6:#FFE599",
+      "pan",
+      "s8_pan",
+      ["p", "a", "n"],
+      ["i", "p", "n", "a"]);
+    a.blend("phonics_families_pin",
+      "中间换一个音",
+      ["Keep the first and last sounds. Listen for the new middle sound.", "首尾的音不变，听听中间换成了什么音。"],
+      ["Pin. A pin holds two pieces of cloth together.", "Pin，别针。别针能把两块布别在一起。"],
+      "ico:🧷:#FFFBE6:#FFE599",
+      "pin",
+      "s8_pin",
+      ["p", "i", "n"],
+      ["n", "a", "i", "p"]);
+  });
+
 // Stage 9 · one actor performing different actions; everyday plans support
 // now-versus-usually language without making a picture carry the tense alone.
 episode(9, 1, 'read_today', '米娅忙碌的一天', 'Mia’s Busy Day', '先说米娅正在做什么，再用 I am… 说自己正在做的事', 'bedroom',
@@ -943,6 +1464,63 @@ episode(9, 3, 'morning_routine', '早晨的两步准备', 'Before the School Bus
         [null, 'sp_s9_seven_oclock', ['What time is it?', '现在几点呀？'], ["It's seven o'clock.", '现在七点整。']],
         [null, 's9_go_school', ['What do you do every weekday morning?', '上学日的早上你都会做什么呀？'], ['I go to school every day.', '我每天去上学。']],
       ]);
+  });
+
+episode(9, 4, "school_art_sports", "给社团分教具", "Supplies for Club Day", "听辨学校用品，给音乐社团挑出乐器", "playroom",
+  ["s9_violin", "s9_guitar", "s9_paintbrush"], a => {
+    const cards = [
+      rep("s9_violin", "ico:🎻:#EDF7FF:#BDDFFF", ["violin", "小提琴"]),
+      rep("s9_guitar", "ico:🎸:#EDF7FF:#BDDFFF", ["guitar", "吉他"]),
+      rep("s9_paintbrush", "ico:🖌️:#EDF7FF:#BDDFFF", ["paintbrush", "画笔"]),
+    ];
+    a.pair("school_art_sports_picture",
+      "社团领物处",
+      "audio_picture",
+      ["Listen and match each supply to its label.", "听听名称，为社团用品找标签。"],
+      ["All the club supplies have labels.", "社团用品都有标签啦。"],
+      [
+        [cards[0], "s9_violin"],
+        [cards[1], "s9_guitar"],
+        [cards[2], "s9_paintbrush"]
+      ]);
+    a.category("school_art_sports_collect",
+      "音乐组领物品",
+      "collect",
+      ["Music club is starting. Pick both string instruments.", "音乐社团要开始活动了。选出两件弦乐器。"],
+      ["Look for the strings that make the sound.", "找找能振动发声的琴弦。"],
+      ["The violin and the guitar go to music club.", "小提琴和吉他送到音乐社团。"],
+      "ico:🎼:#FFF0FB:#EDC2EC",
+      cards,
+      ["s9_violin", "s9_guitar"],
+      ["s9_violin", "s9_guitar"], { seen: ["s9_violin", "s9_guitar", "s9_paintbrush"] });
+  });
+
+episode(9, 5, "chores_and_health", "出门前照顾小家", "Before We Leave Home", "辨认家务，按宠物和植物的需要安排两件事", "bedroom",
+  ["s9_water_the_plants", "s9_feed_the_pet", "s9_fold_the_clothes"], a => {
+    const cards = [
+      rep("s9_water_the_plants", "ico:🪴+💦:#FFF6EB:#FFD9A8", ["water the plants", "给植物浇水"]),
+      rep("s9_feed_the_pet", "ico:🐕+🥣:#FFF6EB:#FFD9A8", ["feed the pet", "喂宠物"]),
+      rep("s9_fold_the_clothes", "ico:👕+👐:#FFF6EB:#FFD9A8", ["fold the clothes", "叠衣服"]),
+    ];
+    a.pair("chores_and_health_picture",
+      "家务分工卡",
+      "audio_picture",
+      ["Match each job to its chore card.", "听家务名称，找到相应的分工卡。"],
+      ["Check the list before we leave.", "出门前检查一下清单。"],
+      [
+        [cards[0], "s9_water_the_plants"],
+        [cards[1], "s9_feed_the_pet"],
+        [cards[2], "s9_fold_the_clothes"]
+      ]);
+    a.follow("chores_and_health_follow",
+      "先喂宠物，再照顾植物",
+      ["First fill the pet’s food bowl. Then give the thirsty plants a drink.", "先给宠物的食盆装上食物，再给缺水的植物浇水。"],
+      ["Who is hungry, and what needs water?", "谁饿了？什么需要水？"],
+      ["The pet has food and the plants have water.", "宠物有吃的，植物也浇过水了。"],
+      null,
+      cards,
+      ["s9_feed_the_pet", "s9_water_the_plants"],
+      ["s9_feed_the_pet", "s9_water_the_plants"]);
   });
 
 // Stage 10 · use the forecast and landmarks to decide what to do next.
@@ -1020,6 +1598,34 @@ episode(10, 4, 'weather_and_why', '先聊天气，再说为什么', 'Zoo Weather
       ]);
   });
 
+episode(10, 5, "seasons_months_places", "雨天的两站行程", "Errands on a Rainy Morning", "根据办事目的理解地点名称，按顺序规划行程", "park",
+  ["s10_post_office", "s10_bakery", "s10_hotel"], a => {
+    const cards = [
+      rep("s10_post_office", "ico:🏤:#EEF7FF:#C2E2FF", ["post office", "邮局"]),
+      rep("s10_bakery", "ico:🥖+🏪:#EEF7FF:#C2E2FF", ["bakery", "面包店"]),
+      rep("s10_hotel", "ico:🏨:#EEF7FF:#C2E2FF", ["hotel", "酒店"]),
+    ];
+    a.pair("seasons_months_places_picture",
+      "街上的招牌",
+      "audio_picture",
+      ["Listen to the place names and find their signs.", "听地点名称，找出街上的招牌。"],
+      ["Three stops on our street map.", "街道地图上有三个地点。"],
+      [
+        [cards[0], "s10_post_office"],
+        [cards[1], "s10_bakery"],
+        [cards[2], "s10_hotel"]
+      ]);
+    a.follow("seasons_months_places_follow",
+      "先寄信，再买面包",
+      ["Mail this letter first. Then buy a loaf fresh from the oven.", "先寄出这封信，再去买一条刚出炉的面包。"],
+      ["Think about what people do at each place.", "想想人们到每个地方做什么。"],
+      ["Post office first, bakery second. Let’s head home!", "先到邮局，再到面包店。现在回家吧！"],
+      null,
+      cards,
+      ["s10_post_office", "s10_bakery"],
+      ["s10_post_office", "s10_bakery"]);
+  });
+
 // Stage 11 · the same action is recalled, underway, or planned. Comparative
 // taste is explicitly reported by a character, never inferred from fruit art.
 const readingTimeline = [
@@ -1084,6 +1690,30 @@ episode(11, 3, 'what_happened', '听一听事情的前因后果', 'What Happened
         ['The juice is still on the table.', '果汁还在桌子上。'],
         [[false, 'I’ll pour more on the table.', '我要再倒一点在桌上。'], [true, 'I’ll wipe the table.', '我会把桌子擦干净。'], [false, 'I’ll water the flowers.', '我要给花浇水。']]],
     ], ['The table is dry again.', '桌子又干啦。'], ['s11_spilled_juice']);
+  });
+
+episode(11, 4, "adventures_and_feelings", "从营地寄来的明信片", "Postcards from Camp", "从露营对话中区分过去的经历、未来的邀请和原因", "park",
+  ["s11_last_weekend_we_went_camping", "s11_will_you_come_to_my_birthday_party", "s11_because_it_gets_dark_in_the_tent", "s11_why_did_you_bring_a_flashlight"], a => {
+    a.pair("adventures_and_feelings_questions",
+      "给三张明信片配话",
+      "question_reply",
+      ["Match each message to the postcard that answers it.", "听每条留言，选出能回应它的明信片。"],
+      ["A memory, an invitation and a reason!", "一段回忆、一份邀请，还有一个理由！"],
+      [
+        [null, "s11_last_weekend_we_went_camping", ["Tell me about the tent trip you took on your last days off.", "上次放假，你们带着帐篷出游了。能讲讲那次活动吗？"], ["Last weekend, we went camping.", "上周末，我们去露营了。"]],
+        [null, "s11_will_you_come_to_my_birthday_party", ["How can you invite a friend to celebrate the day you were born?", "你想请朋友一起来庆祝你出生的日子，可以怎么邀请？"], ["Will you come to my birthday party?", "你愿意来参加我的生日派对吗？"]],
+        [null, "s11_because_it_gets_dark_in_the_tent", ["Why will we need a light inside our shelter after sunset?", "太阳落山以后，为什么我们待在露营的帐篷里会用到灯？"], ["Because it gets dark in the tent!", "因为帐篷里会变暗呀！"]]
+      ]);
+    a.role("adventures_and_feelings_role",
+      "讲讲帐篷里的夜晚",
+      "text_audio",
+      [
+        ["Friend", "ico:🏕️+📆:#FFF2F6:#FFD0DF", ["I saw a tent in your photo. What did you do last weekend?", "我看见照片里有帐篷。你们上周末做了什么？"], ["Tell me about the trip that already happened.", "说说已经结束的那次旅行。"], [[false, "Will you come to my birthday party?", "你愿意来参加我的生日派对吗？"], [true, "Last weekend, we went camping.", "上周末，我们去露营了。"], [false, "Why did you bring a flashlight?", "你为什么带了手电筒？"]]],
+        ["Friend", "ico:⛺+🌑:#FFF2F6:#FFD0DF", ["That explains the tent! Why did you take a flashlight inside?", "原来如此！你为什么要把手电筒带进帐篷呢？"], ["Explain what it is like inside after sunset.", "说说太阳下山后帐篷里是什么样。"], [[true, "Because it gets dark in the tent!", "因为帐篷里会变暗呀！"], [false, "Why did you bring a flashlight?", "你为什么带了手电筒？"], [false, "Last weekend, we went camping.", "上周末，我们去露营了。"]]]
+      ],
+      ["Now I can picture your night at camp.", "现在我能想象你在营地过夜的样子了。"],
+      ["s11_last_weekend_we_went_camping", "s11_because_it_gets_dark_in_the_tent"],
+      { seen: ["s11_last_weekend_we_went_camping", "s11_because_it_gets_dark_in_the_tent"] });
   });
 
 // Stage 12 · lists, spoken commitments and real handoffs make the final reply
@@ -1153,6 +1783,30 @@ episode(12, 3, 'earth_heroes', '小小地球帮手', 'Earth Heroes', '先照顾�
         ['The bottles are not needed for watering anymore.', '空瓶不需要再用来浇水了。'],
         [[true, 'Into the recycling bin.', '放进回收箱。'], [false, 'Under the small tree.', '放到小树底下。'], [false, 'On the flower bed.', '放在花坛上。']]],
     ], ['The plants have water and the garden is tidy.', '花和树浇好啦，花园也整整齐齐。'], ['s12_water_plants', 's12_recycle']);
+  });
+
+episode(12, 4, "world_science_dreams", "探索展上的小讲解员", "Young Guides at the Discovery Fair", "回答有关地球、古生物和海洋探索的问题，再用自己的话介绍展台", "playroom",
+  ["s12_we_live_on_planet_earth", "s12_dinosaurs_lived_a_long_time_ago", "s12_i_want_to_explore_the_deep_ocean"], a => {
+    a.pair("world_science_dreams_questions",
+      "给科学展台配讲解词",
+      "question_reply",
+      ["Listen to the visitors. Match each question to a guide’s reply.", "听参观者提问，给每个问题配上讲解员的回答。"],
+      ["Our visitors have a guide for each exhibit.", "参观者在每个展台都听到了讲解。"],
+      [
+        [null, "s12_we_live_on_planet_earth", ["Which planet in the solar system do we call home?", "在太阳系里，我们的家在哪颗行星上？"], ["We live on Planet Earth.", "我们生活在地球上。"]],
+        [null, "s12_dinosaurs_lived_a_long_time_ago", ["When did the dinosaurs whose bones we see in museums live?", "博物馆里那些骨架的主人生活在什么时候？"], ["Dinosaurs lived a long time ago.", "恐龙生活在很久以前。"]],
+        [null, "s12_i_want_to_explore_the_deep_ocean", ["If you had a submarine, what adventure would you like to try beneath the waves?", "如果你有一艘潜水艇，你最想去海面下做什么？"], ["I want to explore the deep ocean.", "我想探索深海。"]]
+      ]);
+    a.role("world_science_dreams_role",
+      "从化石馆走向海洋馆",
+      "text_audio",
+      [
+        ["Visitor", "ico:🦖+🦴:#FFF7EE:#FFD8AD", ["This fossil looks like a huge foot. When did the animal that made it live?", "这块化石看起来像一只巨大的脚。留下它的动物生活在什么时候？"], ["Think about time, not the size of the footprint.", "想想它生活的年代。"], [[false, "We live on Planet Earth.", "我们生活在地球上。"], [true, "Dinosaurs lived a long time ago.", "恐龙生活在很久以前。"], [false, "I want to explore the deep ocean.", "我想探索深海。"]]],
+        ["Visitor", "ico:🤿+🌊:#FFF7EE:#FFD8AD", ["Our next exhibit is a submarine. Where would you like to explore in it?", "下一个展品是潜水艇。你想坐着它去哪里探索？"], ["Where could a submarine take a young explorer?", "潜水艇可以把小探险家带到哪里？"], [[true, "I want to explore the deep ocean.", "我想探索深海。"], [false, "Dinosaurs lived a long time ago.", "恐龙生活在很久以前。"], [false, "We live on Planet Earth.", "我们生活在地球上。"]]]
+      ],
+      ["From ancient footprints to the deep sea, there is so much to discover.", "从古老的脚印到深海，有好多东西等着我们去发现。"],
+      ["s12_dinosaurs_lived_a_long_time_ago", "s12_i_want_to_explore_the_deep_ocean"],
+      { seen: ["s12_dinosaurs_lived_a_long_time_ago", "s12_i_want_to_explore_the_deep_ocean"] });
   });
 
 function freezeTree(value) {

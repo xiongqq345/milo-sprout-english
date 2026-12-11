@@ -91,13 +91,15 @@ export function renderMilo(mood = 'happy', extraClass = '') {
   </svg>`;
 }
 
-function paintSwatch(fill, stroke) {
+function paintSwatch(fill, stroke, metallic = false) {
+  const shine = metallic ? `<path d="M130 68 l3 9 9 3-9 3-3 9-3-9-9-3 9-3Z M65 119 l2 6 6 2-6 2-2 6-2-6-6-2 6-2Z" fill="#FFF9E9"/>` : '';
   return wrap(`
     <path d="M66 51 C80 44 89 66 103 63 C117 60 128 43 139 54 C151 65 134 76 144 87 C153 98 174 95 171 111 C168 127 147 115 138 128 C128 142 142 157 125 162 C111 167 105 145 91 146 C77 147 62 165 51 152 C41 139 58 128 51 115 C44 103 26 104 31 90 C36 76 54 88 61 74 C66 64 54 57 66 51 Z"
       fill="${fill}" stroke="${stroke}" stroke-width="4" stroke-linejoin="round"/>
     <circle cx="45" cy="57" r="6" fill="${fill}"/>
     <circle cx="158" cy="142" r="7" fill="${fill}"/>
     <path d="M74 101 Q83 83 105 83" fill="none" stroke="#FFF" stroke-opacity=".72" stroke-width="6" stroke-linecap="round"/>
+    ${shine}
   `, '#FFF9EE', '#EFDFC5');
 }
 
@@ -1066,7 +1068,73 @@ function townMapBoard() {
   `, ...panelGarden);
 }
 
+// Rounded numeral strokes keep counting cards independent of installed fonts.
+const NUMERAL_PATHS = [
+  'M20 5 C0 5 0 55 20 55 S40 5 20 5 Z',
+  'M8 16 L21 5 V55 M10 55 H32',
+  'M5 17 Q7 4 21 5 Q38 6 33 22 Q30 30 5 55 H35',
+  'M6 11 Q30 -4 33 13 Q36 25 19 29 Q37 29 34 43 Q31 61 5 51',
+  'M29 55 V5 L3 39 H37',
+  'M34 6 H9 L6 29 Q20 19 31 29 Q44 47 26 54 Q15 59 5 50',
+  'M30 6 Q7 9 5 36 C3 61 36 61 35 39 C34 19 10 20 5 36',
+  'M4 6 H36 L14 55',
+  'M20 29 C-1 24 2 4 20 5 C39 4 41 23 20 29 C-3 35 2 57 20 55 C40 57 43 36 20 29 Z',
+  'M10 55 Q32 48 34 23 C36 -2 4 -1 5 21 C6 40 29 39 34 23',
+];
+
+function numberBadge(value, fill, stroke) {
+  const digits = String(value).split('');
+  const scale = digits.length === 3 ? 0.78 : digits.length === 2 ? 1.12 : 1.48;
+  const width = 40 + (digits.length - 1) * 47;
+  const strokes = digits.map((digit, index) =>
+    `<path transform="translate(${index * 47} 0)" d="${NUMERAL_PATHS[digit]}"/>`).join('');
+  return wrap(`<circle cx="100" cy="100" r="64" fill="${fill}" stroke="${stroke}" stroke-width="5"/>
+    <g transform="translate(100 100) scale(${scale}) translate(${-width / 2} -30)"
+      fill="none" stroke="#FFF" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">${strokes}</g>`,
+    '#FFF9EE', '#EFDFC5');
+}
+
+function rainbowSwatch() {
+  const arcs = ['#EB595F', '#F79343', '#F8CE4E', '#5DBB73', '#53A9DB', '#926ACA'].map((color, i) => {
+    const r = 72 - i * 9;
+    return `<path d="M${100-r} 138 a${r} ${r} 0 0 1 ${2*r} 0" fill="none" stroke="${color}" stroke-width="10" stroke-linecap="round"/>`;
+  });
+  return wrap(arcs.join(''), '#EFFAFF', '#C6E3EF');
+}
+
 const ART = {
+  pink: () => paintSwatch('#FF96BB', '#BE517E'),
+  purple: () => paintSwatch('#9C63CF', '#633B92'),
+  orange_color: () => paintSwatch('#FF963B', '#BF601E'),
+  brown: () => paintSwatch('#995F3C', '#643E29'),
+  black: () => paintSwatch('#252931', '#14161B'),
+  white: () => paintSwatch('#FFFFFF', '#778592'),
+  gray: () => paintSwatch('#868B92', '#555B63'),
+  gold: () => paintSwatch('#DBAA29', '#A87913', true),
+  silver: () => paintSwatch('#C3CCD5', '#778798', true),
+  light_blue: () => paintSwatch('#9AD9F8', '#60A6CB'),
+  dark_green: () => paintSwatch('#22643E', '#17472D'),
+  rainbow_swatch: rainbowSwatch,
+  num_0: () => numberBadge(0, '#447EC1', '#315F92'),
+  num_11: () => numberBadge(11, '#179278', '#176D61'),
+  num_13: () => numberBadge(13, '#9460B5', '#684683'),
+  num_14: () => numberBadge(14, '#447EC1', '#315F92'),
+  num_15: () => numberBadge(15, '#179278', '#176D61'),
+  num_16: () => numberBadge(16, '#9460B5', '#684683'),
+  num_17: () => numberBadge(17, '#447EC1', '#315F92'),
+  num_18: () => numberBadge(18, '#179278', '#176D61'),
+  num_19: () => numberBadge(19, '#9460B5', '#684683'),
+  num_30: () => numberBadge(30, '#447EC1', '#315F92'),
+  num_40: () => numberBadge(40, '#179278', '#176D61'),
+  num_50: () => numberBadge(50, '#9460B5', '#684683'),
+  num_60: () => numberBadge(60, '#447EC1', '#315F92'),
+  num_100: () => numberBadge(100, '#179278', '#176D61'),
+  shape_circle: () => wrap('<circle cx="100" cy="100" r="57" fill="#7FCAC4" stroke="#327D79" stroke-width="5" stroke-linejoin="round"/>'),
+  shape_square: () => wrap('<rect x="45" y="45" width="110" height="110" rx="2" fill="#7FCAC4" stroke="#327D79" stroke-width="5" stroke-linejoin="round"/>'),
+  shape_triangle: () => wrap('<path d="M100 40 L165 151 H35 Z" fill="#7FCAC4" stroke="#327D79" stroke-width="5" stroke-linejoin="round"/>'),
+  shape_rectangle: () => wrap('<rect x="32" y="62" width="136" height="76" rx="2" fill="#7FCAC4" stroke="#327D79" stroke-width="5" stroke-linejoin="round"/>'),
+  shape_heart: () => wrap('<path d="M100 157 Q33 111 37 77 C40 40 83 40 100 69 C119 40 161 40 164 77 Q168 111 100 157 Z" fill="#F58A94" stroke="#AD5565" stroke-width="5" stroke-linejoin="round"/>'),
+  shape_oval: () => wrap('<ellipse cx="100" cy="100" rx="68" ry="44" fill="#7FCAC4" stroke="#327D79" stroke-width="5" stroke-linejoin="round"/>'),
   __proto__: null,
   height_tall: () => blockTower(4),
   height_short: () => blockTower(1),

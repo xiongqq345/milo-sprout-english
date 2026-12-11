@@ -26,7 +26,18 @@ import {
   resetAllProgress,
   saveState,
 } from './storage.js';
-import { buildPreviewActivity, createAdaptiveSession, getCurrentStageInfo, getStageActivityMatrix, isScoredActivity } from './engine.js';
+import {
+  buildPreviewActivity, createAdaptiveSession, getCurrentStageInfo, getStageActivityMatrix, isScoredActivity,
+  createPlazaCategorySession, getWeakItems, createWeaknessSession, createStageAssessment, evaluateStageAssessment,
+  createAssessmentReview, applyStagePlacement, createVocabEstimateQuiz, computeQuizVocabEstimate, estimateVocabulary,
+  LEARNING_ITEMS_BY_ID,
+} from './engine.js';
+import { buildPlazaCategories, PLAZA_CATEGORIES, PLAZA_EXTRA_WORDS, getPlazaAudioWords } from './plaza_catalog.js';
+import * as membership from './membership.js';
+import {
+  isVipSystemEnabled, getMembershipStatus, canAccessVipFeature, openVipRedemptionDialog as openVipRedeemModal,
+  syncMembershipFromAliyun, VIP_FEATURES, MEMBERSHIP_PLANS,
+} from './membership.js';
 
 const appEl = document.getElementById('app');
 const confettiEl = document.getElementById('confetti-layer');
@@ -164,13 +175,24 @@ function cycleSpeechRate() {
 // Expose tiny debug hook for E2E tests (e.g. fast-forwarding timer)
 window.__MILO_DEBUG__ = {
   getState: () => state,
+  membership: { ...membership, openVipRedeemModal, setVipRuntimeOverrideForTests(override) {
+    membership.setVipRuntimeOverrideForTests(override?.systemEnabled ?? override);
+    if (byId('btn-close-parent')) openParentPanel();
+  } },
+  buildPlazaCategories: (items = CURRICULUM, progress = state.progress) => buildPlazaCategories(items, progress),
+  PLAZA_CATEGORIES, PLAZA_EXTRA_WORDS, getPlazaAudioWords: (items = CURRICULUM) => getPlazaAudioWords(items),
+  createPlazaCategorySession, createStageAssessment,
+  getWeakItems: (snapshot = state) => getWeakItems(snapshot),
+  estimateVocabulary: (snapshot = state) => estimateVocabulary(snapshot),
+  createWeaknessSession: (snapshot = state, opts) => createWeaknessSession(snapshot, opts),
+  createVocabEstimateQuiz: (snapshot = state, opts) => createVocabEstimateQuiz(snapshot, opts),
   getSession: () => activeSession,
   getDisplayedActivity: () => displayedActivity,
   getStageActivityMatrix,
   buildPreviewActivity,
   openPreview,
   forceTimeUp: () => {
-    if (activeSession) {
+    if (activeSession && mode === 'practice') {
       activeSession.startedAt = Date.now() - activeSession.targetDurationMs - 1000;
       updateTopbarProgress();
     }
@@ -288,7 +310,7 @@ function renderHome() {
     ? learned
         .slice(0, 8)
         .map(([id]) => {
-          const item = CURRICULUM_BY_ID[id];
+          const item = LEARNING_ITEMS_BY_ID[id];
           if (!item) return '';
           return `<button class="mini-word-chip" data-speak-id="${item.id}" type="button">
             <span class="mini-art">${renderArt(item.art, item.word)}</span>
@@ -304,7 +326,8 @@ function renderHome() {
         <div class="brand-row">
           <div class="brand-pill">${icon('sprout', 22)} <span>Milo 英语</span></div>
           <div class="brand-actions">
-            <button class="icon-chip-btn" id="btn-stickers" type="button" aria-label="贴纸本 (${learned.length})">${icon('book')} <span>贴纸本 (${learned.length})</span></button>
+            <button class="icon-chip-btn" id="btn-plaza" type="button" aria-label="分类广场" title="分类广场">${icon('grid')} <span>分类广场</span></button>
+            <button class="icon-chip-btn" id="btn-stickers" type="button" aria-label="贴纸本 (${learned.length})">${icon('book')} <span>贴纸本</span></button>
             <button class="icon-chip-btn" id="btn-parent" type="button" aria-label="家长">${icon('parent')} <span>家长</span></button>
           </div>
         </div>
@@ -424,11 +447,12 @@ function renderHome() {
     btn.addEventListener('click', () => {
       unlockAudio();
       SFX.pop();
-      const item = CURRICULUM_BY_ID[btn.dataset.speakId];
+      const item = LEARNING_ITEMS_BY_ID[btn.dataset.speakId];
       if (item) playClip(`${item.id}__word`, item.anchorWord || item.word);
     });
   });
 
+  byId('btn-plaza').addEventListener('click', () => { unlockAudio(); openPlaza(); });
   document.getElementById('btn-stickers')?.addEventListener('click', () => {
     unlockAudio();
     SFX.pop();
@@ -461,6 +485,16 @@ function startSession(minutes) {
   qTimerInterval = setInterval(() => {
     if (activeSession === session) updateTopbarProgress();
   }, 500);
+}
+
+function startQuestionSession(session) {
+  if (!session) return;
+  clearSessionTimers();
+  unlockAudio();
+  mode = session.mode;
+  activeSession = session;
+  sessionCleanStreak = questionsSincePraise = 0;
+  mountPlayScreen();
 }
 
 function openPreview(stageId, actType, itemIdx = 0, opts = {}) {
@@ -518,7 +552,7 @@ function mountPlayScreen(firstActivity) {
         <div class="rainbow-track">
           <div class="rainbow-fill" id="rainbow-fill" style="width:0%"></div>
         </div>
-        <div class="star-counter" id="star-counter">${icon('star-fill', 22, 'gold-icon')} <span id="star-num">0</span></div>
+        <div class="star-counter" id="star-counter">${mode === 'practice' ? icon('star-fill', 22, 'gold-icon') : escapeText(activeSession.title)} <span id="star-num">0</span></div>
       </header>`}
 
       <main class="play-workspace">
@@ -536,6 +570,7 @@ function mountPlayScreen(firstActivity) {
             </button>
             <button class="audio-retry-banner" id="btn-audio-retry" type="button" hidden>${icon('speaker', 17)} 点一下听声音</button>
             ${mode === 'practice' ? `<button class="gentle-skip-btn" id="btn-activity-skip" type="button" hidden aria-label="跳过这一题">跳过 ${icon('arrow-right', 17)}</button>` : ''}
+            ${mode === 'assessment' || mode === 'vocab' ? `<button class="gentle-skip-btn" id="btn-pass-question" type="button">还不熟悉 ${icon('arrow-right', 16)}</button>` : ''}
           </div>
         </aside>
 
@@ -579,6 +614,14 @@ function mountPlayScreen(firstActivity) {
   });
 
   document.getElementById('btn-exit-play')?.addEventListener('click', () => {
+    if (mode !== 'practice') {
+      if (activeSession.isTimeUp()) { finishSession(); return; }
+      const categoryId = activeSession.categoryId;
+      renderHome();
+      if (categoryId) openPlaza(categoryId);
+      else openParentPanel();
+      return;
+    }
     if (activeSession && activeSession.completedCount > 0) {
       finishSession();
     } else {
@@ -633,7 +676,9 @@ function mountPlayScreen(firstActivity) {
     unlockAudio();
     const { clipKey, text } = getPromptZhInfo(displayedActivity);
     bubble.textContent = text || '';
-    if (mode === 'practice' && displayedActivity.type !== 'en_to_zh') qZhAssisted = qCheckpointZhAssisted = true;
+    if (mode !== 'preview' && (displayedActivity.type !== 'en_to_zh' || mode === 'assessment' || mode === 'vocab')) {
+      qZhAssisted = qCheckpointZhAssisted = true;
+    }
     playQuestionVoice([promptStep(clipKey, text, { lang: 'zh-CN' })], { owner: 'zh' });
   };
   byId('btn-zh-trans').addEventListener('click', toggleZh);
@@ -650,12 +695,20 @@ function mountPlayScreen(firstActivity) {
     if (activeSession.isTimeUp()) finishSession();
     else renderCurrentActivity();
   });
+  byId('btn-pass-question')?.addEventListener('click', () => {
+    if (qLocked || qStepBusy) return;
+    qLocked = true;
+    activeSession.completeCurrent(state, { wrongAttempts: Math.max(1, qWrongAttempts), zhAssisted: qZhAssisted, skipped: true });
+    if (activeSession.isTimeUp()) finishSession();
+    else { activeSession.advanceCurrent(); renderCurrentActivity(); }
+  });
 
   renderCurrentActivity(firstActivity);
 }
 
 function updateTopbarProgress() {
-  if (mode !== 'practice' || !activeSession || view !== 'play') return;
+  if (!activeSession || view !== 'play') return;
+  if (activeSession.count) byId('star-num').textContent = (activeSession.cursor + 1) + ' / ' + activeSession.count;
   const fill = document.getElementById('rainbow-fill');
   const pct = Math.round(activeSession.getProgressRatio() * 100);
   if (fill) fill.style.width = `${pct}%`;
@@ -736,7 +789,7 @@ function speakCurrentPrompt() {
     question.requireMatchingText = true;
   }
   let steps = [question];
-  if (act.type === 'discover') steps = discoverSteps(act.item);
+  if (act.type === 'discover') steps = act.item.kind === 'story' ? [question] : discoverSteps(act.item);
   if (act.type === 'build_sentence') steps = [question, promptStep(act.answerClip, act.answerText)];
   if (act.type === 'speak') steps = [wordStepFor(act.item, speakTargetFor(act.item))];
   if (act.type === 'story') {
@@ -877,7 +930,7 @@ function highlightedAnchor(item) {
 }
 
 function cardCaption(act, item, { grapheme = false, hidden = false } = {}) {
-  const show = !hidden && (state.showCardWords || act.item.stage > 6 || act.item.kind === 'qa');
+  const show = !hidden && mode !== 'vocab' && (state.showCardWords || act.item.stage > 6 || act.item.kind === 'qa');
   const word = item.kind === 'qa' ? item.qaAnswer || item.word : item.anchorWord || item.word;
   const text = grapheme && item.id === act.item.id && show ? highlightedAnchor(item) : escapeText(word);
   return `<span class="tiny-word${show ? '' : ' hidden-word'}" lang="en-US">${text}</span>`;
@@ -1730,7 +1783,7 @@ function renderStoryStage(stageEl, act) {
     playQuestionVoice([promptStep(act.promptClip, act.promptText)]);
   });
   byId('btn-story-transcript').addEventListener('click', (event) => {
-    if (qLocked && mode === 'practice') return;
+    if (qLocked && mode !== 'preview') return;
     mountModal({
       title: act.item.word, titleIcon: 'book', titleLang: 'en-US', focusReturn: event.currentTarget,
       body: `<div class="transcript-body" lang="en-US">${escapeText(act.storyText)}</div>`,
@@ -1904,7 +1957,7 @@ async function handleActivityWin(act, { wordStep = null, audioSteps = [], audioL
   const result = session.completeCurrent(state, { wrongAttempts: qWrongAttempts, zhAssisted: qZhAssisted,
     oralParticipation, evidenceByItem });
   const starNum = document.getElementById('star-num');
-  if (starNum) starNum.textContent = String(session.starsEarned);
+  if (starNum && !session.count) starNum.textContent = String(session.starsEarned);
 
   if (shouldCelebrate) {
     questionsSincePraise = 0;
@@ -1938,7 +1991,8 @@ async function handleActivityWin(act, { wordStep = null, audioSteps = [], audioL
 // CELEBRATION & PARENT SUMMARY SCREEN
 // ====================================================
 function finishSession() {
-  if (mode !== 'practice' || view !== 'play' || !activeSession) return;
+  if (view !== 'play' || !activeSession) return;
+  if (activeSession.count) { finishQuestionSession(activeSession); return; }
   clearSessionTimers();
   view = 'summary';
   highFiveDone = false;
@@ -2084,7 +2138,7 @@ function finishSession() {
 function openStickerBook() {
   const { modal } = mountModal({
     title: '英语贴纸本', titleIcon: 'book', closeId: 'btn-close-modal', focusReturn: byId('btn-stickers'),
-    body: `<div class="sticker-grid">${CURRICULUM.map((item) => {
+    body: `<div class="sticker-grid">${[...CURRICULUM, ...getPlazaAudioWords(CURRICULUM).filter(item => state.progress[item.id]?.seen)].map((item) => {
       const p = state.progress[item.id];
       const unlocked = p && p.seen > 0;
       const level = Math.min(5, p?.level || 0);
@@ -2102,7 +2156,7 @@ function openStickerBook() {
     btn.addEventListener('click', () => {
       unlockAudio();
       SFX.pop();
-      const item = CURRICULUM_BY_ID[btn.dataset.stId];
+      const item = LEARNING_ITEMS_BY_ID[btn.dataset.stId];
       if (item && state.progress[item.id]?.seen > 0) {
         playClip(`${item.id}__word`, item.word);
       }
@@ -2151,6 +2205,175 @@ function mountModal({ title, titleIcon, titleLang = 'zh-CN', body, closeId, focu
   return { modal, close };
 }
 
+
+const natureTopics = new Set(['pets_farm', 'wild_animals', 'ocean_animals', 'birds', 'insects', 'plants_flowers',
+  'dinosaurs_prehistoric', 'air_space', 'weather_seasons', 'nature_landforms']);
+const plazaFilters = [['all', '全部 ' + PLAZA_CATEGORIES.length + ' 类'], ['lit', '已点亮'], ['daily', '日常核心'], ['nature', '自然百科']];
+
+function openPlaza(categoryId = null, filter = 'all', focusId) {
+  const categories = buildPlazaCategories(CURRICULUM, state.progress);
+  const category = categories.find(cat => cat.id === categoryId);
+  let body;
+  if (category) {
+    const wordCards = category.cards.map(card => {
+      const lit = card.status !== 'unseen';
+      const mastered = card.status === 'mastered';
+      const lesson = card.sourceIds.some(id => CURRICULUM_BY_ID[id] && (state.progress[id]?.lessonSeen ?? state.progress[id]?.seen));
+      const status = mastered ? '已掌握' : lit ? (lesson ? '正课已学' : '已点亮') : '待探索';
+      return `<button class="plaza-word-card" type="button" data-card-id="${card.id}" data-status="${card.status}" aria-expanded="false">
+        <span class="word-status">${icon(mastered ? 'star-fill' : lit ? 'sprout' : 'sun', 13)} ${status}</span>
+        <span class="plaza-word-art">${renderArt(card.art, card.word)}</span>
+        <strong lang="en-US">${escapeText(card.word)}</strong>
+        <span class="card-meaning" hidden>${escapeText(card.zh)}</span>
+        <span class="card-example" hidden lang="en-US">${escapeText(card.introText || '')}</span>
+      </button>`;
+    }).join('');
+    body = `<div class="plaza-tools"><button class="icon-chip-btn" id="plaza-back" type="button">${icon('grid')} 全部分类</button>
+      <p><b lang="en-US">${escapeText(category.enTitle)}</b> · ${category.cards.length} 张词卡</p>
+      <button class="start-cta-btn" id="btn-start-plaza-drill" type="button">${icon('play-fill', 16)} 开始本类特训</button></div>
+      <div class="plaza-word-grid">${wordCards}</div>`;
+  } else {
+    const shown = categories.filter(cat => filter === 'all' || (filter === 'lit' ? cat.cards.some(c => c.status !== 'unseen')
+      : natureTopics.has(cat.id) === (filter === 'nature')));
+    const tiles = shown.map(cat => `<button class="plaza-category" type="button" data-category-id="${cat.id}" id="cat-${cat.id}" style="--tile-tint:${cat.themeBg}">
+      <span class="plaza-cover">${renderArt(cat.iconArt, cat.title)}</span>
+      <span class="plaza-titles"><strong>${escapeText(cat.title)}</strong><small lang="en-US">${escapeText(cat.enTitle)}</small></span>
+      <span class="plaza-lit">${icon('sprout', 13)} 已点亮 ${cat.cards.filter(c => c.status !== 'unseen').length} / ${cat.cards.length}</span>
+    </button>`).join('');
+    body = `<nav class="plaza-tools" aria-label="分类筛选">${plazaFilters.map(([id, name]) =>
+      `<button class="icon-chip-btn" type="button" id="filter-${id}" data-filter="${id}" aria-pressed="${filter === id}">${name}</button>`).join('')}</nav>
+      ${tiles ? '<div class="plaza-category-grid">' + tiles + '</div>' : '<p class="hub-empty">玩一节正课或分类特训，就能在这里找到点亮的词卡。</p>'}`;
+  }
+  const { modal } = mountModal({ title: category?.title || '分类训练广场', titleIcon: 'grid',
+    closeId: 'btn-close-plaza', className: 'plaza-modal', focusReturn: byId('btn-plaza'), focusId, body });
+  modal.addEventListener('click', event => {
+    const button = event.target.closest('button');
+    if (!button) return;
+    if (button.dataset.filter) return openPlaza(null, button.dataset.filter, button.id);
+    if (button.dataset.categoryId) return openPlaza(button.dataset.categoryId, filter, 'plaza-back');
+    if (button.id === 'plaza-back') return openPlaza(null, filter, 'cat-' + category.id);
+    if (button.id === 'btn-start-plaza-drill') return startQuestionSession(createPlazaCategorySession(state, category.id));
+    if (button.dataset.cardId) {
+      const open = button.getAttribute('aria-expanded') !== 'true';
+      button.setAttribute('aria-expanded', String(open));
+      for (const el of button.querySelectorAll('.card-meaning, .card-example')) el.hidden = !open;
+      const card = category.cards.find(c => c.id === button.dataset.cardId);
+      unlockAudio();
+      playClip(card.id + '__word', card.word);
+    }
+  });
+}
+
+function vocabReport(estimate, quiz) {
+  const hasEvidence = quiz || estimate.verifiedSeen || estimate.estimatedReceptiveVocab;
+  return `<div class="vocab-report">
+    ${hasEvidence ? `<div class="vocab-totals"><span><b>${estimate.estimatedReceptiveVocab}</b>预计能听懂</span>
+      <span><b>${estimate.estimatedExpressiveVocab}</b>预计能表达</span></div>
+      <p>听力参考范围 ${estimate.rangeLow}–${estimate.rangeHigh} 词</p>` :
+      '<p>完成几道练习，或做一次小测，就能看到孩子的词汇量参考范围。</p>'}
+    <p>已实证掌握 ${estimate.verifiedMastered} 项 · 已接触 ${estimate.verifiedSeen} / ${estimate.totalItems} 项</p>
+    ${quiz ? `<p>最近小测 · ${new Date(quiz.testedAt).toLocaleDateString('zh-CN')} · 约 ${quiz.estimatedWords} 词（${quiz.rangeLow}–${quiz.rangeHigh}），建议第 ${quiz.recommendedStage} 阶起步。</p>
+      ${quiz.bands?.length ? `<details class="vocab-detail"><summary>查看各阶词量与答题情况</summary>
+        <div class="vocab-bands">${quiz.bands.map(b => {
+          const size = b.ceiling - b.floor;
+          return `<div><span>第 ${b.stage} 阶</span>
+            ${size > 0 ? `<meter min="0" max="${size}" value="${b.estimatedKnown}" aria-label="第 ${b.stage} 阶预计听懂词量"></meter><span>约 ${b.estimatedKnown} / ${size} 词</span>` : ''}
+            <small>${b.asked ? '独立答对 ' + b.correct + ' / ' + b.asked : '本次未抽到'}</small></div>`;
+        }).join('')}</div></details>` : ''}` : ''}
+    <small>按课程表现推算，分级仅供选课参考。表达词量为间接估计。</small>
+  </div>`;
+}
+
+function finishQuestionSession(session) {
+  if (!session.isTimeUp()) return;
+  let title = session.title + '完成', body;
+  let placement = 0, retry = false;
+  if (session.mode === 'assessment') {
+    const result = evaluateStageAssessment(state, session.stageId, session.results);
+    title = result.passed ? '第 ' + session.stageId + ' 阶通关认证' : '第 ' + session.stageId + ' 阶考核报告';
+    placement = result.passed && session.stageId > getCurrentStageInfo(state).stage.id ? session.stageId : 0;
+    retry = result.misses.length > 0;
+    body = `<strong class="report-score">${result.score} / 10</strong><p>首次独立答对 ${result.score} 题</p>
+      ${result.passed ? '' : '<p>今天找到了一些可以再练的词句。听一听，再试一次。</p>'}
+      ${result.stars ? '<p class="stage-medal">' + icon('star-fill', 22).repeat(result.stars) + ' 阶段勋章</p>' : ''}
+      ${retry ? '<h3>下次一起练</h3><ul class="review-words">' + result.misses.map(m => '<li>' + escapeText(m.word) + (m.zhAssisted ? ' · 用了中文提示' : ' · 再认一认') + '</li>').join('') + '</ul>' : ''}`;
+  } else if (session.mode === 'vocab') {
+    const quiz = computeQuizVocabEstimate(session.results);
+    state.vocabAssessment = quiz;
+    saveState(state);
+    title = '词汇量预估报告';
+    placement = quiz.recommendedStage;
+    body = vocabReport(estimateVocabulary(state), quiz);
+  } else {
+    const words = [...new Set(session.results.map(r => r.word))];
+    body = `<strong class="report-score">${session.count} / ${session.count}</strong><p>本次练习的词句</p>
+      <ul class="review-words">${words.map(w => '<li>' + escapeText(w) + '</li>').join('')}</ul>`;
+  }
+  renderHome();
+  const { close } = mountModal({ title, titleIcon: 'sprout', closeId: 'btn-close-report', className: 'learning-report',
+    focusReturn: byId(session.categoryId ? 'btn-plaza' : 'btn-parent'),
+    body: `<div class="report-content">${body}<div class="report-actions">
+      ${placement ? `<button class="start-cta-btn" id="btn-apply-placement" type="button">设第 ${placement} 阶为当前学习起点</button>` : ''}
+      ${retry ? '<button class="start-cta-btn" id="btn-review-misses" type="button">针对错题练一练</button>' : ''}
+      <button class="icon-chip-btn" id="btn-report-back" type="button">${session.categoryId ? '回到本类词卡' : '返回家长页'}</button>
+    </div></div>` });
+  byId('btn-review-misses')?.addEventListener('click', () => startQuestionSession(createAssessmentReview(state, session.stageId)));
+  byId('btn-apply-placement')?.addEventListener('click', () => {
+    applyStagePlacement(state, placement); close(false); renderHome(); byId('btn-start-play').focus();
+  });
+  byId('btn-report-back').addEventListener('click', () => session.categoryId ? openPlaza(session.categoryId) : openParentPanel());
+}
+
+function learningPanels() {
+  const weak = getWeakItems(state);
+  const stageId = getCurrentStageInfo(state).stage.id;
+  const vipEnabled = isVipSystemEnabled();
+  return `<section class="hub-card" id="hub-weak"><h3>${icon('sprout')} 弱项训练</h3>
+    <p>${weak.length ? weak.length + ' 项待巩固 · ' + weak.slice(0, 4).map(i => escapeText(i.anchorWord || i.word)).join('、') :
+      '当前暂无薄弱项，先带宝贝玩几节正课吧。'}</p>
+    <button class="icon-chip-btn" id="btn-weakness-train" data-vip-feature="${VIP_FEATURES.weakness_training.id}" type="button" ${vipEnabled && weak.length ? '' : 'disabled'}>${vipEnabled ? '开始弱项特训' : '弱项特训暂未开放'}</button></section>
+    <section class="hub-card" id="hub-assessment"><h3>${icon('star-fill', 18, 'gold-icon')} 阶段考核</h3>
+    <p>每阶 10 题，首次独立答对 8 题即可获得勋章。</p><div class="hub-actions">
+    <label>考核阶段 <select id="assessment-stage-select">${STAGE_MATRIX.map(s => `<option value="${s.stageId}" ${s.stageId === stageId ? 'selected' : ''}>第 ${s.stageId} 阶${state.stageAssessments[s.stageId]?.bestStars ? ' · 已通关' : ''}</option>`).join('')}</select></label>
+    <button class="icon-chip-btn" id="btn-start-assessment" type="button">开始阶段考核</button></div></section>
+    <section class="hub-card hub-vocab" id="hub-vocab"><h3>${icon('book')} 词汇量预估</h3>
+    ${vocabReport(estimateVocabulary(state), state.vocabAssessment)}
+    <button class="icon-chip-btn" id="btn-start-vocab-quiz" type="button">${icon('clock', 16)} 3 分钟测测词汇量</button></section>
+    ${vipEnabled ? '<section class="hub-card"><h3>' + icon('star-fill') + ' 会员</h3><p id="membership-status" role="status"></p><button class="icon-chip-btn" id="btn-vip-redeem" type="button">CDK 兑换码激活</button></section>' : ''}`;
+}
+
+function bindLearningPanels(modal) {
+  const statusEl = byId('membership-status');
+  const showStatus = () => {
+    if (!statusEl?.isConnected) return;
+    const status = getMembershipStatus(state);
+    const plan = MEMBERSHIP_PLANS.find(p => p.id === status.activePlanId);
+    statusEl.textContent = status.isVip ? plan.label + ' · 剩余 ' + status.daysRemaining + ' 天' : '尚未激活会员';
+  };
+  showStatus();
+  const verified = statusEl && membership.VIP_CONFIG.ALIYUN_VIP_API_BASE
+    ? syncMembershipFromAliyun(state).then(showStatus, () => {
+      if (statusEl.isConnected) statusEl.textContent = '暂时无法刷新会员状态';
+    }) : null;
+  const redeem = async () => { await openVipRedeemModal(state); showStatus(); };
+  byId('btn-vip-redeem')?.addEventListener('click', redeem);
+  byId('btn-weakness-train').addEventListener('click', async () => {
+    await verified;
+    if (!modal.isConnected || !isVipSystemEnabled()) return;
+    if (!canAccessVipFeature('weakness_training', state).allowed) { await redeem(); return; }
+    startQuestionSession(createWeaknessSession(state));
+  });
+  byId('btn-start-assessment').addEventListener('click', () => startQuestionSession(createStageAssessment(state, byId('assessment-stage-select').value)));
+  byId('btn-start-vocab-quiz').addEventListener('click', () => startQuestionSession(createVocabEstimateQuiz(state)));
+  for (const button of modal.querySelectorAll('[data-hub-target]')) button.addEventListener('click', () => {
+    const panel = byId(button.dataset.hubTarget);
+    const control = panel.querySelector('select, button:not(:disabled)') || panel.querySelector('h3');
+    control.tabIndex = control.matches('h3') ? -1 : 0;
+    control.focus({ preventScroll: true });
+    panel.scrollIntoView({ block: 'start' });
+  });
+}
+
 function openParentPanel(focusId) {
   const { pendingReviewCount } = getCurrentStageInfo(state);
   const stageRows = STAGE_MATRIX.map(({ stage: st }) => {
@@ -2161,7 +2384,8 @@ function openParentPanel(focusId) {
       && !state.progress[item.id].needsConsolidation).length;
     return `<div class="parent-stage-row">
       <div>
-        <div class="parent-stage-name">${escapeText(st.name)}</div>
+        <div class="parent-stage-name">${escapeText(st.name)} ${state.stageAssessments[st.id]?.bestStars ?
+          '<span class="stage-medal" aria-label="通关勋章">' + icon('star-fill', 12).repeat(state.stageAssessments[st.id].bestStars) + '</span>' : ''}</div>
         <div class="parent-stage-subtitle">${escapeText(st.subtitle)}</div>
       </div>
       <div class="parent-stage-stats">
@@ -2175,8 +2399,14 @@ function openParentPanel(focusId) {
     title: '家长 · 学习进度', titleIcon: 'parent', closeId: 'btn-close-parent', focusId, className: 'parent-modal',
     focusReturn: byId('btn-parent'),
     body: `
+      <nav class="hub-nav" aria-label="学习工具">
+        <button type="button" data-hub-target="hub-weak">弱项训练</button>
+        <button type="button" data-hub-target="hub-assessment">阶段考核</button>
+        <button type="button" data-hub-target="hub-vocab">词汇量预估</button>
+        <button type="button" data-hub-target="hub-preview">家长预览</button>
+      </nav>
       <div class="parent-tools">
-        <section class="parent-preview-card" aria-labelledby="preview-title">
+        <section class="parent-preview-card" id="hub-preview" aria-labelledby="preview-title">
           <div class="preview-heading">
             <h3 id="preview-title">${icon('eye', 19)} 家长预览</h3>
             <p>不计入学习记录</p>
@@ -2213,6 +2443,7 @@ function openParentPanel(focusId) {
           ${pendingReviewCount ? `<p>${pendingReviewCount} 项会优先安排复习。Milo 会穿插熟悉的内容，等孩子找回手感再继续。</p>` : ''}
           <div class="parent-stage-list">${stageRows}</div>
         </section>
+        ${learningPanels()}
         <div class="parent-reset">
           <span>清除本地学习记录和打卡</span>
           <button class="icon-chip-btn" id="btn-reset-all" type="button">重置学习进度</button>
@@ -2220,6 +2451,7 @@ function openParentPanel(focusId) {
       `,
   });
 
+  bindLearningPanels(modal);
   const pills = [...modal.querySelectorAll('[data-preview-type]')];
   const stageSelect = byId('preview-stage-select');
   const itemsSelect = byId('preview-item-select');

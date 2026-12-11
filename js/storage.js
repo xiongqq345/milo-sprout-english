@@ -33,6 +33,9 @@ function createInitialState() {
     totalStars: 0,
     // itemId -> { level: 0..4, seen: 0, cleanStreak: 0, wrongCount: 0, lastSeenAt: ms, nextReviewAt: ms, learnedDate: 'YYYY-MM-DD' }
     progress: {},
+    stageAssessments: {},
+    vocabAssessment: null,
+    placementStage: 1,
     // 'YYYY-MM-DD' -> { minutes, sessions, stars, newIds: [], reviewedIds: [], activities: number }
     dailyLogs: {},
     // Recent sessions list (newest first, max 30)
@@ -49,6 +52,7 @@ export function loadState() {
       ...createInitialState(),
       ...parsed,
       progress: parsed.progress || {},
+      stageAssessments: parsed.stageAssessments || {},
       dailyLogs: parsed.dailyLogs || {},
       recentSessions: Array.isArray(parsed.recentSessions) ? parsed.recentSessions : [],
     };

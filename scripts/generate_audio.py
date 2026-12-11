@@ -46,10 +46,12 @@ def load_curriculum_via_node():
       import('./js/curriculum.js'),
       import('./js/translations_zh.js'),
       import('./js/textbook_episodes.js').catch(() => ({})),
-    ]).then(([m, tz, tb]) => {
+      import('./js/plaza_catalog.js'),
+    ]).then(([m, tz, tb, pz]) => {
       const enYesNo = {};
       const zhJobs = [];
-      for (const item of m.CURRICULUM) {
+      const allItems = [...m.CURRICULUM, ...pz.getPlazaAudioWords(m.CURRICULUM)];
+      for (const item of allItems) {
         const yn = m.getYesNoPrompt(item);
         if (yn && yn.en) {
           enYesNo[item.id] = yn;
@@ -100,7 +102,7 @@ def load_curriculum_via_node():
         }
       }
       console.log(JSON.stringify({
-        curriculum: m.CURRICULUM,
+        curriculum: allItems,
         system: m.SYSTEM_CLIPS,
         enYesNo,
         zhJobs,

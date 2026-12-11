@@ -1,6 +1,6 @@
 // Milo Sprout · bilingual voice playback, sound effects, and optional mic participation.
 
-const ASSET_VER = 'v11';
+const ASSET_VER = 'v12';
 const versioned = (path) => `${path}?v=${ASSET_VER.slice(1)}`;
 let audioCtx = null;
 let voiceEl = null;

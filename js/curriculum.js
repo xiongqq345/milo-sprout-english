@@ -6,6 +6,7 @@
 
 import { ADVANCED_CURRICULUM, ADVANCED_STAGES, spokenPatterns } from './curriculum_advanced.js';
 import { TEXTBOOK_EPISODES } from './textbook_episodes.js';
+import { getActivityZh } from './translations_zh.js';
 
 export const STAGES = [
   {
@@ -233,7 +234,7 @@ const STAGE_5_CHUNKS = earlyChunks(5, 's5', [
     ['clean_shirt', 'clean shirt', '干净的上衣', 'ico:👕+🫧', 'shirt', 'Sniff! This clean shirt smells like fresh laundry!', '闻一闻！这件干净的上衣有股刚洗好的香味！', 'What can you put on that just came out of the wash and has no spots?', '什么东西刚洗好，没有一点污渍，可以穿在身上呀？', 'w_shirt', 'f_clean'],
     ['dirty_hands', 'dirty hands', '脏脏的小手', 'ico:👐+🟤', 'hands', 'Uh-oh! These dirty hands are covered in mud!', '哎呀！两只小手脏脏的，沾满了泥巴！', 'What do you show when you hold up your palms after digging in the mud?', '挖完泥巴，你举起两个手掌，会让大家看见什么呀？', 'w_hands', 'f_dirty'],
     ['wash_face', 'wash my face', '洗脸', 'ico:💦+🙂', 'wash face', 'Splash! I wash my face to wake myself up!', '哗啦！我洗洗脸，让自己清醒一下！', 'You still have sleep in the corners of your eyes. What will you do at the sink?', '你的眼角还有眼屎呢。到了洗手池，你会做什么呀？', 'c_wash_hands'],
-    ['brush_teeth', 'brush my teeth', '刷牙', 'ico:🪥+🦷', 'brush teeth', 'Scrub, scrub! I brush my teeth until they sparkle!', '刷刷刷！我要把牙齿刷得亮晶晶的！', 'There’s toothpaste on your brush. What will you do before bed?', '牙刷上挤了牙膏。睡觉前，你要做什么呀？', 's9_brush'],
+    ['brush_teeth', 'brush my teeth', '刷刷我的牙', 'ico:🪥+🦷', 'brush teeth', 'Scrub, scrub! I brush my teeth until they sparkle!', '刷刷刷！我要把牙齿刷得亮晶晶的！', 'There’s toothpaste on your brush. What will you do before bed?', '牙刷上挤了牙膏。睡觉前，你要做什么呀？', 's9_brush'],
     ['comb_hair', 'comb my hair', '梳头发', 'ico:🪮+👧', 'comb hair', 'Oops, bedhead! Time to comb my hair.', '呀，头发睡乱啦！我该梳梳头了。', 'Your hair is all tangled from sleeping. What will you do to smooth it out?', '你睡醒后头发乱糟糟的。要做什么才能把它弄顺呀？'],
     ['pack_bag', 'pack my bag', '收拾我的包', 'ico:🎒+🧃', 'pack backpack', 'Zip! I pack my bag with a snack and a book!', '拉上拉链！我把点心和书装进包里啦！', 'You need to put a book and a snack in your backpack before you leave. What do you do?', '出门前，你得把书和点心放进背包。你要做什么呀？', 's9_backpack', 's9_packing', 's7_red_backpack'],
     ['clean_toys', 'clean up toys', '收拾玩具', 'ico:🧸+🧺', 'tidy toys', 'Uh-oh, toys everywhere! Let’s clean up toys before dinner.', '哎呀，到处都是玩具！吃饭前咱们把玩具收好吧。', 'Playtime is over, and the floor is covered in blocks and cars. What do we do?', '玩的时间结束了，地上都是积木和小汽车。我们该做什么呀？', 's5_share_toy'],
@@ -289,7 +290,7 @@ const STAGE_6_QA = [
     ['my_hat', 'Where is my hat?', '我的帽子在哪里？', 'ico:🧢+❓', 'hat', 'Uh-oh, my head feels cold. Where is my hat?', '哎呀，我头上凉飕飕的。我的帽子在哪里？', 'You can’t see the thing you wear on your head. What can you ask Dad?', '你没找到戴在头上的那件东西。你可以怎么问爸爸呀？', 'w_hat', 's8_cap'],
     ['here_it_is', 'Here it is!', '就在这儿呢！', 'ico:👉+🧸', 'point out object', 'Aha! You’re looking for your bear? Here it is!', '啊哈！你在找玩具熊吗？就在这儿呢！', 'Your friend is looking for a toy bear. You’re already holding it out to them. What do you say?', '朋友在找玩具熊，你已经把玩具熊递到朋友面前了。你会说什么呀？', 'q_i_found_it'],
     ['i_found_it', 'I found it!', '我找到啦！', 'ico:🔎+🧦', 'find object', 'Aha! My missing sock was under the chair. I found it!', '啊哈！我找不着的袜子在椅子底下。我找到啦！', 'You’ve been looking everywhere for your missing sock. You finally spot it. What do you shout?', '你到处找一只不见了的袜子，终于看到了。你会喊什么呀？', 'q_here_it_is'],
-    ['im_milo', "I'm Milo!", '我是米洛！', 'ico:🐻+👋', 'milo introduction', 'Hi, new friend! I’m Milo! What’s your name?', '嗨，新朋友！我是米洛！你叫什么名字呀？', 'A new friend asks Milo his name. What does he say?', '新朋友问小熊叫什么名字。小熊会怎么回答呀？', 'q_im_three'],
+    ['im_milo', "Hi, I'm Milo!", '嗨，我是米洛！', 'ico:🐻+👋', 'milo introduction', "Hi, I'm Milo! What's your name?", '嗨，我是米洛！你叫什么名字呀？', 'A new friend asks Milo his name. What does he say?', '新朋友问小熊叫什么名字。小熊会怎么回答呀？', 'q_im_three'],
     ['im_three', "I'm three!", '我三岁啦！', 'ico:🎂+3️⃣', 'age', 'Yay! Three candles on my cake. I’m three!', '耶！我的蛋糕上有三根蜡烛。我三岁啦！', 'Your cake has a candle for each year since you were born. There are three candles. What do you tell someone who asks your age?', '生日蛋糕上每根蜡烛代表一岁，一共有三根。有人问你几岁时，你会怎么说呀？', 'w_three'],
     ['im_fine', "I'm fine, thank you!", '我很好，谢谢你！', 'ico:🙂+👍', 'well-being', 'Hi there! How are you? I’m fine, thank you!', '你好呀！你好吗？我很好，谢谢你！', 'A neighbor asks how you’re doing. You’re okay and want to answer politely. What do you say?', '邻居问你最近怎么样。你感觉还不错，想礼貌地回应。你会说什么呀？', 'q_im_happy'],
     ['its_mine', "It's mine!", '这是我的！', 'ico:☝️+🧢', 'ownership', 'Hey, there’s my name in that cap. It’s mine!', '嘿，那顶帽子里写着我的名字。这是我的！', 'Someone asks who owns the cap. You see your name inside it. What do you say?', '有人问这顶帽子是谁的。你看到里面有自己的名字。你会说什么呀？', 'q_my_hat'],
@@ -332,7 +333,7 @@ const STAGE_3_PATTERNS = [
   ...spokenPatterns(3, '介绍自己的玩具', 'playroom', [
     ['my_ball', ['This is', 'my ball.'], '这是我的皮球。', 'ball', 'ball',
       ['Can you show me the toy you bounce?', '你能给我看看会弹起来的那个玩具吗？'], 'This is my book.'],
-    ['my_book', ['This is', 'my book.'], '这是我的书。', 'book', 'book',
+    ['my_book', ['This is', 'my storybook.'], '这是我的故事书。', 'book', 'book',
       ['What did you bring to story time?', '故事时间到了，你带来了什么呀？'], 'This is my ball.'],
     ['big_bus', ["That's", 'a big bus!'], '那是一辆大巴士！', 'bus', 'bus',
       ["Beep, beep! It can carry our whole class. What's that?", '嘀嘀！它能载我们全班。那是什么呀？'], "That's a little car!"],
@@ -349,15 +350,15 @@ const STAGE_3_PATTERNS = [
 
 const STAGE_4_PATTERNS = [
   ...spokenPatterns(4, '认识一下小米洛', 'family', [
-    ['my_name', ['My name is', 'Milo.'], '我叫米洛。', 'ct_milo_happy', 'milo introduction',
+    ['my_name', ['My name is', 'Milo.'], '我叫米洛。', 'ico:🐻+📛', 'milo introduction',
       ["Hi, new friend! What's your name?", '你好呀，新朋友！你叫什么名字？'], 'I am three years old.'],
-    ['little_bear', ['I am', 'a little bear.'], '我是一只小熊。', 'ct_milo_happy', 'bear',
+    ['little_bear', ['I am', 'a little bear.'], '我是一只小熊。', 'ico:🧸+🐾', 'bear',
       ['Look at your little round ears! Who are you?', '看看你那双圆圆的小耳朵！你是谁呀？'], 'I am a little rabbit.'],
     ['three_years_old', ['I am', 'three', 'years old.'], '我三岁了。', 'rp_birthday_three', 'age',
       ['Hi, Milo! How old are you?', '嗨，米洛！你几岁啦？'], 'My name is Milo.'],
   ]),
   ...spokenPatterns(4, '心情和礼貌请求', 'kitchen', [
-    ['happy_today', ["I'm", 'happy today!'], '我今天很开心！', 'ct_milo_happy', 'happy',
+    ['happy_today', ["I'm", 'happy today!'], '我今天很开心！', 'ico:🐻+😊', 'happy',
       ['You get to play with your friend today. How are you?', '今天能和朋友一起玩。你好吗？'], "I'm sad today."],
     ['sleepy_now', ["I'm", 'sleepy now.'], '我现在有点困了。', 'ct_milo_sleepy', 'sleepy',
       ['You keep yawning. How are you feeling?', '你一直在打哈欠。你感觉怎么样呀？'], "I'm hungry now."],
@@ -369,13 +370,13 @@ const STAGE_4_PATTERNS = [
 
 const STAGE_5_PATTERNS = [
   ...spokenPatterns(5, '我最喜欢的东西', 'playroom', [
-    ['favorite_animal', ['My favorite animal', 'is the dog!'], '我最喜欢的动物是小狗！', 'dog', 'dog',
+    ['favorite_animal', ['My favorite animal', 'is the dog!'], '我最喜欢的动物是小狗！', 'ico:🐕+🏆', 'dog',
       ["You always choose the pet that goes woof. What's your favorite animal?", '你每次都选汪汪叫的那个宠物。你最喜欢的动物是什么呀？'],
       'My favorite animal is the cat!', 'My favorite color is blue!'],
     ['favorite_food', ['My favorite food', 'is pizza!'], '我最喜欢的食物是披萨！', 'ico:🍕', 'pizza',
       ["You always choose the cheesy slice. What's your favorite food?", '你每次都选那一片有芝士的。你最喜欢的食物是什么呀？'],
       'My favorite food is bread!'],
-    ['favorite_fruit', ['Apples are', 'my favorite fruit!'], '我最喜欢的水果是苹果！', 'apple', 'apple',
+    ['favorite_fruit', ['Apples are', 'my favorite fruit!'], '我最喜欢的水果是苹果！', 'ico:🍎+🏆', 'apple',
       ["You always choose the crunchy red fruit. What's your favorite fruit?", '你每次都选咬起来咔嚓响的红水果。你最喜欢的水果是什么呀？'],
       'Bananas are my favorite fruit!'],
     ['favorite_color', ['My favorite color', 'is blue!'], '我最喜欢的颜色是蓝色！', 'blue', 'blue',
@@ -383,7 +384,7 @@ const STAGE_5_PATTERNS = [
       'My favorite color is red!'],
   ]),
   ...spokenPatterns(5, '喜欢和描述', 'playroom', [
-    ['yes_i_do', ['Yes,', 'I do!'], '是的，我喜欢！', 'apple', 'like yes',
+    ['yes_i_do', ['Yes,', 'I do!'], '是的，我喜欢！', 'ico:👍+🍎', 'like yes',
       ['You ask for apples at snack time. Do you like apples?', '点心时间，你主动想要苹果吃。你喜欢苹果吗？'], "No, I don't."],
     ['no_i_dont', ['No,', "I don't."], '不，我不喜欢。', 'ico:🫛+🍽️', 'like no',
       ["You shake your head when Daddy offers peas. Do you like peas?", '爸爸问你要不要豌豆，你摇了摇头。你喜欢豌豆吗？'], 'Yes, I do!'],
@@ -397,7 +398,7 @@ const STAGE_5_PATTERNS = [
 
 const STAGE_6_PATTERNS = [
   ...spokenPatterns(6, '会问也会答', 'playroom', [
-    ['its_ball', ["It's", 'a ball.'], '这是一个皮球。', 'ball', 'ball',
+    ['its_ball', ["It's", 'a ball.'], '这是一个皮球。', 'ico:⚽+👆', 'ball',
       ["It bounces right here. What's this?", '它就在这儿蹦蹦跳跳。这个是什么呀？'], "It's a book.", "That's a kite."],
     ['thats_kite', ["That's", 'a kite.'], '那是一个风筝。', 'kite', 'kite',
       ["See it flying far away on a string? What's that?", '看到远处那个拴在线上飞的东西了吗？那是什么呀？'],
@@ -405,7 +406,7 @@ const STAGE_6_PATTERNS = [
     ['favorite_toy', ['My favorite toy', 'is my train.'], '我最喜欢的玩具是我的小火车。', 'train', 'train',
       ["You always pick the toy that goes choo-choo. What's your favorite toy?", '你每次都选呜呜叫的那个玩具。你最喜欢的玩具是什么呀？'],
       'My favorite toy is my ball.'],
-    ['going_to_park', ["I'm going", 'to the park!'], '我要去公园啦！', 'rp_park_invite', 'park',
+    ['going_to_park', ["I'm going", 'to the park!'], '我要去公园啦！', 'ico:🚶+🏞️', 'park',
       ['You want to play on the swings. Where are you going?', '你想去荡秋千。你要去哪里呀？'], "I'm going to bed!"],
   ]),
   ...spokenPatterns(6, '介绍他和她', 'family', [
@@ -415,6 +416,453 @@ const STAGE_6_PATTERNS = [
       ['I see her in your family photo. Who is she?', '我在你家的全家福里看见了她。她是谁呀？'], "He's my daddy."],
   ], 'qa'),
 ];
+
+const PRESCHOOL_ART = {
+  color: '#FFF8FB:#F7CFDF', nature: '#EFFAF0:#C8E8C7', animal: '#FFF7E6:#F6D6AA',
+  food: '#FFF3EF:#FFCEC1', body: '#FFF8EE:#F7DDB8', family: '#FFF4F9:#F1CDE1',
+  phonics: '#FFFBE9:#F6E29E', clothes: '#F6F0FF:#DFCFF3', vehicle: '#EDF7FF:#C0DEF5',
+  toy: '#FFF4E7:#F6D7AD', action: '#EDF9F3:#BFE5D5', feeling: '#FFF6E7:#F6D4A0',
+  polite: '#FFF4F8:#EFCBDD', home: '#FFF8EE:#ECD5B6', qa: '#F0F6FF:#C8D9F4',
+};
+
+// Each vocabulary row ends with its bilingual model; a spoken row ends with
+// one or two authored replies that do not fit the situation in the question.
+function preschoolEpisode(stage, slug, unit, sceneId, groups) {
+  const lessonId = `ep_s${stage}_${slug}`;
+  return groups.flatMap(([kind, category, rows]) =>
+    rows.map(([id, model, zh, visual, question, questionZh, example, options = {}]) => {
+      const sentenceBlocks = kind === 'sentence' ? model : null;
+      const word = sentenceBlocks ? sentenceBlocks.join(' ') : model;
+      const spoken = ['sentence', 'qa', 'polite'].includes(kind);
+      const [introText, introZh] = spoken ? [word, zh] : example;
+      return {
+        id, word, zh, stage, unit, kind, category, lessonId,
+        art: visual.startsWith('ico:') ? `${visual}:${PRESCHOOL_ART[category]}` : visual,
+        sceneId: options.scene || sceneId,
+        concept: options.concept || word.toLowerCase(),
+        ...(options.exclude && { excludeDistractorIds: options.exclude }),
+        introText,
+        askText: question,
+        ...(!spoken && { scenePrompt: question }),
+        qaQuestion: question,
+        qaAnswer: spoken ? word : options.answer || `${word[0].toUpperCase()}${word.slice(1)}!`,
+        ...(sentenceBlocks && { sentenceBlocks }),
+        ...(spoken && { roleplayChoices: [word, ...example].map((text, index) => ({ text, correct: index === 0 })) }),
+        zhPrompts: {
+          discover: introZh,
+          listen: questionZh,
+          scene: questionZh,
+          qa: questionZh,
+          reply_choice: questionZh,
+          build_sentence: '听一听，把短句按顺序拼好。',
+        },
+      };
+    }));
+}
+
+const PRESCHOOL_STAGE_1 = [
+  ...preschoolEpisode(1, 'rainbow_colors', '更多彩虹颜色', 'sky', [
+    ['word', 'color', [
+      ['w_pink', 'pink', '粉色', 'pink', 'What color do you get if you mix a little red into white paint?', '白颜料里加一点红颜料，会调出什么颜色呀？', ['Pink! A light, rosy pink.', '粉色！浅浅的、像花瓣一样的粉色。']],
+      ['w_purple', 'purple', '紫色', 'purple', 'What color do red and blue paint make together?', '红色和蓝色的颜料混在一起，会变成什么颜色呀？', ['Look at this purple paint. It looks like a grape!', '看，这块紫色颜料像葡萄的颜色！']],
+      ['w_color_orange', 'the color orange', '橙色', 'orange_color', 'What color is a carrot?', '胡萝卜是什么颜色呀？', ['Orange! This is the color of a carrot.', '橙色！这是胡萝卜的颜色。'], { concept: 'orange', exclude: ['w_orange'] }],
+      ['w_brown', 'brown', '棕色', 'brown', 'What color is the dirt under the grass?', '草地下面的泥土是什么颜色呀？', ['Brown is the color of this tree trunk.', '这根树干是棕色的。']],
+      ['w_black', 'black', '黑色', 'black', 'What color is the darkest crayon in the box?', '盒子里颜色最深的那支蜡笔是什么颜色呀？', ['Black! This crayon makes a dark line.', '黑色！这支蜡笔画出的线颜色很深。']],
+      ['w_white', 'white', '白色', 'white', 'What color is a glass of plain milk?', '一杯原味牛奶是什么颜色呀？', ['White! Snow can be this color, too.', '白色！雪也可以是这个颜色。']],
+    ]],
+    ['word', 'nature', [
+      ['w_rainbow', 'rainbow', '彩虹', 'rainbow_swatch', 'What colorful arch can appear when the sun comes out after rain?', '下完雨太阳出来时，天空可能出现什么五颜六色的拱形呀？', ['Look up! A rainbow bends across the sky.', '抬头看！一道彩虹弯弯地挂在天上。']],
+    ]],
+    ['phrase', 'color', [
+      ['s1_pink_flower', 'pink flower', '粉色的花', 'ico:🌸+🩷', 'Find one with petals that match the light paint made from red and white.', '找找花瓣颜色像红色加白色调出来的浅色的那朵。', ['A pink flower grew by the steps.', '台阶旁长出了一朵粉色的花。'], { concept: 'flower', exclude: ['w_pink'] }],
+      ['s1_brown_bear', 'brown bear', '棕色的大熊', 'ico:🐻+🌲', 'Which animal has round ears and fur the color of a tree trunk?', '哪只动物有圆耳朵，毛的颜色像树干呀？', ['A big brown bear walks by a tree.', '一只棕色的大熊从树旁走过。'], { concept: 'bear', exclude: ['w_brown'] }],
+      ['s1_white_cloud', 'white cloud', '白色的云朵', 'ico:☁️+⬜', 'Which fluffy thing in the sky looks like a ball of cotton?', '天上什么东西蓬蓬的，像个棉花团呀？', ['A white cloud floats over our heads.', '一朵白云从我们头顶飘过去。'], { concept: 'cloud', exclude: ['w_white'] }],
+    ]],
+    ['sentence', 'color', [
+      ['sp_s1_its_pink', ["It's", 'pink!'], '它是粉色的！', 'ico:🩷+🎀', 'I mixed a little red into white paint. What color did I make?', '我在白颜料里加了一点红颜料。调出来的是什么颜色呀？', ["It's black!"], { concept: 'pink' }],
+      ['sp_s1_its_purple', ["It's", 'purple!'], '它是紫色的！', 'ico:🟣+🖌️', 'Red paint and blue paint went into the same cup. What color is the paint now?', '红颜料和蓝颜料倒进了同一个杯子。现在是什么颜色呀？', ["It's yellow!"], { concept: 'purple' }],
+    ]],
+  ]),
+  ...preschoolEpisode(1, 'farm_barnyard', '农场和宠物朋友', 'park', [
+    ['word', 'animal', [
+      ['w_sheep', 'sheep', '绵羊', 'ico:🐑', 'Who says baa and wears a thick coat of wool?', '谁会咩咩叫，还披着厚厚的羊毛呀？', ['Baa, baa! This sheep has soft, fluffy wool.', '咩咩！这只绵羊的毛软软蓬蓬的。'], { answer: 'A sheep!', exclude: ['w_goat'] }],
+      ['w_horse', 'horse', '小马', 'ico:🐴', 'Who has a mane and goes clip-clop when you ride it?', '骑上哪种动物会听到嗒嗒的蹄声，还能看到它的鬃毛呀？', ['Clip-clop! The horse is trotting past the gate.', '嗒嗒！小马从大门旁小跑过去。'], { answer: 'A horse!', exclude: ['w_donkey'] }],
+      ['w_goat', 'goat', '山羊', 'ico:🐐', 'Who has little horns and a beard under its chin?', '谁长着小角，下巴底下还有一撮胡子呀？', ['The goat nibbles on a leaf. Chomp, chomp!', '山羊一口一口嚼着树叶。'], { answer: 'A goat!', exclude: ['w_sheep'] }],
+      ['w_chicken', 'chicken', '小鸡', 'ico:🐥', 'Which baby bird peeps and follows a hen?', '哪只小鸟会叽叽叫，还跟在母鸡后面呀？', ['Peep, peep! Look at the baby chicken!', '叽叽！快看看那只小鸡！'], { answer: 'A chicken!', exclude: ['w_bird', 'w_duck', 'w_rooster', 's8_hen', 'w_roast_chicken'] }],
+      ['w_rooster', 'rooster', '大公鸡', 'ico:🐓', 'Who crows cock-a-doodle-doo when the sun comes up?', '太阳刚出来，谁会喔喔喔地打鸣呀？', ['Cock-a-doodle-doo! The rooster woke up the farm.', '喔喔喔！大公鸡把整个农场都叫醒了。'], { answer: 'A rooster!', exclude: ['w_chicken', 's8_hen'] }],
+      ['w_mouse', 'mouse', '小老鼠', 'ico:🐭', 'Who has round ears and a long, thin tail and can hide in a tiny hole?', '谁长着圆耳朵和细长的尾巴，还能钻进小洞里藏起来呀？', ['Squeak! A little mouse ran under the fence.', '吱！一只小老鼠从篱笆底下跑过去了。'], { answer: 'A mouse!', exclude: ['w_hamster'] }],
+      ['w_hamster', 'hamster', '小仓鼠', 'ico:🐹+🎡', 'Which little pet stuffs food in its cheeks and runs on a wheel?', '哪种小宠物会把食物塞进腮帮子，还会在滚轮里跑呀？', ['The hamster has two cheeks full of seeds.', '小仓鼠的两个腮帮子都塞满了种子。'], { answer: 'A hamster!', exclude: ['w_mouse'] }],
+      ['w_kitten', 'kitten', '小猫崽', 'ico:🐈+🧶', 'What do we call a baby that says meow?', '会喵喵叫的猫宝宝叫什么呀？', ['Meow! The kitten is playing with a ball of yarn.', '喵！小猫崽正在玩毛线团。'], { concept: 'cat', answer: 'A kitten!', exclude: ['w_cat', 'c_little_cat'] }],
+      ['w_puppy', 'puppy', '小狗崽', 'ico:🐕+🦴', 'What do we call a baby dog with little paws?', '长着小爪子的狗宝宝叫什么呀？', ['The puppy wags its little tail when we walk in.', '我们一进来，小狗崽就摇起了尾巴。'], { concept: 'dog', answer: 'A puppy!', exclude: ['w_dog'] }],
+      ['w_donkey', 'donkey', '小毛驴', 'ico:🫏', 'Which animal has long ears, hooves, and a loud hee-haw?', '谁长着长耳朵和蹄子，还会大声叫得像在说嘿哈呀？', ['Hee-haw! The donkey stretches its long ears up.', '嘿哈！小毛驴竖起了长耳朵。'], { answer: 'A donkey!', exclude: ['w_horse'] }],
+    ]],
+    ['phrase', 'animal', [
+      ['s1_white_sheep', 'white sheep', '白色的绵羊', 'ico:🐑+⬜', 'Who says baa and has wool the color of snow?', '谁会咩咩叫，身上的羊毛像雪一样呀？', ['The white sheep walks with its lamb.', '白色的绵羊带着它的小羊一起走。'], { concept: 'sheep', exclude: ['w_goat', 'w_white'] }],
+      ['s1_fast_horse', 'fast horse', '跑得快的小马', 'ico:🐴+💨', 'Which animal gallops right past the fence in a flash?', '哪只动物四蹄飞奔，一下子就跑过了篱笆呀？', ['Hold on! A fast horse is racing by.', '抓稳啦！一匹跑得快的小马飞奔而过。'], { concept: 'horse', exclude: ['w_donkey'] }],
+    ]],
+    ['sentence', 'animal', [
+      ['sp_s1_its_horse', ["It's", 'a horse!'], '这是一匹小马！', 'ico:🐎+🌾', 'It has a long mane and says neigh. What is it?', '它长着长鬃毛，会咴咴叫。这是什么动物呀？', ["It's a chicken!"], { concept: 'horse' }],
+      ['sp_s1_see_sheep', ['I see', 'a sheep!'], '我看见一只绵羊啦！', 'ico:🐑+👀', 'By the gate is an animal that goes baa and has fluffy wool. What do you see?', '大门边有只动物会咩咩叫，还长着蓬蓬的毛。你看见什么啦？', ['I see a mouse!'], { concept: 'sheep' }],
+    ]],
+  ]),
+  ...preschoolEpisode(1, 'juicy_fruits', '水果碗和早餐杯', 'kitchen', [
+    ['word', 'food', [
+      ['w_grape', 'grape', '葡萄', 'grape', 'What little round fruit grows in a bunch on a vine?', '哪种圆圆的小水果一串串长在藤上呀？', ['Here is a bunch of grapes! This little grape is purple.', '这儿有一串葡萄！这一颗小葡萄是紫色的。'], { answer: 'A grape!', exclude: ['w_berry'] }],
+      ['w_pear', 'pear', '梨子', 'ico:🍐', 'Which fruit gets wider at the bottom and has a little stem on top?', '哪种水果下面大、上面窄，顶上还有一根小果梗呀？', ['Crunch! This pear is juicy.', '咔嚓！这个梨子水分真多。'], { answer: 'A pear!' }],
+      ['w_peach', 'peach', '桃子', 'ico:🍑', 'Which round fruit has fuzzy skin and one big pit in the middle?', '哪种圆水果果皮毛茸茸的，中间还有一颗大果核呀？', ['A peach feels a little fuzzy on the outside.', '桃子的外皮摸起来有点毛茸茸的。'], { answer: 'A peach!' }],
+      ['w_lemon', 'lemon', '柠檬', 'ico:🍋', 'What yellow fruit makes your lips pucker when you take a bite?', '咬一口哪种黄水果，嘴会酸得抿起来呀？', ['This yellow lemon tastes sour!', '这个黄黄的柠檬尝起来酸酸的！'], { answer: 'A lemon!' }],
+      ['w_berry', 'berry', '小浆果', 'ico:🫐+🥣', 'What do we call a little fruit like a blueberry or a raspberry?', '像蓝莓或树莓这样的小水果，合起来叫什么呀？', ['A berry is a little fruit. A blueberry is one kind!', '浆果是一类小水果，蓝莓就是其中一种！'], { answer: 'A berry!', exclude: ['w_grape', 's7_strawberry', 's7_blueberry'] }],
+      ['w_juice', 'juice', '果汁', 'juice', 'What drink can we make by squeezing fruit?', '把水果挤一挤，能做成什么饮料呀？', ['Pour some juice into my little cup.', '给我的小杯子里倒一点果汁吧。'], { exclude: ['w_orange_juice', 'w_apple_juice'] }],
+      ['w_orange_juice', 'orange juice', '橙汁', 'ico:🍊+🥤', 'Which breakfast drink comes from squeezing oranges?', '哪种早餐饮料是从橙子里挤出来的呀？', ['Sip! This orange juice tastes like oranges.', '抿一口！这杯橙汁有橙子的味道。'], { concept: 'orange juice', exclude: ['w_juice'] }],
+      ['w_apple_juice', 'apple juice', '苹果汁', 'ico:🍎+🧃', 'What drink is made by pressing apples?', '把苹果压一压，能做出什么饮料呀？', ['Apple juice tastes sweet and fruity.', '苹果汁甜甜的，还有一股果香。'], { exclude: ['w_juice'] }],
+      ['w_yogurt', 'yogurt', '酸奶', 'ico:🥣+🥛', 'What creamy snack made from milk tastes a little tangy?', '哪种用奶做的点心滑滑的，尝起来有点酸呀？', ['Stir the yogurt, then take a bite.', '把酸奶搅一搅，再尝一口。']],
+      ['w_honey', 'honey', '蜂蜜', 'ico:🍯', 'What sticky, sweet food do bees make?', '小蜜蜂会做出什么黏黏甜甜的食物呀？', ['A little honey drips slowly off the spoon.', '一点蜂蜜慢慢地从勺子上滴下来。']],
+      ['w_soup', 'soup', '汤', 'ico:🍲', 'What do we sip from a bowl if there is broth with veggies in it?', '碗里有菜，还有热乎乎的汁水，可以一小口一小口地喝。这是什么呀？', ['Mmm! There are carrots in my soup.', '嗯！我的汤里有胡萝卜。']],
+      ['w_toast', 'toast', '烤吐司', 'ico:🍞+♨️', 'What is a slice of bread called after it gets crisp in the toaster?', '切一片面包，在烤面包机里烤脆了，叫什么呀？', ['Pop! The toast is ready and crisp.', '啪！脆脆的烤吐司好啦。'], { concept: 'bread', exclude: ['w_bread'] }],
+    ]],
+    ['phrase', 'food', [
+      ['s1_sweet_juice', 'sweet juice', '甜甜的果汁', 'ico:🧃+🍯', 'Which fruit drink tastes like a sweet treat?', '哪种水果做的饮料喝起来像点心一样甜呀？', ['A little sip of sweet juice tastes good.', '抿一口甜甜的果汁，真好喝。'], { concept: 'juice', exclude: ['w_orange_juice', 'w_apple_juice'] }],
+      ['s1_sour_lemon', 'sour lemon', '酸酸的柠檬', 'ico:🍋+😖', 'Which fruit makes your mouth pucker when you lick it?', '舔一口哪种水果，会酸得嘴巴抿起来呀？', ['That sour lemon made me make a funny face!', '那个酸酸的柠檬让我皱起了脸！'], { concept: 'lemon' }],
+    ]],
+    ['sentence', 'food', [
+      ['sp_s1_want_juice', ['I want', 'juice!'], '我想喝果汁！', 'ico:🧃+🙋', 'You point to the drink squeezed from fruit. What can you tell me?', '你指着用水果挤出来的饮料。你会怎么告诉我你想喝什么呀？', ['I want soup!'], { concept: 'juice' }],
+      ['sp_s1_its_sweet', ["It's", 'sweet!'], '它尝起来甜甜的！', 'ico:🍯+😋', 'You taste a little honey. How does it taste?', '你尝了一点蜂蜜。它是什么味道呀？', ["It's salty!"], { concept: 'sweet' }],
+    ]],
+  ]),
+  ...preschoolEpisode(1, 'head_to_toes', '从头到脚的小身体', 'bedroom', [
+    ['word', 'body', [
+      ['w_head', 'head', '头', 'ico:👤+⬆️', 'Where does your hat go when you get dressed?', '穿戴时，帽子戴在哪里呀？', ['Put your hands on top of your head.', '把小手放在头顶上。'], { answer: 'My head!', exclude: ['w_face', 'w_hair'] }],
+      ['w_hair', 'hair', '头发', 'ico:💇', 'What grows on top of your head and can get tangled?', '什么东西长在头上，还会打结呀？', ['My hair is messy when I wake up.', '我刚睡醒时，头发乱糟糟的。'], { exclude: ['w_head'] }],
+      ['w_face', 'face', '小脸', 'ico:🙂+🪞', 'What do you see in the mirror with your eyes, nose, and smile all together?', '照镜子时，眼睛、鼻子和笑起来的嘴巴都在什么上面呀？', ['I can see my face in the mirror!', '我在镜子里看见自己的小脸啦！'], { answer: 'My face!', exclude: ['w_head'] }],
+      ['w_teeth', 'teeth', '牙齿', 'ico:🦷+✨', 'What do you use to crunch a carrot into little bites?', '想把胡萝卜嚼成小块，要用到什么呀？', ['Smile! Show me your teeth.', '笑一个！让我看看你的牙齿。'], { answer: 'My teeth!', exclude: ['w_mouth'] }],
+      ['w_tongue', 'tongue', '舌头', 'ico:👅', 'What can you stick out to lick a little ice cream?', '伸出什么就能舔到一点冰淇淋呀？', ['Stick out your tongue and say ah!', '伸出舌头，说“啊”！'], { answer: 'My tongue!', exclude: ['w_mouth'] }],
+      ['w_tummy', 'tummy', '小肚子', 'ico:🧍+🟠', 'What might rumble when you get hungry?', '饿的时候，身上哪里可能会咕噜咕噜响呀？', ['After lunch my tummy feels full.', '吃完午饭，我的小肚子饱饱的。'], { answer: 'My tummy!' }],
+      ['w_arms', 'arms', '手臂', 'ico:💪+💪', 'What do you stretch out to give a big hug?', '想给个大大的拥抱，你会张开什么呀？', ['Stretch your arms up high toward the sky.', '把两条手臂高高举起来，伸向天空。'], { answer: 'My arms!', exclude: ['w_hands'] }],
+      ['w_legs', 'legs', '腿', 'ico:🦵+🦵', 'What bends at your knees when you get ready to jump?', '准备跳的时候，身体哪两条会在膝盖那里弯起来呀？', ['Bend your legs and bounce up!', '弯弯腿，再蹦起来！'], { answer: 'My legs!', exclude: ['w_feet'] }],
+      ['w_feet', 'feet', '小脚', 'ico:🦶+🦶', 'What goes into your shoes before you go outside?', '出门前，什么要先伸进鞋子里呀？', ['Two little feet go tap, tap on the floor.', '两只小脚在地板上嗒嗒踩。'], { answer: 'My feet!', exclude: ['w_legs', 'w_toes', 'w_shoes'] }],
+      ['w_fingers', 'fingers', '手指', 'ico:🖐️+🔢', 'What five wiggly parts can you count on one hand?', '一只手上，能数到哪五个可以动的小部位呀？', ['Wiggle your fingers, one, two, three, four, five!', '动动手指，一、二、三、四、五！'], { answer: 'My fingers!', exclude: ['w_hands', 'w_toes'] }],
+      ['w_toes', 'toes', '脚趾', 'ico:🦶+🔢', 'What little parts wiggle at the ends of your feet?', '小脚最前面，哪些小部位可以动一动呀？', ['Wiggle your toes inside your socks!', '在袜子里动动脚趾吧！'], { answer: 'My toes!', exclude: ['w_feet', 'w_fingers'] }],
+    ]],
+    ['sentence', 'body', [
+      ['sp_s1_touch_head', ['Touch', 'your head!'], '摸摸你的头！', 'ico:☝️+👤', 'Let’s play Simon Says. Your hand goes right where your hat goes. What does Simon say?', '来玩听指令的游戏。把手放到戴帽子的位置。你听到的指令是什么呀？', ['Touch your nose!'], { concept: 'head', exclude: ['s5_touch_nose'] }],
+      ['sp_s1_wash_face', ['Wash', 'your face!'], '洗洗你的小脸！', 'ico:🙂+💦', 'You have jam on your cheeks. What might a grown-up ask you to do?', '你的两边脸颊都沾了果酱。大人可能会请你做什么呀？', ['Put on your shoes!'], { concept: 'wash face', exclude: ['s5_wash_face'] }],
+    ]],
+  ]),
+  ...preschoolEpisode(1, 'my_whole_family', '我的一家人', 'family', [
+    ['word', 'family', [
+      ['w_grandma', 'grandma', '奶奶／外婆', 'ico:👵', 'What can you call your mom’s mom or your dad’s mom?', '妈妈的妈妈，或者爸爸的妈妈，你可以怎么称呼她呀？', ['Grandma is coming over. Let’s give her a wave!', '奶奶要来啦。我们跟她挥挥手吧！']],
+      ['w_grandpa', 'grandpa', '爷爷／外公', 'ico:👴', 'What can you call your mom’s dad or your dad’s dad?', '妈妈的爸爸，或者爸爸的爸爸，你可以怎么称呼他呀？', ['Grandpa is here! He brought a storybook.', '爷爷来啦！他带了一本故事书。']],
+      ['w_sister', 'sister', '姐姐／妹妹', 'ico:👧+💕', 'What do you call another girl with the same parents as you?', '和你有同样的爸爸妈妈的女孩，你会怎么称呼她呀？', ['My sister and I like to play together.', '我和妹妹喜欢一起玩。']],
+      ['w_brother', 'brother', '哥哥／弟弟', 'ico:👦+🧩', 'What do you call another boy with the same parents as you?', '和你有同样的爸爸妈妈的男孩，你会怎么称呼他呀？', ['My brother found the last puzzle piece!', '哥哥找到最后一块拼图啦！']],
+      ['w_family', 'family', '一家人', 'ico:👨‍👩‍👧‍👦', 'What do you call all the people at home in this photo, from Grandma to the baby?', '这张照片里，从奶奶到小宝宝，家里这些人合起来怎么叫呀？', ['My whole family ate dinner together.', '我们一家人一起吃了晚饭。'], { answer: 'My family!' }],
+      ['w_friend', 'friend', '好朋友', 'ico:🧒+🤝', 'What do you call someone you like to play and share with?', '你喜欢和一个人一起玩、一起分享。你会怎么称呼这个人呀？', ['My friend and I make up games together.', '我和好朋友常常一起想新游戏。'], { answer: 'My friend!' }],
+    ]],
+    ['sentence', 'family', [
+      ['sp_s1_this_is_grandma', ['This is', 'Grandma!'], '这是奶奶！', 'ico:👵+📸', 'Your dad’s mom is here. Introduce her to Milo!', '爸爸的妈妈来啦。把她介绍给米洛吧！', ['This is Grandpa!'], { concept: 'grandma' }],
+      ['sp_s1_this_is_grandpa', ['This is', 'Grandpa!'], '这是爷爷！', 'ico:👴+📸', 'You point to your dad’s dad in the photo. What can you say?', '你指着照片里爸爸的爸爸。你可以怎么介绍他呀？', ['This is my brother!'], { concept: 'grandpa' }],
+      ['sp_s1_my_brother', ["He's", 'my brother!'], '他是我哥哥！', 'ico:👦+📸', 'The boy in the photo has the same parents as you. How do you introduce him?', '照片里的男孩和你有同样的爸爸妈妈。你怎么介绍他呀？', ["He's my grandpa!"], { concept: 'brother' }],
+      ['sp_s1_love_family', ['I love', 'my family!'], '我爱我的家人！', 'ico:👨‍👩‍👧‍👦+❤️', 'You put a big heart on a card for everyone in your family. What can you say when you give it to them?', '你给全家画了一张有大爱心的卡片。送给大家的时候，你可以说什么呀？', ['I love my toy train!'], { concept: 'family', exclude: ['q_i_love_you'] }],
+    ]],
+  ]),
+];
+
+const PRESCHOOL_STAGE_2 = [
+  ...preschoolEpisode(2, 'toy_sounds', '字母声音小桥梁', 'playroom', [
+    ['sentence', 'phonics', [
+      ['sp_s2_kite_k', ['K starts', 'kite!'], 'kite 的开头字母是 K！', 'kite', 'Listen to kite. Which letter makes the first sound in kite?', '听 kite。它开头的声音是哪个字母发出来的呀？', ['M starts kite!'], { concept: 'kite' }],
+      ['sp_s2_van_v', ['V starts', 'van!'], 'van 的开头字母是 V！', 'ico:🚐+🔤', 'Listen to van. What letter do you write first for van?', '听 van。写这个单词时，第一个字母是什么呀？', ['B starts van!'], { concept: 'van' }],
+      ['sp_s2_yoyo_y', ['Y starts', 'yo-yo!'], 'yo-yo 的开头字母是 Y！', 'ico:🪀+🔤', 'Listen to yo-yo. Which letter makes that first sound?', '听 yo-yo。哪个字母发出了开头的声音呀？', ['D starts yo-yo!'], { concept: 'yo-yo' }],
+    ]],
+  ]),
+  ...preschoolEpisode(2, 'animal_sounds', '动物名字开头音', 'park', [
+    ['sentence', 'phonics', [
+      ['sp_s2_lion_l', ['L starts', 'lion!'], 'lion 的开头字母是 L！', 'lion', 'Which letter makes the sound at the start of lion?', 'lion 开头的声音是哪个字母发出来的呀？', ['N starts lion!'], { concept: 'lion' }],
+      ['sp_s2_zebra_z', ['Z starts', 'zebra!'], 'zebra 的开头字母是 Z！', 'zebra', 'Listen to zebra. What is the first letter?', '听 zebra。它的第一个字母是什么呀？', ['P starts zebra!'], { concept: 'zebra' }],
+      ['sp_s2_goat_g', ['G starts', 'goat!'], 'goat 的开头字母是 G！', 'ico:🐐+🔤', 'Goat and grape start with the same sound. Which letter makes it in both words?', 'goat 和 grape 的开头声音一样。这两个词里，哪个字母发出这个声音呀？', ['T starts goat!'], { concept: 'goat' }],
+    ]],
+  ]),
+  ...preschoolEpisode(2, 'nature_sounds', '大自然的开头音', 'sky', [
+    ['sentence', 'phonics', [
+      ['sp_s2_snow_s', ['S starts', 'snow!'], 'snow 的开头字母是 S！', 'ico:❄️+🔤', 'Stretch the first sound in snow. What letter makes it?', '把 snow 开头的声音拉长一点。是哪个字母发出的呀？', ['M starts snow!'], { concept: 'snow' }],
+      ['sp_s2_wind_w', ['W starts', 'wind!'], 'wind 的开头字母是 W！', 'ico:🌬️+🔤', 'Wind starts the same way as water. Which letter do both words start with?', 'wind 和 water 的开头声音一样。它们都是哪个字母开头呀？', ['B starts wind!'], { concept: 'wind' }],
+      ['sp_s2_rock_r', ['R starts', 'rock!'], 'rock 的开头字母是 R！', 'ico:🪨+🔤', 'Rabbit and rock start alike. Which letter do you hear at the start of rock?', 'rabbit 和 rock 的开头声音一样。rock 的第一个字母是什么呀？', ['P starts rock!'], { concept: 'rock' }],
+    ]],
+  ]),
+  ...preschoolEpisode(2, 'x_qu', '特别的字母声音', 'playroom', [
+    ['sentence', 'phonics', [
+      ['sp_s2_queen_qu', ['Q and U', 'start queen!'], 'queen 的开头是 Q 和 U！', 'queen', 'Which two letters work together at the start of queen?', 'queen 的开头是哪两个字母搭在一起呀？', ['S and T start queen!'], { concept: 'queen' }],
+      ['sp_s2_umbrella_u', ['U starts', 'umbrella!'], 'umbrella 的开头字母是 U！', 'umbrella', 'Listen to umbrella. What is the first letter in umbrella?', '听 umbrella。它的第一个字母是什么呀？', ['B starts umbrella!'], { concept: 'umbrella' }],
+      ['sp_s2_box_x', ['In box,', 'X comes last.'], 'box 的最后一个字母是 X。', 'box', 'Which letter makes the last sound you hear in box?', 'box 末尾听到的声音是哪个字母发出来的呀？', ['In box, B comes last.'], { concept: 'box' }],
+    ]],
+  ]),
+];
+
+const PRESCHOOL_STAGE_3 = [
+  ...preschoolEpisode(3, 'closet_clothes', '打开衣橱穿衣服', 'bedroom', [
+    ['word', 'clothes', [
+      ['w_pants', 'pants', '裤子', 'ico:👖', 'Which clothes have two long legs and go all the way to your ankles?', '哪件衣服有两个长长的裤腿，一直盖到脚踝呀？', ['I pull up my pants, one leg at a time.', '我先伸一条腿，再伸一条腿，把裤子穿好。'], { answer: 'My pants!' }],
+      ['w_shorts', 'shorts', '短裤', 'ico:🩳', 'Which pants stop above your knees and keep you cool on a hot day?', '哪种裤子不到膝盖，大热天穿也凉快呀？', ['I wear shorts when it’s warm outside.', '外面暖和的时候，我穿短裤。'], { answer: 'My shorts!' }],
+      ['w_dress', 'dress', '连衣裙', 'ico:👗', 'Which outfit has its top and swishy skirt joined together?', '哪件衣服把上身和飘飘的裙摆连在了一起呀？', ['My dress swishes when I turn around.', '我一转圈，连衣裙的裙摆就飘起来。'], { answer: 'A dress!', exclude: ['w_skirt'] }],
+      ['w_skirt', 'skirt', '半身裙', 'ico:👗+↘️', 'Which piece of clothing hangs from your waist and has no separate legs?', '哪件衣服从腰上垂下来，下面没有分开的裤腿呀？', ['The skirt twirls when I spin.', '我转圈时，半身裙也跟着转起来。'], { answer: 'A skirt!', exclude: ['w_dress'] }],
+      ['w_coat', 'coat', '外套', 'ico:🧥+❄️', 'What thick thing do you wear over your clothes when snow falls?', '下雪时，穿什么厚厚的衣服把身子裹暖呀？', ['Zip up your coat. It’s cold out!', '把厚外套的拉链拉上，外面冷呢！'], { answer: 'A coat!', exclude: ['w_jacket', 'w_sweater'] }],
+      ['w_jacket', 'jacket', '夹克衫', 'ico:🧥+🪶', 'What short, light outer layer can you zip up on a breezy day?', '起风时，可以套上哪件短短的、带拉链的薄外衣呀？', ['My jacket has two little pockets.', '我的夹克衫有两个小口袋。'], { answer: 'A jacket!', exclude: ['w_coat', 'w_sweater'] }],
+      ['w_sweater', 'sweater', '毛衣', 'ico:👕+🧶', 'What knitted top can you pull over your head to stay warm?', '哪种织出来的上衣可以从头上套下去，让你暖暖的呀？', ['This sweater feels soft and warm.', '这件毛衣摸起来软软的，穿着暖暖的。'], { answer: 'A sweater!', exclude: ['w_coat', 'w_jacket', 'w_shirt'] }],
+      ['w_pajamas', 'pajamas', '睡衣', 'ico:👕+🌙', 'What comfy clothes do you change into just before bed?', '上床睡觉前，你会换上什么舒服的衣服呀？', ['On go my pajamas. It’s story time!', '穿好睡衣啦。该听睡前故事了！'], { answer: 'My pajamas!' }],
+      ['w_boots', 'boots', '靴子', 'ico:🥾+🌧️', 'What can cover your feet and ankles when you splash in a puddle?', '踩水坑时，脚上穿什么能把脚和脚踝都护住呀？', ['I pull on my boots before I splash.', '去踩水前，我先把靴子穿好。'], { answer: 'My boots!', exclude: ['w_shoes'] }],
+      ['w_gloves', 'gloves', '手套', 'ico:🧤', 'What do you put on your hands to keep each finger warm?', '手上戴什么，可以让每根手指都暖暖的呀？', ['These gloves help my hands stay warm.', '这副手套让我的双手暖暖的。'], { answer: 'My gloves!' }],
+      ['w_scarf', 'scarf', '围巾', 'ico:🧣', 'What long strip of cloth can you wrap around your neck?', '哪条长长的布可以绕在脖子上呀？', ['I wrap my soft scarf around my neck.', '我把软软的围巾绕在脖子上。'], { answer: 'A scarf!' }],
+      ['w_glasses', 'glasses', '眼镜', 'ico:👓', 'What can sit on your nose and help you see clearly?', '什么东西可以架在鼻梁上，帮你看清楚呀？', ['With my glasses on, I can see the words.', '戴上眼镜，我就能看清这些字啦。'], { answer: 'My glasses!' }],
+    ]],
+    ['sentence', 'clothes', [
+      ['sp_s3_put_on_coat', ['Put on', 'your coat!'], '穿上你的厚外套！', 'ico:🧥+🧊', 'It’s snowy outside. A grown-up hands you a thick layer to wear. What do they say?', '外面下雪了。大人递给你一件厚衣服让你穿。他会怎么说呀？', ['Put on your pajamas!'], { concept: 'coat' }],
+      ['sp_s3_my_boots', ['These are', 'my boots.'], '这是我的靴子。', 'ico:🥾+🙋', 'Your friend points to the tall shoes you wear in puddles. How do you show which ones are yours?', '朋友指着你踩水坑时穿的高帮鞋。你怎么告诉他是哪双呀？', ['These are my gloves.'], { concept: 'boots' }],
+    ]],
+  ]),
+  ...preschoolEpisode(3, 'busy_vehicles', '忙碌的车、船和飞机', 'park', [
+    ['word', 'vehicle', [
+      ['w_truck', 'truck', '大卡车', 'ico:🚚', 'What road vehicle has a big back for carrying boxes to a store?', '路上哪种车后面有大大的车厢，可以给商店运箱子呀？', ['Beep! The truck is bringing boxes.', '嘀嘀！大卡车把箱子运来了。'], { answer: 'A truck!', exclude: ['w_fire_truck'] }],
+      ['w_fire_truck', 'fire truck', '消防车', 'ico:🚒', 'What vehicle brings ladders and hoses when people need help with a fire?', '有人需要救火时，哪种车会带着梯子和水管来帮忙呀？', ['Woo-woo! The fire truck has a long ladder.', '呜呜！消防车上有一架长梯子。'], { answer: 'A fire truck!', exclude: ['w_truck'] }],
+      ['w_police_car', 'police car', '警车', 'ico:🚓', 'Which vehicle with flashing lights do police officers drive?', '警察开的哪种车会闪灯呀？', ['The police car has lights on top.', '警车车顶上有灯。'], { answer: 'A police car!' }],
+      ['w_ambulance', 'ambulance', '救护车', 'ico:🚑', 'Which vehicle can carry someone who needs help to a hospital?', '哪种车能把需要救治的人送到医院呀？', ['The ambulance is ready to help someone.', '救护车准备好去接需要帮助的人了。'], { answer: 'An ambulance!' }],
+      ['w_taxi', 'taxi', '出租车', 'ico:🚕', 'What car can you pay to take you anywhere in town?', '在城里，你可以付钱请哪种车送你到想去的地方呀？', ['Our taxi took us to the train station.', '出租车把我们送到了火车站。'], { answer: 'A taxi!' }],
+      ['w_bike', 'bike', '自行车', 'ico:🚲', 'What has two wheels, a seat, and pedals you push with your feet?', '什么有两个轮子、一个座位，还要用脚踩踏板才能走呀？', ['I pedal my bike along the path.', '我踩着自行车，在小路上骑。'], { answer: 'A bike!', exclude: ['w_scooter'] }],
+      ['w_scooter', 'scooter', '滑板车', 'ico:🛴', 'What has a handlebar and wheels and moves when you push off with one foot?', '什么有车把和轮子，用一只脚蹬地就能往前走呀？', ['Push with one foot and glide on a scooter.', '一只脚蹬一下，滑板车就滑出去了。'], { answer: 'A scooter!', exclude: ['w_bike', 'w_skateboard'] }],
+      ['w_helicopter', 'helicopter', '直升机', 'ico:🚁', 'What flies with blades that spin on top and can hover in one spot?', '什么靠顶部旋转的叶片飞起来，还能停在半空呀？', ['Whirrr! The helicopter lifts straight up.', '嗡——！直升机直直地飞了起来。'], { answer: 'A helicopter!' }],
+      ['w_rocket', 'rocket', '火箭', 'ico:🚀', 'What blasts off with a flame and can fly all the way into space?', '什么喷着火冲上天，还能飞进太空呀？', ['Three, two, one! The rocket blasts off!', '三、二、一！火箭发射啦！'], { answer: 'A rocket!' }],
+      ['w_ship', 'ship', '大轮船', 'ico:🚢', 'What huge vessel can carry lots of people or boxes across the sea?', '什么庞然大物能载着很多人或很多箱子穿过大海呀？', ['The big ship sails past the harbor.', '大轮船驶过港口。'], { answer: 'A ship!', exclude: ['w_boat'] }],
+      ['w_subway', 'subway', '地铁', 'ico:🚇', 'Which city ride often goes through tunnels under the street?', '城里哪种车经常从街道下面的隧道穿过去呀？', ['The subway stops under the busy street.', '地铁停在热闹街道的下面。'], { answer: 'The subway!', exclude: ['w_train'] }],
+    ]],
+    ['sentence', 'vehicle', [
+      ['sp_s3_look_fire_truck', ['Look at', 'the fire truck!'], '快看那辆消防车！', 'ico:🚒+👀', 'A red vehicle with a ladder and hose rolls by. What do you tell your friend to look at?', '一辆红车开过去，车上有梯子和水管。你会请朋友看什么呀？', ['Look at the taxi!'], { concept: 'fire truck' }],
+      ['sp_s3_ride_bike', ['I ride', 'my bike.'], '我骑我的自行车。', 'ico:🚲+🛤️', 'You sit on two wheels and use pedals to go down the path. How do you get there?', '你坐在有两个轮子的车上，踩着踏板往前走。你是怎么过去的呀？', ['I ride my scooter.'], { concept: 'bike' }],
+    ]],
+  ]),
+  ...preschoolEpisode(3, 'playroom_fun', '我的玩具和游乐场', 'playroom', [
+    ['word', 'toy', [
+      ['w_doll', 'doll', '洋娃娃', 'ico:🪆+🎀', 'Which toy looks like a little person you can dress or tuck in?', '哪种玩具像个小人，可以给它穿衣服、盖被子呀？', ['I tuck my doll into a little toy bed.', '我把洋娃娃放进玩具小床，给它盖好被子。'], { answer: 'A doll!' }],
+      ['w_blocks', 'blocks', '积木', 'ico:🧱+🟥', 'What little pieces can you stack one on top of another to build a tower?', '哪些小块可以一个叠一个，搭出一座塔呀？', ['Stack the blocks to make a tower.', '把积木一块块叠起来，搭座塔吧。'], { answer: 'Blocks!' }],
+      ['w_puzzle', 'puzzle', '拼图', 'ico:🧩', 'What toy makes a whole picture when every little piece fits?', '把合适的小块都拼好，就能得到一幅完整的图。这是什么玩具呀？', ['Click! The last piece fits in the puzzle.', '咔嗒！最后一块拼图对上啦。'], { answer: 'A puzzle!' }],
+      ['w_robot', 'robot', '机器人', 'ico:🤖', 'Which toy can look like a little machine with eyes and metal arms?', '哪种玩具像小小的机器，还有眼睛和金属手臂呀？', ['Beep-boop! My toy robot can move its arms.', '哔啵！我的玩具机器人会动手臂。'], { answer: 'A robot!' }],
+      ['w_drum', 'drum', '小鼓', 'ico:🥁', 'What instrument goes boom, boom when you tap it with your hands or sticks?', '哪种乐器用手或小棒敲一敲，就会咚咚响呀？', ['Boom, boom! Tap the top of the drum.', '咚咚！敲一敲鼓面。'], { answer: 'A drum!' }],
+      ['w_balloon', 'balloon', '气球', 'ico:🎈', 'Which party toy gets big when you blow air into it?', '派对上哪种玩意儿吹进空气就会鼓起来呀？', ['Hold the string so the balloon stays with you.', '抓紧细绳，别让气球飘走啦。'], { answer: 'A balloon!', exclude: ['w_ball'] }],
+      ['w_yoyo', 'yo-yo', '溜溜球', 'ico:🪀', 'What toy rolls down a string and comes back up when you tug it?', '哪种玩具沿着线滚下去，手一提又会回来呀？', ['Down goes the yo-yo. Now up it comes!', '溜溜球下去啦，又上来啦！'], { answer: 'A yo-yo!' }],
+      ['w_skateboard', 'skateboard', '滑板', 'ico:🛹', 'What can you stand on and roll on wheels without a handlebar?', '什么可以站上去，用轮子往前滑，却没有车把呀？', ['I roll along slowly on my skateboard.', '我踩着滑板慢慢往前滑。'], { answer: 'A skateboard!', exclude: ['w_scooter'] }],
+      ['w_swing', 'swing', '秋千', 'ico:🪑+🔗', 'What can you sit on and go back and forth while it hangs from chains?', '什么用链条吊着，坐上去能前后荡呀？', ['The swing goes forward and back.', '秋千荡前去，又荡回来。'], { answer: 'A swing!', scene: 'park' }],
+      ['w_slide', 'slide', '滑梯', 'ico:🛝', 'What playground toy do you climb up and then whoosh down?', '游乐场里什么玩具可以爬上去，再嗖地滑下来呀？', ['Whee! I go right down the slide.', '嗖！我从滑梯上滑了下来。'], { answer: 'A slide!', scene: 'park' }],
+    ]],
+    ['phrase', 'toy', [
+      ['s3_fly_kite', 'fly a kite', '放风筝', 'ico:🪁+💨', 'On a windy day, how can you make a toy dance in the air while you hold a string?', '有风的时候，怎样牵着一根线，让玩具在空中跳舞呀？', ['There’s a good breeze. Let’s fly a kite!', '风刚刚好。我们来放风筝吧！'], { concept: 'kite', scene: 'park' }],
+    ]],
+    ['sentence', 'toy', [
+      ['sp_s3_my_robot', ['This is', 'my robot.'], '这是我的机器人。', 'ico:🤖+🙋', 'You brought a toy with metal arms that goes beep-boop. How do you show it to a friend?', '你带来一个有金属手臂、会哔啵响的玩具。你怎么介绍给朋友呀？', ['This is my doll.'], { concept: 'robot' }],
+      ['sp_s3_play_slide', ["Let's play", 'on the slide!'], '我们去玩滑梯吧！', 'ico:🛝+🙌', 'You want to climb up and zoom down at the park. How can you invite a friend to join you?', '你想在公园爬上去，再嗖地滑下来。你怎么邀请朋友一起玩呀？', ["Let's play with the blocks!"], { concept: 'slide', scene: 'park' }],
+    ]],
+  ]),
+  ...preschoolEpisode(3, 'garden_nature', '看看花园和天空', 'sky', [
+    ['word', 'nature', [
+      ['w_cloud', 'cloud', '云朵', 'ico:☁️', 'What can look like a fluffy pillow and float high above us?', '什么看起来像软软的枕头，还会在头顶高高飘着呀？', ['That cloud looks like a bunny!', '那朵云看起来像一只小兔子！'], { answer: 'A cloud!' }],
+      ['w_wind', 'wind', '风', 'ico:🌬️', 'What moves the leaves and tickles your cheeks even though you can’t see it?', '什么东西看不见，却能吹动叶子，还会把脸颊吹得痒痒的呀？', ['Whoosh! The wind makes the leaves dance.', '呼！风吹得叶子跳起了舞。']],
+      ['w_snow', 'snow', '雪', 'ico:❄️', 'What falls in white flakes and can be rolled to make a snowball?', '什么会白白的一片片落下来，还能团成球呀？', ['The snow made the yard soft and white.', '雪把院子盖得又白又软。']],
+      ['w_grass', 'grass', '青草', 'ico:🌱+🟩', 'What soft green little blades grow all over a lawn?', '草坪上密密地长着什么又绿又软的小叶子呀？', ['The grass tickles my toes.', '青草把我的脚趾挠得痒痒的。'], { scene: 'park' }],
+      ['w_leaf', 'leaf', '树叶', 'ico:🍃', 'What grows on a branch and can flutter down when autumn comes?', '什么长在树枝上，到了秋天会飘下来呀？', ['One little leaf landed on my shoe.', '一片小树叶落到了我的鞋上。'], { answer: 'A leaf!', scene: 'park' }],
+      ['w_rock', 'rock', '石头', 'ico:🪨', 'What hard thing on the ground won’t squish when you squeeze it?', '地上什么硬硬的东西，你用力捏也不会扁呀？', ['This smooth rock fits in my hand.', '这块光滑的石头刚好能放在我手里。'], { answer: 'A rock!', scene: 'park' }],
+      ['w_sand', 'sand', '沙子', 'ico:🏖️+🤏', 'What tiny grains can you scoop into a bucket to make a castle at the beach?', '在沙滩上，可以把什么细细的小颗粒铲进小桶里做城堡呀？', ['Soft sand slips between my fingers.', '细细的沙子从我的手指缝里溜了下去。'], { scene: 'park' }],
+      ['w_river', 'river', '小河', 'ico:💧+🏞️', 'What long stretch of water flows between two banks?', '什么水长长的，沿着两边的岸往前流呀？', ['The river flows under the bridge.', '小河从桥底下流过去。'], { answer: 'A river!', exclude: ['w_sea', 'w_puddle'], scene: 'park' }],
+      ['w_mountain', 'mountain', '大山', 'ico:⛰️', 'What rises high above the ground and can have snow on its peak?', '什么从地面高高升起，顶上可能还有雪呀？', ['Look up at the tall mountain.', '抬头看看那座高高的大山。'], { answer: 'A mountain!' }],
+      ['w_sea', 'sea', '大海', 'ico:🌊+🐚', 'What wide stretch of salty water makes waves by the beach?', '哪一大片咸水会把浪推到沙滩上呀？', ['The sea splashes gently on the shore.', '海浪轻轻地拍着岸边。'], { answer: 'The sea!', exclude: ['w_river', 's12_ocean'] }],
+      ['w_puddle', 'puddle', '小水坑', 'ico:💦+👢', 'What little pool on the ground can you jump over after it rains?', '雨后地上哪一小汪水，你能一下跳过去呀？', ['Splash! My boot landed in a puddle.', '啪嗒！我的靴子踩进小水坑啦。'], { answer: 'A puddle!', scene: 'park' }],
+    ]],
+    ['sentence', 'nature', [
+      ['sp_s3_grass_is_green', ['The grass', 'is green.'], '草是绿色的。', 'ico:🌱+💚', 'The lawn is the color of new leaves. What can you tell me about it?', '草坪和刚长出来的叶子颜色一样。你可以怎么形容它呀？', ['The grass is blue.'], { concept: 'grass', scene: 'park' }],
+      ['sp_s3_look_white_cloud', ['Look at', 'the white cloud!'], '快看那朵白云！', 'ico:☁️+👀', 'A fluffy shape as white as snow is floating above us. What do you tell Mia to look at?', '我们头顶飘着一团像雪一样白、蓬蓬的东西。你会请米娅看哪里呀？', ['Look at the tall mountain!'], { concept: 'cloud' }],
+    ]],
+  ]),
+  ...preschoolEpisode(3, 'move_and_dance', '活动身体做动作', 'park', [
+    ['action', 'action', [
+      ['a_walk', 'walk', '走路', 'ico:🚶', 'How can you get down the path one step at a time without running?', '不跑，只一步一步沿着小路往前，你怎么过去呀？', ['Walk with me, step by step.', '跟我一起一步一步走吧。']],
+      ['a_dance', 'dance', '跳舞', 'ico:💃', 'What do you do when you move your body to the beat of music?', '跟着音乐的拍子动动身体，你在做什么呀？', ['Let’s dance to the music!', '我们跟着音乐跳舞吧！']],
+      ['a_sing', 'sing', '唱歌', 'ico:🎤+🎶', 'What can you do with your voice when you know a tune?', '你会一段曲子时，可以用自己的声音做什么呀？', ['I sing a little song for you. La, la, la!', '我给你唱首小歌。啦啦啦！']],
+      ['a_draw', 'draw', '画画', 'ico:✏️+🖼️', 'How can you make a picture on paper with a pencil?', '拿一支铅笔，怎么能在纸上做出一幅图呀？', ['Let’s draw a cat with round eyes.', '我们画一只圆眼睛的小猫吧。']],
+      ['a_swim', 'swim', '游泳', 'ico:🏊', 'What can you do to move through a pool with your arms and legs?', '在泳池里，靠手臂和腿往前移动是在做什么呀？', ['In the pool, we swim with big kicks.', '在泳池里游泳时，我们把腿用力蹬。']],
+      ['a_climb', 'climb', '爬', 'ico:🧗', 'What do you do to go up a ladder using your hands and feet?', '手和脚一起用，怎么到梯子的上面去呀？', ['I climb up the ladder one step at a time.', '我一级一级地爬上梯子。']],
+      ['a_catch', 'catch', '接住', 'ico:🤲+⚾', 'What do you do with your hands just before a ball flying to you can fall?', '球飞到你面前、还没掉下去时，你用双手做什么呀？', ['Hands ready! Catch the ball before it falls.', '小手准备好！球还没掉就接住它。']],
+      ['a_throw', 'throw', '扔', 'ico:🤾', 'How can you send a ball through the air with your arm?', '想用手臂让球飞过空中，你可以怎么做呀？', ['Throw the ball to me. I’m ready!', '把球扔给我。我准备好啦！']],
+      ['a_drink', 'drink', '喝', 'ico:🥤+😗', 'What do you do with a cup of water when you feel thirsty?', '口渴的时候，拿到一杯水，你会做什么呀？', ['After a run, I drink some water.', '跑完步后，我喝一点水。'], { exclude: ['c_drink_milk'], scene: 'kitchen' }],
+      ['a_wash', 'wash', '洗', 'ico:🧼+🫧', 'What can soap and water help you do to get dirt off?', '用肥皂和水，可以做什么把脏东西弄掉呀？', ['I wash the dirt off with soap and water.', '我用肥皂和水把脏东西洗掉。'], { exclude: ['c_wash_hands', 's5_wash_face', 'sp_s1_wash_face'], scene: 'bedroom' }],
+      ['a_sit', 'sit', '坐下', 'ico:🧘+⬇️', 'What do you do when you lower yourself onto a chair?', '把身子放低，落在椅子上，是在做什么呀？', ['Let’s sit here and open our book.', '我们坐在这儿，把书打开吧。'], { exclude: ['s5_sit_down'] }],
+      ['a_stand', 'stand', '站起来', 'ico:🧍+⬆️', 'What do you do to get up from a chair onto both feet?', '想从椅子上起来，让两只脚撑住身体，要怎么做呀？', ['Stand with both feet on the floor.', '两只脚踩着地板，站好。'], { exclude: ['s5_stand_tall'] }],
+      ['a_kick', 'kick', '踢', 'ico:🦵+⚽', 'What can you do with your foot to send a ball rolling away?', '用脚做什么，能让球滚出去呀？', ['Kick gently and watch the ball roll.', '轻轻踢一下，看看球滚走。'], { exclude: ['s5_kick_ball'] }],
+    ]],
+    ['sentence', 'action', [
+      ['sp_s3_can_dance', ['I can', 'dance!'], '我会跳舞！', 'ico:💃+🎶', 'You can turn around and move to the beat. What can you tell your friend?', '你会转圈，还会跟着节拍动。你可以怎么告诉朋友呀？', ['I can draw!'], { concept: 'dance' }],
+      ['sp_s3_can_swim', ['I can', 'swim now!'], '我现在会游泳啦！', 'ico:🏊+🎉', 'You learned to move across the pool using your arms and legs. What can you say now?', '你学会了用手和脚游过泳池。现在你可以怎么说呀？', ['I can climb now!'], { concept: 'swim' }],
+    ]],
+  ]),
+];
+
+const PRESCHOOL_STAGE_4 = [
+  ...preschoolEpisode(4, 'feelings_opposites', '我有感觉，也会比较', 'family', [
+    ['word', 'feeling', [
+      ['f_angry', 'angry', '生气的', 'ico:😠', 'Your tower gets knocked down on purpose. Your eyebrows pull together and you want to say, “Stop!” How do you feel?', '有人故意推倒积木塔。你皱起眉头，想说：“别这样！”你是什么心情呀？', ['Milo feels angry. He takes a slow breath.', '米洛生气了。他慢慢吸了一口气。'], { exclude: ['f_sad'] }],
+      ['f_scared', 'scared', '害怕的', 'ico:😨', 'How might you feel when a loud clap of thunder makes you want to hide?', '雷声轰隆一响，让你想躲起来。你可能是什么心情呀？', ['I felt scared, so I held Dad’s hand.', '我有点害怕，就握住了爸爸的手。'], { exclude: ['f_surprised', 'f_shy'] }],
+      ['f_shy', 'shy', '害羞的', 'ico:🫣+👋', 'How might you feel if you want to say hi but peek out from behind Mom instead?', '你想打招呼，却只从妈妈身后探出头。你可能是什么心情呀？', ['It’s okay to feel shy while you get to know someone new.', '刚认识一个人的时候，有点害羞也没关系。'], { exclude: ['f_scared'] }],
+      ['f_surprised', 'surprised', '惊讶的', 'ico:😲+🎉', 'You thought the box was empty, but a toy pops out! How do you feel?', '你以为盒子是空的，可是里面突然蹦出一个玩具！你是什么心情呀？', ['I was surprised when the toy popped out!', '玩具蹦出来时，我好惊讶！'], { exclude: ['f_scared', 'f_happy'] }],
+      ['f_tired', 'tired', '累了的', 'ico:🥱+👟', 'How might you feel after running and playing until your legs need a rest?', '玩着跑着，腿都想歇一歇了。你会觉得怎么样呀？', ['My legs feel tired after that long walk.', '走了那么远，我的腿觉得累了。'], { exclude: ['f_sleepy', 'q_im_sleepy'] }],
+      ['f_full', 'full', '吃饱的', 'ico:😌+🍽️', 'You ate enough lunch and don’t want another bite. How do you feel?', '午饭吃够了，一口也不想再吃了。你觉得怎么样呀？', ['I ate my lunch, and now I’m full.', '吃完午饭，我现在饱了。'], { scene: 'kitchen' }],
+      ['f_sick', 'sick', '生病的', 'ico:🤒', 'How might you feel if you have a fever and need to stay home and rest?', '你发了烧，要留在家里休息。你可能是怎么了呀？', ['Milo feels sick today, so he’s resting.', '米洛今天生病了，正在休息。']],
+      ['f_silly', 'silly', '搞怪的', 'ico:🤪', 'How are you acting when you put a sock on your head to make a friend giggle?', '你把袜子套在头上，把朋友逗得咯咯笑。这是在怎么样呀？', ['I made a silly face and my sister giggled.', '我做了个鬼脸，姐姐咯咯笑起来。']],
+      ['f_heavy', 'heavy', '重的', 'ico:📦+🏋️', 'You need both hands to lift the box because it weighs a lot. What is it like?', '箱子分量很足，要用双手才搬得起来。它怎么样呀？', ['This heavy box is hard to lift.', '这个沉沉的箱子不好搬。']],
+      ['f_light', 'light', '轻的', 'ico:🪶', 'A feather is easy to lift with one finger. How much does it weigh?', '一根羽毛用一根手指就能托起来。它重不重呀？', ['A feather is very light.', '羽毛很轻。']],
+      ['f_hard', 'hard', '硬的', 'ico:🪨+✊', 'I squeeze the rock, but it doesn’t squish at all. How does it feel?', '我用手捏石头，它一点也不扁。摸起来怎么样呀？', ['The rock is hard. The pillow is soft.', '石头硬硬的，枕头软软的。'], { exclude: ['w_rock'] }],
+      ['f_wet', 'wet', '湿的', 'ico:🧦+💦', 'A sock falls in water and comes out dripping. What is it like now?', '一只袜子掉进水里，拿出来还在滴水。现在怎么样呀？', ['My sock is wet. Water drips from it.', '我的袜子湿了，还在滴水。']],
+      ['f_dry', 'dry', '干的', 'ico:🧺+☀️', 'The towel hung in the sun, and now there is no water left in it. How does it feel?', '毛巾晒过太阳，一点水都没有了。摸上去怎么样呀？', ['The towel is dry after hanging in the sun.', '毛巾晒过太阳，现在干了。']],
+      ['f_new', 'new', '新的', 'ico:👟+🏷️', 'I just got these shoes, and no one has worn them. What are they like?', '这双鞋刚拿到手，还没人穿过。它们是什么样的呀？', ['My new shoes still have their tags.', '我的新鞋上还挂着标签。'], { exclude: ['s3_new_shoes'] }],
+      ['f_old', 'old', '旧的', 'ico:👟+🪡', 'These shoes have been worn for a long time. Are they brand-new anymore?', '这双鞋穿了很久。它们已经不是新鞋了，那是什么样的呀？', ['My old shoes have worn-out toes.', '我的旧鞋鞋尖都磨破了。']],
+      ['f_long', 'long', '长的', 'ico:🎀+📏', 'The ribbon stretches all the way across the table. What is it like?', '这条丝带从桌子这头一直伸到另一头。它怎么样呀？', ['This long ribbon reaches both ends.', '这条长丝带能够到两头。']],
+      ['f_round', 'round', '圆的', 'ico:🟠+↻', 'A ball has no corners and rolls easily. What shape is it?', '球没有尖角，轻轻一推就会滚。它是什么形状呀？', ['Roll the round ball back to me.', '把那个圆圆的球滚给我。']],
+      ['f_sour', 'sour', '酸的', 'ico:😖+🍋', 'How does a lemon taste when it makes your lips pucker?', '柠檬让你的嘴抿起来时，它尝起来怎么样呀？', ['That lemon is so sour I made a face.', '柠檬好酸，我的脸都皱起来了。'], { exclude: ['s1_sour_lemon'], scene: 'kitchen' }],
+      ['f_salty', 'salty', '咸的', 'ico:🧂+🥨', 'A pretzel has little white bits of salt on it. How will it taste?', '椒盐卷饼上撒了白白的盐粒。它会是什么味道呀？', ['This pretzel tastes salty.', '这个椒盐卷饼咸咸的。'], { scene: 'kitchen' }],
+      ['f_warm', 'warm', '暖和的', 'ico:🧤+☀️', 'When your mittens feel cozy, not hot and not cold, how do your hands feel?', '手套里很舒服，不热也不冷。你的手是什么感觉呀？', ['My hands feel warm in these mittens.', '戴上连指手套，我的手暖暖的。'], { exclude: ['f_hot', 's1_warm_milk'] }],
+      ['f_cool', 'cool', '凉爽的', 'ico:🌬️+🏖️', 'A little breeze feels nice on a sunny day. It’s not icy cold. How does it feel?', '大晴天吹来一阵小风，很舒服，又不会冷冰冰的。你是什么感觉呀？', ['The shade feels cool after the hot sun.', '从大太阳下走到树荫里，感觉凉爽多了。'], { exclude: ['f_cold'] }],
+    ]],
+    ['sentence', 'feeling', [
+      ['sp_s4_feel_tired', ['I feel', 'tired.'], '我觉得累了。', 'ico:🥱+🪑', 'You just walked a long way and want to sit and rest. What can you tell me?', '你刚走了好远，想坐下歇一歇。你可以告诉我什么呀？', ['I feel hungry.'], { concept: 'tired', exclude: ['f_sleepy', 'q_im_sleepy', 'sp_s4_sleepy_now'] }],
+      ['sp_s4_box_heavy', ['This box', 'is heavy.'], '这个箱子真重。', 'ico:📦+💪', 'You try to pick up a box full of rocks, and it’s hard to lift. What can you say?', '你试着抬起一箱石头，怎么也抬不动。你可以说什么呀？', ['This box is light.'], { concept: 'heavy' }],
+      ['sp_s4_hands_wet', ['My hands', 'are wet.'], '我的手湿了。', 'ico:👐+💦', 'Water is still dripping after you turned off the faucet. What can you say about your hands?', '你关了水龙头，手上还在滴水。你会怎么形容自己的手呀？', ['My hands are dry.'], { concept: 'wet' }],
+      ['sp_s4_towel_dry', ['The towel', 'feels dry.'], '毛巾摸起来是干的。', 'ico:🧻+☀️', 'You touch a towel that just came in from the clothesline. It has no water left in it. What can you say?', '你摸了摸从晾衣绳上收下来的毛巾，已经没有一点水了。你可以怎么说呀？', ['The towel feels wet.'], { concept: 'dry' }],
+    ]],
+  ]),
+  ...preschoolEpisode(4, 'kind_manners', '小小礼貌大帮忙', 'family', [
+    ['polite', 'polite', [
+      ['p_nice_to_meet_you', 'Nice to meet you!', '很高兴见到你！', 'ico:👋+🤝', 'Someone introduces you to a new friend. How can you greet them?', '有人把一位新朋友介绍给你。你可以怎么打招呼呀？', ['See you tomorrow!'], { concept: 'greet', exclude: ['p_hello', 'p_goodmorning', 'p_good_afternoon'] }],
+      ['p_bless_you', 'Bless you!', '有人打喷嚏时说：祝你健康！', 'ico:🤧+💛', 'Achoo! Someone just sneezed. What might you say to them?', '阿嚏！有人刚打了个喷嚏。你可以对他说什么呀？', ['After you!']],
+      ['p_may_i_come_in', 'May I come in?', '请问我可以进来吗？', 'ico:🚪+🙋', 'The door is half open and you want to enter. How do you ask first?', '门半开着，你想进去。怎么先问一声呀？', ['May I have some juice?']],
+      ['p_after_you', 'After you!', '你先请！', 'ico:🚪+👉', 'You’re holding the door and want the other person to go first. What do you say?', '你扶着门，想让另一个人先过去。你会说什么呀？', ['May I come in?'], { exclude: ['p_your_turn'] }],
+      ['p_thats_okay', "That's okay!", '没关系！', 'ico:🤝+💛', 'Your friend bumps your arm and says sorry. What can you say so they know you’re not upset?', '朋友碰到你的胳膊，说了声对不起。你怎么告诉他，你没有不高兴呀？', ['Good afternoon!'], { exclude: ['p_youre_welcome'] }],
+      ['p_have_a_nice_day', 'Have a nice day!', '祝你今天愉快！', 'ico:☀️+👋', 'You’re saying goodbye and want to wish someone a good rest of the day. What do you say?', '你要道别了，想祝对方今天接下来的时间过得开心。你会说什么呀？', ['Nice to meet you!'], { exclude: ['p_byebye', 'p_see_you_soon', 'p_see_you_tomorrow'] }],
+      ['p_full_thank_you', "I'm full, thank you.", '我吃饱了，谢谢你。', 'ico:🍽️+🙅', 'Someone offers you more food after you’ve had enough. How could you politely say why you don’t want more?', '你已经吃够了，有人问你还要不要。怎么礼貌地告诉他你为什么不要啦？', ['Yes, please. I want some more.'], { concept: 'full', exclude: ['q_no_thank_you', 'q_full_now'], scene: 'kitchen' }],
+      ['p_see_you_tomorrow', 'See you tomorrow!', '明天见！', 'ico:👋+📅', 'You’re leaving, and you’ll play with this friend again the very next day. What do you say?', '你要走了，下一天还会跟这个朋友玩。你会怎么道别呀？', ['Good morning!'], { exclude: ['p_byebye', 'p_see_you_soon', 'p_have_a_nice_day'] }],
+      ['p_good_afternoon', 'Good afternoon!', '下午好！', 'ico:🌤️+👋', 'You meet your neighbor after lunch, well before bedtime. What greeting fits that time?', '吃完午饭，离睡觉还有好久，你遇见了邻居。这个时候怎么打招呼呀？', ['Good night!'], { exclude: ['p_hello', 'p_nice_to_meet_you'] }],
+      ['p_sweet_dreams', 'Sweet dreams!', '做个好梦！', 'ico:🌙+💭', 'You tuck in your little brother and wish him something happy while he sleeps. What do you say?', '你给弟弟盖好被子，祝他睡着后也开开心心的。你会说什么呀？', ['Good afternoon!'], { exclude: ['p_goodnight'], scene: 'bedroom' }],
+      ['p_be_quiet_please', 'Be quiet, please.', '请小声一点。', 'ico:🤫+🛏️', 'The baby is asleep and your friends are talking loudly. What can you gently ask them?', '小宝宝睡着了，朋友说话很大声。你可以轻轻地请他们做什么呀？', ['Sing louder, please!'], { exclude: ['f_quiet'] }],
+      ['p_let_me_help', 'Let me help you.', '让我来帮你。', 'ico:🫴+📦', 'Your friend can’t carry all the blocks alone. What can you offer to do?', '朋友一个人搬不动所有积木。你可以怎么主动帮忙呀？', ['Help me, please.'], { exclude: ['p_help_me', 'q_can_you_help'] }],
+      ['p_share_with_me', 'Share with me, please.', '请分我一点。', 'ico:🤲+🧩', 'Your friend has all the puzzle pieces, and you’d like some to play with, too. What could you ask?', '拼图都在朋友手里，你也想要几块一起拼。你可以怎么开口呀？', ['I don’t want to play.'], { exclude: ['s5_share_toy'], scene: 'playroom' }],
+      ['p_thank_you_very_much', 'Thank you very much!', '太谢谢你了！', 'ico:🙏+🎁', 'A neighbor found your lost toy. What can you say to show you’re really grateful?', '邻居帮你找到了弄丢的玩具。你怎么告诉他，你特别感谢他呀？', ['No, thank you!'], { concept: 'thank you', exclude: ['p_thankyou', 'q_no_thank_you'] }],
+    ]],
+  ]),
+];
+
+const PRESCHOOL_STAGE_5 = [
+  ...preschoolEpisode(5, 'yummy_meals', '好吃的一日三餐', 'kitchen', [
+    ['word', 'food', [
+      ['w_sandwich', 'sandwich', '三明治', 'ico:🥪', 'What lunch has a filling between two flat slices of bread?', '什么午餐是用两片平平的面包夹着馅做的呀？', ['I put cheese between the slices to make a sandwich.', '我把奶酪夹在两片面包中间，做成三明治。'], { answer: 'A sandwich!', exclude: ['w_burger', 'w_hot_dog'] }],
+      ['w_pizza', 'pizza', '披萨', 'ico:🍕+📦', 'What round food can have tomato sauce and melted cheese and be cut into triangles?', '哪种圆圆的食物会加番茄酱和融化的奶酪，还能切成三角形呀？', ['Here’s a slice of pizza for you.', '给你一片披萨。']],
+      ['w_burger', 'burger', '汉堡包', 'ico:🍔', 'What has a round meat patty between the two halves of a bun?', '什么食物把圆圆的肉饼夹在一个圆面包中间呀？', ['My burger has lettuce and a juicy patty.', '我的汉堡包里有生菜，还有多汁的肉饼。'], { answer: 'A burger!', exclude: ['w_sandwich'] }],
+      ['w_hot_dog', 'hot dog', '热狗', 'ico:🌭', 'What has a long sausage in a split roll, sometimes with a squiggle of mustard?', '哪种吃的把一根长香肠夹在切开的长面包里，有时还挤上一道弯弯的芥末酱呀？', ['I put a little ketchup on my hot dog.', '我在热狗上挤了一点番茄酱。'], { answer: 'A hot dog!', exclude: ['w_sandwich', 'w_sausage'] }],
+      ['w_salad', 'salad', '蔬菜沙拉', 'ico:🥗+🍅', 'What dish can you make by tossing lettuce, carrots, and tomatoes together?', '把生菜、胡萝卜和西红柿拌在一起，可以做出什么菜呀？', ['This salad has crunchy lettuce.', '这份蔬菜沙拉里有脆脆的生菜。'], { answer: 'A salad!' }],
+      ['w_french_fries', 'french fries', '薯条', 'ico:🍟', 'Which snack is made of long, thin potato sticks fried until crisp?', '哪种点心是把土豆切成长细条、再炸脆做成的呀？', ['Crunch! These french fries are crisp.', '咔嚓！这些薯条脆脆的。']],
+      ['w_pancake', 'pancake', '松饼', 'ico:🥞', 'What flat, round breakfast food can you flip in a pan and eat with syrup?', '哪种圆圆扁扁的早餐能在锅里翻个面，还可以淋上糖浆吃呀？', ['I put a blueberry on top of my pancake.', '我在松饼上放了一颗蓝莓。'], { answer: 'A pancake!' }],
+      ['w_waffle', 'waffle', '华夫饼', 'ico:🧇', 'Which breakfast treat has little square pockets that catch syrup?', '哪种早餐有一个个小方格，能接住糖浆呀？', ['Syrup fills the little squares in my waffle.', '糖浆流进了华夫饼的小方格里。'], { answer: 'A waffle!' }],
+      ['w_cereal', 'cereal', '早餐麦片', 'ico:🥣+🌽', 'What crunchy breakfast comes in flakes or little rings and is often eaten with cold milk?', '哪种脆脆的早餐有薄片或小圈圈，常常泡在冷牛奶里吃呀？', ['Pour some milk over the crunchy cereal.', '给脆麦片倒一点牛奶吧。'], { exclude: ['w_oatmeal'] }],
+      ['w_oatmeal', 'oatmeal', '燕麦粥', 'ico:🥣+🌾', 'Which soft breakfast can you make by cooking oats in milk or water?', '把燕麦放在牛奶或水里煮，能做出什么软软的早餐呀？', ['I stir banana slices into my oatmeal.', '我把香蕉片拌进燕麦粥。'], { exclude: ['w_cereal'] }],
+      ['w_dumpling', 'dumpling', '饺子', 'ico:🥟', 'What little folded pocket of dough can you boil with meat or veggies tucked inside?', '哪种小面皮能包进肉馅或菜馅，捏起来放进水里煮呀？', ['This dumpling has a little folded edge.', '这个饺子边上有小褶子。'], { answer: 'A dumpling!', exclude: ['w_bun'] }],
+      ['w_bun', 'bun', '包子', 'ico:🥟+♨️', 'Which round, fluffy food has a filling and comes out of a steamer?', '哪种食物圆圆蓬蓬的，里头包着馅，是从蒸笼里拿出来的呀？', ['The steamed bun is fluffy on the outside.', '蒸包子的外皮蓬蓬软软的。'], { answer: 'A bun!', exclude: ['w_dumpling', 'w_bread', 'w_burger'] }],
+      ['w_meat', 'meat', '肉', 'ico:🥩+🍽️', 'What do we call foods like beef and pork as a group?', '像牛肉、猪肉这些食物，合起来叫什么呀？', ['We put meat and vegetables on the plate.', '我们把肉和蔬菜放到盘子里。'], { exclude: ['w_beef', 'w_roast_chicken', 'w_sausage'] }],
+      ['w_roast_chicken', 'roast chicken', '烤鸡肉', 'ico:🍗+🔥', 'What dinner food comes from cooking a chicken until its skin turns golden in the oven?', '把鸡放进烤箱，表皮变得金黄金黄，这做出的是哪道菜呀？', ['The roast chicken smells good.', '烤鸡肉闻起来真香。'], { exclude: ['w_chicken', 's8_hen', 'w_rooster', 'w_meat'] }],
+      ['w_beef', 'beef', '牛肉', 'ico:🥩+🐄', 'What is the kind of meat that comes from a cow?', '从牛身上来的这种肉叫什么呀？', ['We put little pieces of beef in the stew.', '我们在炖菜里加了小块牛肉。'], { exclude: ['w_meat', 'w_cow'] }],
+      ['w_sausage', 'sausage', '香肠', 'ico:🌭+🍴', 'What seasoned meat can come in a long, round link on your breakfast plate?', '早餐盘里哪种调过味的肉是长长圆圆的一根呀？', ['A breakfast sausage sizzles in the pan.', '一根早餐香肠在锅里滋滋响。'], { answer: 'A sausage!', exclude: ['w_meat', 'w_hot_dog'] }],
+      ['w_shrimp', 'shrimp', '虾仁', 'ico:🍤', 'Which small seafood curls up like the letter C when you cook it?', '哪种小海鲜煮熟会卷起来，像字母 C 呀？', ['The cooked shrimp curls up into a C.', '煮熟的虾仁卷得像个 C。'], { answer: 'A shrimp!' }],
+      ['w_icecream', 'ice cream', '冰淇淋', 'icecream', 'What cold, creamy treat can you lick from a cone before it melts?', '哪种冰凉滑滑的点心，趁它没化，可以从蛋筒上舔着吃呀？', ['My ice cream is starting to melt!', '我的冰淇淋开始化啦！'], { exclude: ['w_milkshake'] }],
+      ['w_chocolate', 'chocolate', '巧克力', 'ico:🍫', 'Which brown treat made from cocoa can come in a bar you break into squares?', '哪种用可可做的棕色点心，可以是一整条，掰开变成小方块呀？', ['I break off one square of chocolate.', '我掰下一小块巧克力。'], { exclude: ['w_candy', 'w_hot_chocolate'] }],
+      ['w_candy', 'candy', '糖果', 'ico:🍬', 'What do we call small sweet treats like lollipops and gumdrops?', '像棒棒糖、软糖这样甜甜的小零食，合起来叫什么呀？', ['The candy is wrapped like a tiny gift.', '糖果包得像个小礼物。'], { exclude: ['w_chocolate', 'w_jelly'] }],
+      ['w_jelly', 'jelly', '果冻', 'ico:🍮+🍓', 'Which soft, fruity dessert jiggles when you shake the plate?', '哪种水果味的软点心，盘子摇一摇，它就晃来晃去呀？', ['Wiggle, jiggle! This jelly won’t sit still.', '摇摇晃晃！这块果冻停不下来。'], { exclude: ['w_candy'] }],
+      ['w_popcorn', 'popcorn', '爆米花', 'ico:🍿', 'What do you call corn that pops into fluffy white bites?', '玉米粒啪地爆开，变成白白蓬蓬的一口一个的小点心，叫什么呀？', ['Pop, pop! The popcorn is ready.', '啪、啪！爆米花做好啦。'], { exclude: ['s7_corn'] }],
+      ['w_tea', 'tea', '茶', 'ico:🍵+🍃', 'What drink can you make by letting special leaves sit in hot water?', '把专门用来泡的叶子放进热水里，会泡出什么饮料呀？', ['Steam curls up from the tea.', '热气从茶杯上弯弯地升起来。']],
+      ['w_lemonade', 'lemonade', '柠檬水', 'ico:🍋+🥛', 'What drink can you make with lemons, water, and a little sugar?', '用柠檬、水和一点糖，可以做出什么饮料呀？', ['We stir the lemonade and pour it over ice.', '我们把柠檬水搅一搅，倒到冰块上。'], { exclude: ['w_lemon', 'w_juice'] }],
+      ['w_hot_chocolate', 'hot chocolate', '热可可', 'ico:☕+🍫', 'What warm, chocolatey drink is fun to sip on a chilly day?', '冷天里，什么暖乎乎、带可可香味的饮料喝起来很舒服呀？', ['I let my hot chocolate cool before I sip it.', '我先让热可可凉一点，再抿一口。'], { exclude: ['w_chocolate'] }],
+      ['w_milkshake', 'milkshake', '奶昔', 'ico:🥤+🍦', 'What thick drink can you make by blending milk and ice cream?', '牛奶和冰淇淋搅打在一起，能做出什么稠稠的饮料呀？', ['My strawberry milkshake is thick and cold.', '我的草莓奶昔又稠又凉。'], { answer: 'A milkshake!', exclude: ['w_icecream'] }],
+    ]],
+    ['phrase', 'food', [
+      ['s5_cold_lemonade', 'cold lemonade', '冰凉的柠檬水', 'ico:🍋+🧊', 'On a hot day, what icy drink can you make from lemons, water, and sugar?', '大热天，用柠檬、水和糖做哪种冰饮喝起来很过瘾呀？', ['Ice cubes clink in my cold lemonade.', '冰块在冰凉的柠檬水里叮当响。'], { concept: 'lemonade' }],
+    ]],
+    ['sentence', 'food', [
+      ['sp_s5_favorite_drink', ['My favorite drink', 'is juice!'], '我最喜欢喝果汁！', 'ico:🧃+❤️', 'You always choose the drink squeezed from fruit. What can you tell me about the drink you like best?', '你总是选用水果挤出来的那种饮料。怎么告诉我你最喜欢喝什么呀？', ['My favorite drink is milk!'], { concept: 'juice' }],
+      ['sp_s5_offer_pizza', ['Do you want', 'some pizza?'], '你想吃点披萨吗？', 'ico:🍕+🫴', 'You have slices of cheesy pie to share. How could you offer a slice to your friend?', '你有切好的芝士圆饼，想分一片给朋友。你怎么开口呀？', ['Do you want some yogurt?'], { concept: 'pizza' }],
+    ]],
+  ]),
+  ...preschoolEpisode(5, 'cozy_home_rooms', '我家里的房间和物件', 'bedroom', [
+    ['word', 'home', [
+      ['w_kitchen', 'kitchen', '厨房', 'ico:🍳+🏠', 'Which room has the stove where we cook dinner?', '家里哪个房间有炉灶，可以做晚饭呀？', ['Dinner is cooking in the kitchen.', '厨房里正在做晚饭。'], { answer: 'The kitchen!', scene: 'kitchen' }],
+      ['w_bedroom', 'bedroom', '卧室', 'ico:🛏️+🌙', 'Which room do you go to when it’s time to sleep in your bed?', '到睡觉时间了，你要去哪个房间上床呀？', ['My bedroom has a little night-light.', '我的卧室里有一盏小夜灯。'], { answer: 'The bedroom!', exclude: ['s7_bed'] }],
+      ['w_bathroom', 'bathroom', '洗手间', 'ico:🛁+🚪', 'Which room has the toilet and a sink for washing your hands?', '家里哪个房间有马桶，还有能洗手的水池呀？', ['I wash my hands in the bathroom.', '我在洗手间里洗手。'], { answer: 'The bathroom!' }],
+      ['w_living_room', 'living room', '客厅', 'ico:🛋️+🖼️', 'Which room often has a couch where the family sits together?', '家里哪个房间常放着沙发，让一家人坐在一起呀？', ['We read together in the living room.', '我们在客厅里一起看书。'], { answer: 'The living room!', scene: 'family' }],
+      ['w_yard', 'yard', '小院子', 'ico:🏡+🌱', 'What outdoor space by a home can have grass where you play?', '家旁边哪块户外地方可以种草，还能跑着玩呀？', ['We roll a ball across the yard.', '我们把球从院子一头滚到另一头。'], { answer: 'The yard!', scene: 'park' }],
+      ['w_spoon', 'spoon', '勺子', 'ico:🥄', 'What utensil scoops up soup so you can sip it?', '哪种餐具能舀起汤，让你小口喝呀？', ['I scoop a little soup with my spoon.', '我用勺子舀一点汤。'], { answer: 'A spoon!', scene: 'kitchen' }],
+      ['w_fork', 'fork', '叉子', 'ico:🍴', 'What utensil has little points that can pick up a bite of food?', '哪种餐具有几个小尖尖，可以戳起一口食物呀？', ['I pick up a bite of pancake with my fork.', '我用叉子叉起一小块松饼。'], { answer: 'A fork!', scene: 'kitchen' }],
+      ['w_chopsticks', 'chopsticks', '筷子', 'ico:🥢', 'Which two thin sticks can work together to pick up a bite?', '哪两根细细的小棍要一起用，就能夹起一口吃的呀？', ['I pick up the dumpling with my chopsticks.', '我用筷子夹起饺子。'], { scene: 'kitchen' }],
+      ['w_bowl', 'bowl', '碗', 'ico:🥣', 'What round, deep dish can hold soup without spilling?', '什么圆圆深深的餐具能盛住汤，不让它洒出来呀？', ['My bowl is full of warm soup.', '我的碗里盛满了暖乎乎的汤。'], { answer: 'A bowl!', scene: 'kitchen' }],
+      ['w_plate', 'plate', '盘子', 'ico:🍽️', 'What flat dish do you put your sandwich on?', '可以把三明治放在哪种扁扁的餐具上呀？', ['I put my toast on the plate.', '我把烤吐司放在盘子上。'], { answer: 'A plate!', scene: 'kitchen' }],
+      ['w_mug', 'mug', '马克杯', 'ico:☕+🫧', 'What sturdy cup has a handle for holding a warm drink?', '哪种结实的杯子带个把手，可以端着喝热饮呀？', ['Hold your mug by its little handle.', '拿马克杯的时候抓住它的小把手。'], { answer: 'A mug!', exclude: ['s8_cup'], scene: 'kitchen' }],
+      ['w_bottle', 'bottle', '水瓶', 'ico:🍼+💧', 'What container has a narrow top and a cap you can close to take your water with you?', '什么容器口窄窄的，拧上盖子就能带水出门呀？', ['Close your bottle so the water stays inside.', '把水瓶盖好，水就不会洒出来。'], { answer: 'A bottle!', scene: 'kitchen' }],
+      ['w_napkin', 'napkin', '餐巾纸', 'ico:🧻+🍽️', 'What do you use at the table to wipe crumbs from your mouth?', '在饭桌上，可以拿什么擦掉嘴边的面包渣呀？', ['I wipe my mouth with a napkin.', '我用餐巾纸擦擦嘴。'], { answer: 'A napkin!', exclude: ['w_towel'], scene: 'kitchen' }],
+      ['w_towel', 'towel', '毛巾', 'ico:🧺+💧', 'What soft cloth do you use to dry off after a bath?', '洗完澡，要用什么软布把身上擦干呀？', ['Wrap up in a soft towel after your bath.', '洗完澡，裹上软软的毛巾。'], { answer: 'A towel!', exclude: ['w_napkin'] }],
+      ['w_soap', 'soap', '香皂', 'ico:🧼', 'What makes bubbles when you rub it on wet hands to get them clean?', '手湿的时候，用什么东西搓一搓，就会起泡泡、把手弄干净呀？', ['Rub the soap until you see bubbles.', '用香皂搓一搓，直到冒出泡泡。']],
+      ['w_toothbrush', 'toothbrush', '牙刷', 'ico:🪥', 'What little tool with bristles do you use to clean your teeth?', '哪种有刷毛的小工具能把牙齿弄干净呀？', ['My toothbrush reaches my back teeth.', '牙刷够得着我后面的牙齿。'], { answer: 'A toothbrush!' }],
+      ['w_toothpaste', 'toothpaste', '牙膏', 'ico:🪥+🫧', 'What do you squeeze from a tube onto the brush before cleaning your teeth?', '刷牙前，要从管子里挤什么到刷毛上呀？', ['I squeeze a little toothpaste onto the brush.', '我挤一点牙膏到牙刷上。'], { exclude: ['w_toothbrush'] }],
+      ['w_comb', 'comb', '梳子', 'ico:🪮', 'What little tool has a row of teeth to untangle your hair?', '什么小工具有一排齿，可以解开头发上的结呀？', ['A comb helps smooth my hair.', '梳子能把我的头发弄顺。'], { answer: 'A comb!', exclude: ['s5_comb_hair'] }],
+      ['w_pillow', 'pillow', '枕头', 'ico:🛏️+☁️', 'What soft thing do you put your head on when you sleep?', '睡觉时，头下面垫着什么软软的东西呀？', ['I rest my head on the pillow.', '我把头枕到枕头上。'], { answer: 'A pillow!' }],
+      ['w_blanket', 'blanket', '小毯子', 'ico:🛏️+🧶', 'What soft cover can you pull up to your chin to keep warm?', '可以把什么软软的盖到下巴，让自己暖和一点呀？', ['I pull the blanket up to my chin.', '我把小毯子拉到下巴下面。'], { answer: 'A blanket!' }],
+      ['w_mirror', 'mirror', '镜子', 'ico:🪞', 'What can you look into to see your own face looking back?', '往什么东西里看，会看到自己的脸也在看着你呀？', ['I smile, and my smile shows up in the mirror.', '我笑一下，镜子里也出现我的笑脸。'], { answer: 'A mirror!' }],
+      ['w_fridge', 'fridge', '冰箱', 'ico:🚪+🧊', 'Which big box in the kitchen stays cold inside to keep milk fresh?', '厨房里哪个大箱子里面凉凉的，能让牛奶保持新鲜呀？', ['Put the milk back in the fridge.', '把牛奶放回冰箱里吧。'], { answer: 'The fridge!', scene: 'kitchen' }],
+      ['w_basket', 'basket', '篮子', 'ico:🧺', 'What woven container can hold fruit or toys and sometimes has a handle?', '什么编出来的东西能装水果或玩具，有时还有提手呀？', ['I carry apples in a little basket.', '我用小篮子提苹果。'], { answer: 'A basket!', scene: 'kitchen' }],
+      ['w_key', 'key', '钥匙', 'ico:🔑', 'What little metal thing fits in a lock to open the door?', '哪件小小的金属东西能插进锁里，把门打开呀？', ['Turn the key and the door opens.', '转一转钥匙，门就开了。'], { answer: 'A key!', scene: 'family' }],
+      ['w_umbrella', 'umbrella', '雨伞', 'umbrella', 'What can you open over your head to keep raindrops off?', '下雨时，可以把什么撑在头顶挡住雨点呀？', ['Pop! The umbrella opens wide over my head.', '啪！雨伞在我头顶撑开啦。'], { answer: 'An umbrella!', scene: 'park' }],
+    ]],
+    ['phrase', 'home', [
+      ['s5_warm_blanket', 'warm blanket', '暖暖的小毯子', 'ico:🧶+♨️', 'Which cozy cover would you pull up when the room feels chilly?', '房间有点冷时，你会拉起哪样暖乎乎的东西盖在身上呀？', ['A warm blanket keeps my toes cozy.', '暖暖的小毯子把我的脚趾捂暖了。'], { concept: 'blanket' }],
+    ]],
+    ['sentence', 'home', [
+      ['sp_s5_pass_spoon', ['Pass me', 'the spoon,', 'please.'], '请把勺子递给我。', 'ico:🥄+🫴', 'Your soup is ready. The thing you scoop it with is by Dad’s plate. How can you ask for it?', '汤好了。能用来舀汤的餐具在爸爸盘子旁。你怎么请他递给你呀？', ['Pass me the towel, please.'], { concept: 'spoon', scene: 'kitchen' }],
+      ['sp_s5_pillow_soft', ['My pillow', 'is soft.'], '我的枕头软软的。', 'ico:🛏️+😌', 'The thing under your head squishes when you lie down. How does it feel?', '你躺下时，头下垫的东西轻轻一压就扁。摸起来怎么样呀？', ['My pillow is hard.'], { concept: 'pillow' }],
+    ]],
+  ]),
+];
+
+const PRESCHOOL_STAGE_6 = preschoolEpisode(6, 'daily_questions', '每天都用得到的问答', 'family', [
+  ['qa', 'qa', [
+    // Stage 1 already gives "It's purple!" its own sentence-building card.
+    ['q_color_purple', "It's purple now!", '现在是紫色啦！', 'ico:🟣+🖍️', 'We just mixed red and blue paint. What color is it?', '我们刚把红颜料和蓝颜料混在一起。现在是什么颜色呀？', ["It's yellow now!"], { concept: 'purple', scene: 'playroom' }],
+    ['q_three_cookies', 'Three cookies, please!', '请给我三块饼干！', 'ico:🍪+3️⃣', 'At the bakery you want two for your friends and one for you. The baker asks: “How many cookies?”', '在面包店，你想给朋友买两块，给自己买一块。店员问，你要几块饼干呀？', ['Two cookies, please!'], { concept: 'cookie', scene: 'kitchen' }],
+    ['q_want_orange_juice', "Yes, I'd love some!", '好呀，我很想喝！', 'ico:🍊+🙋', 'You point to the drink you’ve been waiting for. “Do you want some orange juice?”', '你指着刚才一直盼着喝的饮料。大人问：“你想喝点橙汁吗？”', ['No, I don’t want any.'], { concept: 'orange juice', exclude: ['q_yes_please'], scene: 'kitchen' }],
+    ['q_can_swim', 'Yes, I can swim!', '是呀，我会游泳！', 'ico:🏊+✅', 'You just got across the pool on your own. A friend asks, “Can you swim?”', '你刚自己游到了泳池另一边。朋友问：“你会游泳吗？”', ["No, I can't swim."], { concept: 'swim', scene: 'park' }],
+    ['q_pig_fly', "No, it can't!", '不，它不会飞！', 'ico:🐷+🚫', 'A pig has no wings and walks on four hooves. Can a pig fly?', '小猪没有翅膀，用四只蹄子走路。小猪会飞吗？', ['Yes, it can!'], { concept: 'pig', scene: 'park' }],
+    ['q_whos_grandma', "She's my grandma!", '她是我外婆！', 'ico:👵+💐', 'A friend points to your mom’s mom in your photo. “Who is she?”', '朋友指着照片里妈妈的妈妈问：“她是谁呀？”', ["She's my sister!"], { concept: 'grandma' }],
+    ['q_whos_grandpa', "He's my grandpa!", '他是我外公！', 'ico:👴+📖', 'A friend points to your mom’s dad in your photo. “Who is he?”', '朋友指着照片里妈妈的爸爸问：“他是谁呀？”', ["He's my brother!"], { concept: 'grandpa' }],
+    ['q_noodles_bowl', 'Yummy noodles!', '好吃的面条呀！', 'ico:🍜+😋', 'You slurp up the long, wiggly strands. “What’s in your bowl?”', '你哧溜一口，把长长软软的一根根吃进嘴里。大人问：“你碗里是什么呀？”', ['Yummy cereal!'], { concept: 'noodles', scene: 'kitchen' }],
+    ['q_full_now', "No, I'm full!", '不，我已经吃饱啦！', 'ico:🍽️+✅', 'You just finished lunch and don’t need any more food. “Are you hungry?”', '你刚吃完午饭，一点也不想再吃了。大人问：“你饿吗？”', ['Yes, I’m hungry!'], { concept: 'full', exclude: ['q_no_thank_you'], scene: 'kitchen' }],
+    ['q_wearing_jacket', 'My blue jacket!', '我的蓝色夹克衫！', 'ico:🧥+🔵', 'You zipped up a light layer the color of a clear sky. “What are you wearing?”', '你拉上轻薄外衣的拉链，衣服和晴朗的天空一个颜色。朋友问：“你穿的是什么呀？”', ['My green dress!'], { concept: 'jacket', scene: 'bedroom' }],
+    ['q_mom_kitchen', "She's in the kitchen!", '她在厨房里！', 'ico:🍳+👩', 'Mom is stirring dinner at the stove. A friend asks, “Where is Mom?”', '妈妈在炉灶前搅一搅煮着的晚饭。朋友问：“妈妈在哪儿呀？”', ["She's in the bedroom!"], { concept: 'kitchen', scene: 'kitchen' }],
+    ['q_sheep_baa', 'A white sheep!', '一只白色的绵羊！', 'ico:🐑+🎵', 'Think of the one with wool like snow. What animal says baa?', '想一想，哪种动物的毛像雪一样白？什么动物会咩咩叫呀？', ['A brown horse!'], { concept: 'sheep', scene: 'park' }],
+    ['q_shoes_mine', 'They are mine!', '这双鞋是我的！', 'ico:👟+🏷️', 'Your name is on both shoes. “Whose shoes are these?”', '两只鞋上都写着你的名字。大人问：“这是谁的鞋呀？”', ['They are my sister’s!'], { concept: 'shoes', exclude: ['q_its_mine'], scene: 'bedroom' }],
+    ['q_need_towel', 'I need a towel!', '我需要一条毛巾！', 'ico:🧺+🫴', 'You just got out of the bath and need to dry off. “What do you need?”', '你刚洗完澡，想把身子擦干。大人问：“你需要什么呀？”', ['I need a fork!'], { concept: 'towel', scene: 'bedroom' }],
+    ['q_play_swing', "Let's go on the swings!", '我们去荡秋千吧！', 'ico:🪑+🔗', 'You want to go back and forth on a seat that hangs from chains. “What should we play on?”', '你想坐在链条吊着的座位上来回荡。朋友问：“我们去玩什么呀？”', ["Let's go on the slide!"], { concept: 'swing', scene: 'park' }],
+    ['q_feel_scared', 'I feel a little scared.', '我有点害怕。', 'ico:😨+⛈️', 'Thunder made you jump, and you want to hold a grown-up’s hand. “How do you feel?”', '雷声把你吓得一跳，你想牵住大人的手。大人问：“你感觉怎么样？”', ['I feel very sleepy.'], { concept: 'scared' }],
+    ['q_find_leaf', 'I found a leaf!', '我找到一片树叶！', 'ico:🍂+🔍', 'You picked up something flat that fell off a tree. “What did you find?”', '你捡起一样扁扁的、刚从树上飘下来的东西。朋友问：“你找到什么啦？”', ['I found a rock!'], { concept: 'leaf', scene: 'park' }],
+    ['q_can_catch', 'I can catch it!', '我能接住它！', 'ico:⚾+🙌', 'A friend holds a ball and asks, “Can you catch it if I throw it to you?” You’re ready with both hands.', '朋友拿着球问：“我扔给你，你能接住吗？”你已经把两只手都伸出来准备好啦。', ['I can sing it!'], { concept: 'catch', scene: 'park' }],
+    ['q_which_fruit', 'A juicy peach, please!', '请给我一个多汁的桃子！', 'ico:🍑+🫴', 'You point to the fruit with fuzzy skin and one big pit. The cashier asks, “Which fruit would you like?”', '你指着那个皮上有细毛、里面有一颗大果核的水果。店员问：“你想要哪种水果呀？”', ['A crunchy pear, please!'], { concept: 'peach', scene: 'kitchen' }],
+    ['q_which_drink', 'Lemonade for me, please!', '我想要柠檬水，谢谢！', 'ico:🍋+🙋', 'You like the drink made with lemon, water, and sugar. “Which drink would you like?”', '你喜欢用柠檬、水和糖做的饮料。大人问：“你想喝哪一种呀？”', ['Hot chocolate for me, please!'], { concept: 'lemonade', scene: 'kitchen' }],
+  ]],
+  ['sentence', 'qa', [
+    ['sp_s6_put_on_pajamas', ['I can put on', 'my pajamas.'], '我会自己穿睡衣。', 'ico:👕+⭐', 'It’s bedtime. You can get your sleeping clothes on by yourself. What can you tell a grown-up?', '该睡觉了。你自己就能换好睡觉穿的衣服。你可以告诉大人什么呀？', ['I can put on my boots.'], { concept: 'pajamas', scene: 'bedroom' }],
+    ['sp_s6_wash_our_hands', ["Let's wash", 'our hands.'], '我们去洗手吧。', 'ico:👐+🧼', 'You and a friend played in the dirt. What can you suggest doing together before lunch?', '你和朋友刚玩过泥巴。吃午饭前，你会提议一起做什么呀？', ["Let's go to sleep."], { concept: 'wash hands', exclude: ['c_wash_hands'], scene: 'kitchen' }],
+    ['sp_s6_spoon_in_bowl', ['There is', 'a spoon', 'in my bowl.'], '我的碗里有一把勺子。', 'ico:🥣+🥄', 'The thing you scoop soup with is sitting inside your dish. How can you describe where it is?', '舀汤用的餐具正放在盛汤的容器里面。你怎么说出它在哪儿呀？', ['There is a spoon on my plate.'], { concept: 'spoon', scene: 'kitchen' }],
+    ['sp_s6_sister_balloon', ['My sister', 'has a red balloon.'], '我姐姐拿着一个红气球。', 'ico:🎈+👧', 'Your big sister has a string tied to a red party toy full of air. What can you tell your friend?', '姐姐拉着根线，线上拴着红色的、吹进了空气的派对玩具。你会怎么告诉朋友呀？', ['My sister has a red kite.'], { concept: 'balloon' }],
+    ['sp_s6_build_tower', ['We can build', 'a tall tower.'], '我们能搭一座高高的塔。', 'ico:🧱+⬆️', 'You have lots of blocks to stack into something that reaches up high. What can you tell your friend?', '你们有好多积木，可以叠出一个高高的东西。你会怎么告诉朋友呀？', ['We can draw a picture.'], { concept: 'blocks', scene: 'playroom' }],
+    ['sp_s6_kite_in_box', ['The kite', 'is in', 'the box.'], '风筝在盒子里。', 'ico:🪁+📦', 'You lift the lid of a cardboard container and find your flying toy tucked inside. Where is it?', '你掀开纸做的盖子，看见那个能放到空中飞的玩具收在里面。它在哪儿呀？', ['The kite is under the bed.'], { concept: 'kite', scene: 'playroom' }],
+    ['sp_s6_goat_gate', ['I see', 'a goat', 'by the gate.'], '我看见一只山羊在大门边。', 'ico:🐐+🚪', 'An animal with a little beard and horns is next to the farm entrance. What do you see?', '农场入口旁站着一只动物，有小角，还有一撮胡子。你看到什么呀？', ['I see a horse by the gate.'], { concept: 'goat', scene: 'park' }],
+    ['sp_s6_pass_orange_juice', ['Please pass', 'the orange juice.'], '请把橙汁递给我。', 'ico:🍊+🫴', 'The drink squeezed from the orange fruit is just out of reach. How do you ask a friend to hand it to you?', '用橙子挤出来的那杯饮料，你伸手够不到。怎么请朋友递给你呀？', ['Please pass the apple juice.'], { concept: 'orange juice', scene: 'kitchen' }],
+  ]],
+]);
 
 // 核心螺旋课表：按解锁顺序排列（order 即推荐教学顺序，穿插不同类别保持新鲜感！）
 const ITEM_ROWS = [
@@ -886,6 +1334,7 @@ const ITEM_ROWS = [
     category: 'food',
     art: 'orange',
     concept: 'orange',
+    excludeDistractorIds: ['w_color_orange'],
     letter: 'O',
     sceneId: 'kitchen',
     introText: 'Look! A round, juicy orange!',
@@ -1034,9 +1483,10 @@ const ITEM_ROWS = [
     qaAnswer: 'Five!',
   },
   ...STAGE_1_CHUNKS,
+  ...PRESCHOOL_STAGE_1,
 
   // ==========================================
-  // STAGE 2: 字母声音好朋友 A-Z (26 items)
+  // STAGE 2: 字母声音好朋友 A-Z + 口语拼读小桥梁
   // 专为已认识字母的3岁宝宝设计：把视觉字母 -> 自然拼读首音 -> 具象代表词串起来！
   // ==========================================
   {
@@ -1535,8 +1985,10 @@ const ITEM_ROWS = [
     askText: 'Letter Z! Which picture starts with Z?',
   },
 
+  ...PRESCHOOL_STAGE_2,
+
   // ==========================================
-  // STAGE 3: 动起来、玩具与生活短语 (25 core items + 20 chunks)
+  // STAGE 3: 动起来、玩具与生活短语
   // 全身动作反应(TPR) + 交通玩具 + 穿衣 + 自然天气
   // ==========================================
   {
@@ -2000,9 +2452,10 @@ const ITEM_ROWS = [
   },
   ...STAGE_3_PATTERNS,
   ...STAGE_3_CHUNKS,
+  ...PRESCHOOL_STAGE_3,
 
   // ==========================================
-  // STAGE 4: 礼貌表达、丰富形容与小情绪 (40 items)
+  // STAGE 4: 礼貌表达、丰富形容与小情绪
   // ==========================================
   {
     id: 'p_hello',
@@ -2227,9 +2680,10 @@ const ITEM_ROWS = [
   ...STAGE_4_PATTERNS,
   ...STAGE_4_FEELINGS,
   ...STAGE_4_SOCIAL,
+  ...PRESCHOOL_STAGE_4,
 
   // ==========================================
-  // STAGE 5: 高频生活短语与修饰搭档 (40 items)
+  // STAGE 5: 高频生活短语与修饰搭档
   // 把前面熟透的词自然拼成 2-3 词母语块！
   // ==========================================
   {
@@ -2440,15 +2894,16 @@ const ITEM_ROWS = [
   },
   ...STAGE_5_PATTERNS,
   ...STAGE_5_CHUNKS,
+  ...PRESCHOOL_STAGE_5,
 
   // ==========================================
-  // STAGE 6: 真实生活短句与亲子微问答 (38 items)
+  // STAGE 6: 真实生活短句与亲子微问答
   // 真实问答句型，宝宝点答案时会说出完整地道短句！
   // ==========================================
   {
     id: 'q_its_a_dog',
-    word: "It's a dog!",
-    zh: '这是一只小狗！',
+    word: "That's a dog!",
+    zh: '那是一只小狗！',
     stage: 6,
     unit: '这是什么问答',
     kind: 'qa',
@@ -2456,15 +2911,18 @@ const ITEM_ROWS = [
     art: 'dog',
     concept: 'dog',
     sceneId: 'park',
-    introText: "Milo asks: What's this? You say: It's a dog!",
+    introText: "Milo asks: What's that? You say: That's a dog!",
+    zhPrompts: {
+      discover: '米洛问：“那是什么？”你说：“那是一只小狗！”',
+    },
     askText: 'Woof, woof! Which answer matches this pet?',
     qaQuestion: 'Who barks woof, woof and wags its tail?',
-    qaAnswer: "It's a dog!",
+    qaAnswer: "That's a dog!",
   },
   {
     id: 'q_its_an_apple',
-    word: "It's an apple!",
-    zh: '这是一个苹果！',
+    word: "It's a crunchy apple!",
+    zh: '这是一个脆脆的苹果！',
     stage: 6,
     unit: '这是什么问答',
     kind: 'qa',
@@ -2472,10 +2930,13 @@ const ITEM_ROWS = [
     art: 'apple',
     concept: 'apple',
     sceneId: 'kitchen',
-    introText: "What's this? It's an apple!",
+    introText: "What's this? It's a crunchy apple!",
+    zhPrompts: {
+      discover: '这是什么？这是一个脆脆的苹果！',
+    },
     askText: 'Crunchy red fruit! Which answer matches?',
     qaQuestion: 'Which crunchy red fruit is sweet and yummy?',
-    qaAnswer: "It's an apple!",
+    qaAnswer: "It's a crunchy apple!",
   },
   {
     id: 'q_its_a_bus',
@@ -2550,7 +3011,7 @@ const ITEM_ROWS = [
     unit: '颜色与喜好问答',
     kind: 'qa',
     category: 'qa',
-    art: 'apple',
+    art: 'ico:🍎+❤️',
     concept: 'apple',
     sceneId: 'kitchen',
     introText: 'Crunch, crunch! I like apples!',
@@ -2608,6 +3069,7 @@ const ITEM_ROWS = [
   },
   ...STAGE_6_PATTERNS,
   ...STAGE_6_QA,
+  ...PRESCHOOL_STAGE_6,
   ...ADVANCED_CURRICULUM,
 ];
 
@@ -2617,7 +3079,7 @@ const SPOKEN_REVIEWS = {
   p_hello: ['A new friend walks up to Milo. What can he say to greet them?', '一位新朋友走到米洛身边。米洛可以怎么打招呼？', 'Bye-bye!'],
   p_byebye: ['Milo waves as his friend leaves. What can he call out?', '朋友要走了，米洛挥挥手。他可以喊什么？', 'Hello!'],
   p_thankyou: ['Rabbit gives Milo a birthday card. What does Milo say to Rabbit?', '小兔送给米洛一张生日卡。米洛对小兔说什么？', 'Good night!'],
-  p_please: ['Milo would like some water. Finish his polite request: “Water, …”', '米洛想喝点水。把他的礼貌请求说完：“给我一点水，……”', 'Bye-bye!'],
+  p_please: ['Milo would like some water. Finish his polite request: “Water, …”', '米洛想喝点水。帮他把话说得有礼貌：“给我一点水，……”', 'Bye-bye!'],
   p_goodnight: ['Dad turns off the light at bedtime. What can Milo say as Dad leaves?', '睡觉时，爸爸关了灯。爸爸出去时，米洛可以说什么？', 'Good morning!'],
   p_goodmorning: ['Milo walks in for breakfast and sees Dad. How can he greet Dad?', '米洛走来吃早饭，看到爸爸了。他可以怎么打招呼？', 'Good night!'],
   p_sorry: ['Milo bumps Rabbit by accident. What does Milo say?', '米洛不小心撞到了小兔。米洛会说什么？', 'Good job!'],
@@ -2767,12 +3229,40 @@ const HOME_BY_ITEM = Object.fromEntries([
   ...TEXTBOOK_EPISODES.flatMap(({ id, coreIds }) => coreIds.map(itemId => [itemId, id])),
 ]);
 
+const EARLY_PROMPT_TYPES = ['discover', 'listen', 'scene', 'qa', 'reply_choice', 'build_sentence'];
+
+// Keep existing Mandarin copy and clip keys sourced from the legacy resolver.
+// Resolve on first use: translations_zh.js also imports getYesNoPrompt from here.
+function withLegacyPrompts(item) {
+  let prompts;
+  return {
+    ...item,
+    get zhPrompts() {
+      if (!prompts) {
+        const listen = getActivityZh(item, 'listen').text;
+        prompts = Object.fromEntries(EARLY_PROMPT_TYPES.map(type =>
+          [type, getActivityZh(item, type).text || listen]));
+      }
+      return prompts;
+    },
+  };
+}
+
+// An exclusion authored in either year's source applies to both cards.
+const exclusionsById = new Map(ITEM_ROWS.map(item => [item.id, new Set(item.excludeDistractorIds)]));
+for (const item of ITEM_ROWS) {
+  for (const peer of item.excludeDistractorIds || []) exclusionsById.get(peer).add(item.id);
+}
+const episodeStages = new Map(TEXTBOOK_EPISODES.map(episode => [episode.id, episode.stage]));
+
 function revise(item) {
   const { id, stage, unit } = item;
   const homeUnit = Object.entries(HOME_UNITS[stage] || {}).find(([, units]) => units.includes(unit));
-  const lessonId = HOME_BY_ITEM[id] || (homeUnit && `ep_s${stage}_${homeUnit[0]}`);
-  if (!lessonId) throw new Error(`Missing home episode for ${id}`);
+  const lessonId = item.lessonId || HOME_BY_ITEM[id] || (homeUnit && `ep_s${stage}_${homeUnit[0]}`);
+  if (episodeStages.get(lessonId) !== stage) throw new Error(`Missing or mismatched home episode for ${id}`);
   const revised = { ...item, lessonId };
+  const exclusions = exclusionsById.get(id);
+  if (exclusions.size) revised.excludeDistractorIds = [...exclusions];
   if (id === 'w_car') revised.art = 'ct_car_red';
   if (id === 's5_brush_teeth') revised.art = 'ct_milo_brushing';
   if (id === 'c_read_book') revised.art = 'ct_mia_reading';
@@ -2794,7 +3284,9 @@ function revise(item) {
     revised.roleplayChoices = [{ text: item.qaAnswer, correct: true }, ...foils.map(text => ({ text, correct: false }))];
     revised.zhPrompts = { ...item.zhPrompts, listen: zh, qa: zh, ...(item.scenePrompt && { scene: zh }) };
   }
-  return revised;
+  return stage <= 6 && !EARLY_PROMPT_TYPES.every(type => revised.zhPrompts?.[type]?.trim())
+    ? withLegacyPrompts(revised)
+    : revised;
 }
 
 export const CURRICULUM = ITEM_ROWS.map(revise);
@@ -2837,8 +3329,16 @@ const UNCOUNTABLE_WORDS = new Set([
   'cheese',
   'breakfast',
   'lunch',
+  'hair', 'juice', 'orange juice', 'apple juice', 'yogurt', 'honey', 'soup', 'toast',
+  'wind', 'snow', 'grass', 'sand', 'cereal', 'oatmeal', 'meat', 'roast chicken', 'beef',
+  'ice cream', 'chocolate', 'candy', 'jelly', 'popcorn', 'tea', 'lemonade', 'hot chocolate',
+  'soap', 'toothpaste', 'shrimp', 'broccoli', 'glue', 'paper', 'medicine', 'moonlight', 'treasure', 'dinner',
+  'amber', 'bamboo',
 ]);
-const PLURAL_WORDS = new Set(['eyes', 'ears', 'hands', 'shoes', 'socks', 'noodles']);
+const PLURAL_WORDS = new Set([
+  'eyes', 'ears', 'hands', 'shoes', 'socks', 'noodles', 'teeth', 'arms', 'legs', 'feet', 'fingers', 'toes',
+  'pants', 'shorts', 'pajamas', 'boots', 'gloves', 'glasses', 'blocks', 'french fries', 'chopsticks', 'scissors', 'green peas',
+]);
 const VISUAL_ADJECTIVE_PROMPTS = {
   f_happy: { en: 'Look closely! Does this face look happy?', zh: '仔细看看！这张脸看起来开心吗？' },
   f_hot: { en: 'Look closely! Does this picture show something hot?', zh: '仔细看看！图里有热乎乎的东西吗？' },
@@ -2884,6 +3384,16 @@ const SKIP_YESNO_IDS = new Set([
   's12_favorite',
 ]);
 
+const NONVISUAL_CATEGORIES = new Set(['feeling', 'time', 'prep', 'compare', 'tense']);
+const NONVISUAL_WORDS = new Set([
+  'thunder', 'temperature', 'snack time', 'art class', 'toothache', 'headache', 'fever',
+  'sister', 'brother', 'friend', 'soccer', 'tennis', 'basketball', 'badminton', 'baseball', 'skating',
+]);
+const WEATHER_DESCRIPTIONS = {
+  sunny: '是晴天吗', cloudy: '是多云天吗', rainy: '在下雨吗',
+  foggy: '起雾了吗', stormy: '有暴风雨吗',
+};
+
 export function getYesNoPrompt(item) {
   if (!item || item.kind !== 'word' || item.assessmentMode === 'model_only' || item.assessmentMode === 'roleplay'
     || item.contrastOpts?.length || SKIP_YESNO_IDS.has(item.id)) return null;
@@ -2893,12 +3403,23 @@ export function getYesNoPrompt(item) {
   const zh = item.zh?.trim() || '';
 
   if (Object.hasOwn(VISUAL_ADJECTIVE_PROMPTS, item.id)) return VISUAL_ADJECTIVE_PROMPTS[item.id];
-  if (item.category === 'feeling') return null;
-  if (item.category === 'color') {
+  if (NONVISUAL_CATEGORIES.has(item.category) || NONVISUAL_WORDS.has(wl)) return null;
+  if (item.category === 'weather' && Object.hasOwn(WEATHER_DESCRIPTIONS, wl)) {
+    return { en: `Look outside! Is it ${wl}?`, zh: `看看外面！${WEATHER_DESCRIPTIONS[wl]}？` };
+  }
+  if (wl === 'earth') return { en: 'Look! Is this Earth?', zh: '看！这是地球吗？' };
+  if (wl === 'grandma' || wl === 'grandpa') {
+    const grandma = wl === 'grandma';
+    return { en: grandma ? 'Is this Grandma?' : 'Is this Grandpa?', zh: grandma ? '这是奶奶或外婆吗？' : '这是爷爷或外公吗？' };
+  }
+  if (item.category === 'color' || item.plazaCategory === 'colors') {
     return { en: `Look closely! Is this ${wl}?`, zh: `仔细看看！这是${zh}吗？` };
   }
-  if (item.category === 'number') {
-    return { en: `Look! Is this number ${wl}?`, zh: `看！这是${zh}吗？` };
+  if (item.category === 'number' || item.plazaCategory === 'numbers') {
+    return { en: `Look! Is this the number ${wl}?`, zh: `看！这是${zh}吗？` };
+  }
+  if (item.plazaCategory === 'countries' || item.plazaCategory === 'sports' || wl === 'mars' || wl === 'saturn') {
+    return { en: `Look! Is this ${word}?`, zh: `看！这是${zh}吗？` };
   }
   if (PLURAL_WORDS.has(wl)) {
     return { en: `Look! Are these ${wl}?`, zh: `看！这些是${zh}吗？` };
